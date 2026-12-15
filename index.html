@@ -106,6 +106,8 @@ html[data-theme="light"] #ambience{opacity:.32}
   body{background-attachment:scroll}
   .beam{animation:none;opacity:.4}
   .beam.b2{animation:none;opacity:.24}
+  /* 手机端关掉云层画布：地址栏收放会改变视口高度，canvas 跟着缩放会造成滚动时画面抖动 */
+  #ambience{display:none}
 }
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(120% 80% at 50% 0%,transparent 30%,rgba(0,0,0,.45) 100%);
@@ -349,6 +351,21 @@ html[data-theme="light"] .row.active .r-title{color:var(--ink)}
   object-fit:cover;z-index:2;display:block;background:transparent;
 }
 
+/* 首屏留白里的一句透明灰光歌词 */
+.ghost-quote{
+  margin:40px 0 0;max-width:440px;
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  font-size:clamp(16px,4vw,22px);line-height:1.95;letter-spacing:.012em;
+  color:rgba(226,233,242,.30);
+  text-shadow:0 0 18px rgba(208,222,242,.32),0 0 48px rgba(168,190,228,.18);
+  pointer-events:none;user-select:none;
+}
+.ghost-quote span{display:block}
+html[data-theme="light"] .ghost-quote{
+  color:rgba(18,24,34,.32);
+  text-shadow:0 0 16px rgba(18,24,34,.18);
+}
+
 /* 页脚 */
 .foot{
   margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
@@ -469,6 +486,12 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
         <div class="stat"><b id="statTags">4</b><span>种曲风</span></div>
       </div>
     </section>
+
+    <p class="ghost-quote" aria-hidden="true">
+      <span>Love can touch us one time</span>
+      <span>and last for a lifetime.</span>
+      <span>And never let go till we&rsquo;re gone.</span>
+    </p>
 
     <div class="now-wrap">
     <section class="now">
@@ -1339,17 +1362,7 @@ kittyEl.addEventListener('keydown', e => {
   if(e.key === 'Enter' || e.code === 'Space'){ e.preventDefault(); kittySpeak(); }
 });
 
-/* ===== 首屏留白：留足空间，点歌跳转后头像与统计整块滚出顶栏 ===== */
-function syncHeroGap(){
-  const wrapEl = document.querySelector('.now-wrap');
-  if(!wrapEl || !kittyEl) return;
-  const lift = wrapEl.getBoundingClientRect().top - kittyEl.getBoundingClientRect().top;
-  if(lift > 0) wrapEl.style.marginTop = Math.round(lift + 148) + 'px';
-}
-syncHeroGap();
-window.addEventListener('resize', syncHeroGap);
-window.addEventListener('load', syncHeroGap);
-document.fonts && document.fonts.ready && document.fonts.ready.then(syncHeroGap);
+/* ===== 首屏留白：纯 CSS 固定高度，不再用脚本量算，避免加载时高度跳动 ===== */
 
 /* ===== 初始化 ===== */
 try{
