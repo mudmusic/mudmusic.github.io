@@ -212,14 +212,21 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 
 /* 平时顶栏收在屏幕上方，只留一条小横线；按住横线往下拉，玻璃框才滑出来 */
 /* 小把手：胶囊出来时跟着滑到它下沿，再往上钻进胶囊、渐隐在胶囊后面消失；
-   收起来时反向——从胶囊后面退下来、落回屏幕顶那 5px。
-   z-index 压在 .wrap(2) 之下，所以一进胶囊的范围就被挡住，不会浮在玻璃上 */
+   收起来时反向——留在胶囊里，等胶囊收好再在顶部渐显。
+   z-index 压在 .wrap(2) 之下，一进胶囊范围就被挡住；本身只做视觉，交互交给 .bargrip-hit */
 .bargrip{
   position:fixed;left:50%;top:0;transform:translateX(-50%);
   width:64px;height:5px;border-radius:0 0 8px 8px;
   background:rgba(255,255,255,.3);z-index:1;
-  touch-action:none;cursor:pointer;
+  pointer-events:none;
 }
+/* 只在胶囊收起时存在的透明热区：96×44（手指够得着），点一下或往下拉都能拉出胶囊 */
+.bargrip-hit{
+  position:fixed;left:50%;top:0;transform:translateX(-50%);
+  width:96px;height:44px;z-index:27;
+  pointer-events:none;touch-action:none;
+}
+body.bar-hidden .bargrip-hit{pointer-events:auto;cursor:pointer}
 @keyframes gripIn{
   0%{top:0;opacity:1}
   55%{top:46px;opacity:1}
@@ -1750,6 +1757,7 @@ html[data-theme="light"] .pane-bar>i{
 <body class="bar-hidden">
 
 <div class="bargrip" id="barGrip" aria-hidden="true"></div>
+<div class="bargrip-hit" id="barHit" aria-hidden="true"></div>
 <div class="bglayer"></div>
 <canvas id="ambience"></canvas>
 <div class="beam"></div>
@@ -5029,6 +5037,8 @@ requestAnimationFrame(loop);
 /* 顶栏平时收在屏幕上方，只在顶部留一条小横线；按住横线往下拉，玻璃框滑出来 */
 (function(){
   var grip = document.getElementById('barGrip');
+  /* 真正接手势的是那条透明热区（96×44），grip 只管画 */
+  var hit = document.getElementById('barHit') || grip;
   var bar = document.querySelector('.topbar');
   if(!grip || !bar) return;
   var y0 = 0, active = false;
@@ -5052,15 +5062,15 @@ requestAnimationFrame(loop);
     else if(y0 - y > 10){ active = false; moved = true; setBar(true); }
   }
   function up(){ active = false; document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); }
-  grip.addEventListener('touchstart', start, {passive:true});
-  grip.addEventListener('touchmove', move, {passive:true});
-  grip.addEventListener('touchend', up);
-  grip.addEventListener('touchcancel', up);
-  grip.addEventListener('mousedown', function(e){ start(e); document.addEventListener('mousemove', move); document.addEventListener('mouseup', up); });
-  /* 横线一直在：往下拉打开，往上推收起，点一下也能切换 */
-  grip.addEventListener('click', function(){
+  hit.addEventListener('touchstart', start, {passive:true});
+  hit.addEventListener('touchmove', move, {passive:true});
+  hit.addEventListener('touchend', up);
+  hit.addEventListener('touchcancel', up);
+  hit.addEventListener('mousedown', function(e){ start(e); document.addEventListener('mousemove', move); document.addEventListener('mouseup', up); });
+  /* 热区点一下展开（收起态才有热区，所以这里只会是"打开"） */
+  hit.addEventListener('click', function(){
     if(moved){ moved = false; return; }
-    setBar(!document.body.classList.contains('bar-hidden'));
+    setBar(false);
   });
   /* 把手收进胶囊后面之后点不到它了，所以胶囊自己也能收：点标题栏空白（不含按钮）收起 */
   bar.addEventListener('click', function(e){
