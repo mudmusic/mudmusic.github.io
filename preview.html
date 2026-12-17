@@ -983,17 +983,6 @@ body.headext .list-head::after{border-width:1px 1px 0}
 .list-head>.lh-row2:last-child{flex:0 0 auto;justify-content:flex-end}
 .lh-main + .lh-row2{margin-left:auto}
 .list-count{font-size:11.5px;color:var(--faint);margin-right:auto;letter-spacing:.05em}
-/* ===== 临时试用：这一行的对齐模板 A/B/C（定稿后整段删除，含底部开关与脚本） ===== */
-/* A：列表页计数推到最右（484），向歌手页看齐 */
-body.tplA .list-head .list-count{margin-left:auto !important;margin-right:0 !important}
-/* B：歌手页计数跟在按钮后面，向列表页看齐 */
-body.tplB .av-count{margin-left:0}
-/* C：两页这一行的两端都收到滑轨两端（x78 / x310） */
-body.tplC .list-head .lh-main{padding-left:62px !important}
-body.tplC .list-head .list-count{margin-left:auto !important;margin-right:174px !important}
-body.tplC .av-head{padding-left:62px;padding-right:174px}
-#tplSw{display:none}
-html[data-theme="light"] #tplSw{display:none}
 /* 「全部 / 随机」放在最左，点一下跟「按字母 / 按热度」同一套手感 */
 .all-btn{font-size:11.5px;padding:5px 12px;position:relative}
 .all-btn::before{
@@ -5122,36 +5111,6 @@ requestAnimationFrame(loop);
   if(window.MutationObserver){
     new MutationObserver(sync).observe(bar, {attributes:true, attributeFilter:['class']});
   }
-})();
-</script>
-<!-- 临时试用开关：长按页脚左侧「Dadaの歌单」循环 无 → A → B → C，或用 ?tpl=A，定稿后整块删除 -->
-<script>
-(function(){
-  var order = ['', 'tplA', 'tplB', 'tplC'];
-  var idx = 0;
-  function apply(i){
-    document.body.classList.remove('tplA', 'tplB', 'tplC');
-    var m = order[i];
-    if(m) document.body.classList.add(m);
-    idx = i;
-    if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
-    try{ if(window.__dadaPinUpdate) window.__dadaPinUpdate(); }catch(e){}
-  }
-  window.__dadaTpl = apply;
-  var q = (String(location.search).match(/[?&]tpl=([ABCabc])/) || [])[1];
-  if(q){
-    var s = order.indexOf('tpl' + q.toUpperCase());
-    if(s > 0) apply(s);
-  }
-  var hit = document.getElementById('footL');
-  if(!hit) return;
-  hit.style.userSelect = 'none';
-  hit.style.webkitUserSelect = 'none';
-  hit.style.webkitTouchCallout = 'none';
-  var tm = 0;
-  function clear(){ if(tm){ clearTimeout(tm); tm = 0; } }
-  hit.addEventListener('pointerdown', function(){ clear(); tm = setTimeout(function(){ tm = 0; apply((idx + 1) % order.length); }, 700); });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev){ hit.addEventListener(ev, clear); });
 })();
 </script>
 </body>
