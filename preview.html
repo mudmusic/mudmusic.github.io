@@ -1606,12 +1606,12 @@ body.artist-open .pane-top{padding-bottom:0}
   /* 左右出血一个内边距，铺到视口两边：不然吸住后左右会各露一条底图 */
   left:calc(var(--wp,20px) * -1);
   right:calc(var(--wp,20px) * -1);
-  /* 上实下虚（压暗一档）：底端收到 .86，下降起点往后推到 62%，
-     通栏之后下缘的星点基本压住，两页同一档 */
+  /* 上实下虚·灰玻璃：底色由 #06080c 提到中性灰 26,28,33，
+     末端 .76 让底图（星空）隐约透出，仍保持上实下虚的层次 */
   background:linear-gradient(180deg,
-    rgba(6,8,12,.97) 0%,
-    rgba(6,8,12,.95) 62%,
-    rgba(6,8,12,.86) 100%);
+    rgba(26,28,33,.93) 0%,
+    rgba(26,28,33,.88) 60%,
+    rgba(26,28,33,.76) 100%);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   opacity:0;transition:opacity .22s ease;
 }
