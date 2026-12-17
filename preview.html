@@ -1115,10 +1115,13 @@ html[data-theme="light"] .av-head::after{background:linear-gradient(90deg,rgba(2
 #paneScroll.no-scroll{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .av-name{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.02em}
 .av-count{font-size:11.5px;color:var(--faint);margin-left:auto;letter-spacing:.05em}
-/* 歌手页这一行：‹ 名字 · 23 首 · 16 张专辑 ……（右端）按热度 按专辑 */
+/* 歌手页这一行：‹ 名字 · 23 首 · 16 张专辑 ……（右端）按热度 按专辑
+   两个键照歌单页那组的尺寸和落位：宽 86、间隔 8、x269–355 / x363–448，右侧留 36px */
 .av-head .av-count{order:1;margin-left:0}
+.av-head #avModeHot,
+.av-head #avModeAlbum{min-width:86px;justify-content:center;font-size:12.5px;padding:5px 13px}
 .av-head #avModeHot{order:2;margin-left:auto}
-.av-head #avModeAlbum{order:3}
+.av-head #avModeAlbum{order:3;margin-left:-4px;margin-right:36px}
 /* 返回键：视觉还是 30，热区补到 44；按下立刻有反馈，去掉双击缩放延迟 */
 #avBack{position:relative;touch-action:manipulation}
 #avBack::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:999px}
