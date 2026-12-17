@@ -1117,7 +1117,8 @@ html[data-theme="light"] .av-head::after{background:linear-gradient(90deg,rgba(2
 .av-count{font-size:11.5px;color:var(--faint);margin-left:auto;letter-spacing:.05em}
 /* 歌手页这一行：‹ 名字 · 23 首 · 16 张专辑 ……（右端）按热度 按专辑
    两个键照歌单页那组的尺寸和落位：宽 86、间隔 8、x269–355 / x363–448，右侧留 36px */
-.av-head .av-count{order:1;margin-left:0}
+/* 计数固定在 x165 起（和歌单页「共 434 首」同一左边缘），不随歌手名长短跑位 */
+.av-head .av-count{position:absolute;left:149px;top:50%;transform:translateY(-50%);margin:0;order:1}
 .av-head #avModeHot,
 .av-head #avModeAlbum{min-width:86px;justify-content:center;font-size:12.5px;padding:5px 13px}
 .av-head #avModeHot{order:2;margin-left:auto}
@@ -2966,7 +2967,7 @@ function renderArtist(focusAlbum, opts){
   paintTagChips();   /* 曲风栏的高亮按 avState.tag 校对，别跟歌手页的筛选脱节 */
   const mine = artistTracks();
   const albSet = new Set(mine.map(r => r.al));
-  $('#avCount').textContent = mine.length + ' 首 · ' + albSet.size + ' 张专辑';
+  $('#avCount').textContent = mine.length + ' 首·' + albSet.size + ' 张专辑';
   const bA = $('#avModeAlbum'), bH = $('#avModeHot');
   if(bA) bA.classList.toggle('on', avState.mode === 'album');
   if(bH) bH.classList.toggle('on', avState.mode === 'hot');
