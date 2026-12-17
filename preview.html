@@ -211,15 +211,18 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
 
 /* 平时顶栏收在屏幕上方，只留一条小横线；按住横线往下拉，玻璃框才滑出来 */
-/* 小把手挂在胶囊下沿，是胶囊的一部分，跟着它一起动，永远不会脱开 */
+/* 小把手独立贴在视口顶上：位移量和胶囊滑出的路程一致（51 vs 50），
+   所以拉开/收起的过程中它始终贴着胶囊下沿，不会飘开 */
 .bargrip{
-  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  position:fixed;left:50%;top:0;transform:translateX(-50%);
   width:64px;height:5px;border-radius:0 0 8px 8px;
-  background:rgba(255,255,255,.3);z-index:1;
+  background:rgba(255,255,255,.3);z-index:27;
   touch-action:none;cursor:pointer;
+  transition:top .26s cubic-bezier(.3,.7,.2,1);
 }
-.bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:-2px;height:14px}
-html[data-theme="light"] .bargrip{background:rgba(96,112,138,.34)}
+body:not(.bar-hidden) .bargrip{top:calc(var(--tbh,56px) - 5px)}
+.bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:0;height:14px}
+html[data-theme="light"] .bargrip{background:rgba(36,48,64,.34)}
 /* 顶栏 */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1734,6 +1737,7 @@ html[data-theme="light"] .pane-bar>i{
 </head>
 <body class="bar-hidden">
 
+<div class="bargrip" id="barGrip" aria-hidden="true"></div>
 <div class="bglayer"></div>
 <canvas id="ambience"></canvas>
 <div class="beam"></div>
@@ -1743,7 +1747,6 @@ html[data-theme="light"] .pane-bar>i{
 <div class="wrap">
 
   <div class="topbar">
-    <div class="bargrip" id="barGrip" aria-hidden="true"></div>
     <span class="top-label">Dada</span>
     <div class="top-actions">
       <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button>
