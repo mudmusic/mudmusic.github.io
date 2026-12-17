@@ -1,0 +1,33 @@
+/* 由 build_site.py 生成，别手改 */
+const CACHE = 'dada-ce67bc5baf';
+const ASSETS = ['./preview.html', './manifest.json', './icon-180.png', './icon-512.png'];
+
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+/* 先给缓存（秒开），同时后台拉新版本，下次打开就是新的 */
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.origin !== location.origin) return;      /* 网易云封面等外链不插手 */
+  const isDoc = req.mode === 'navigate';
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    const net = fetch(req).then(r => {
+      if (r && r.ok) cache.put(req, r.clone());
+      return r;
+    }).catch(() => hit);
+    if (hit) { net; return hit; }                 /* 有缓存立刻给，更新留给后台 */
+    return net;
+  })());
+});
