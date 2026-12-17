@@ -34,6 +34,8 @@
   --phead:71px;
   --footh:49px;
   --nowgap:14px;
+  /* 整块（.pin）高度，也就是白线的 y：首帧先用这个兜底，JS 量到实际值后覆盖 */
+  --pinh:348px;
 }
 html[data-theme="dark"]{
   --bg:#06080c;
@@ -96,6 +98,10 @@ html[data-theme="light"]{
 html,body{margin:0;padding:0}
 /* 横向裁切放在 html 上：放 body 会让 body 变成滚动容器，Safari 里后代 sticky 会失效 */
 html{overflow-x:clip}
+/* 背景云层是一张 absolute 的大画布（视口高 ×1.5），内容比它短时它会把文档
+   撑出一截多余滚动，整块吸附后这点余量会让「滚到底」多走一小段却不位移。
+   纵向也裁掉：clip 不生成滚动容器，sticky 照常相对视口工作 */
+body{overflow-y:clip}
 /* 只留右侧那条自定义轨道，系统原生滚动条藏掉，免得看着像两条 */
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar{width:0;height:0;display:none}
@@ -1563,15 +1569,17 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
   /* 宽屏跟手机端同一套：心动卡和随机曲目也钉住，面板补位，往上滑整块退回原位 */
   body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
   body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
-  body:not(.artist-open) .pane{padding-top:calc(var(--tbh,0px) + var(--pinpad,0px))}
 }
 /* ===== 歌单独立滚动：面板钉住不动，只有列表在自己的框里滚，内容物理上出不了这一块 ===== */
 .pane{
-  position:sticky;top:0;z-index:12;
-  height:100vh;height:100svh;
+  /* 整块吸附：.pin 占掉视口顶部 --pinh，面板就从它下缘起、并把高度收掉同一段，
+     两块同步到位的距离刚好等于心动卡那段的文档高度，中途不会出现空洞或错位 */
+  position:sticky;top:var(--pinh,0px);z-index:12;
+  height:calc(100svh - var(--pinh,0px));
   display:flex;flex-direction:column;
-  padding-top:var(--tbh,0px);
 }
+/* 歌手页的 av-head 已经并进同一个 .pin，表头、白线都在整块里，
+   所以下面这几条给「表头留在列表区」准备的特例全部作废，两页共用同一套几何 */
 .pane-top{
   flex:0 0 auto;position:relative;z-index:2;
   /* 底边的 6px 让位给了白光切线所在的「列表头」：线要贴着头部行下缘，不能被这块的 padding 顶开 */
@@ -1583,6 +1591,29 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
 /* 固定区规约：歌手页的表头（av-head）自己长到和歌单页同一个槽高（--phead），
    这 6px 留白就不再需要了——两页的白光横线仍落在同一个 y（手机 348 / 宽屏 334） */
 body.artist-open .pane-top{padding-bottom:0}
+/* ===== 整块吸附（方案 2）：.pin 是唯一一层 sticky =====
+   心动卡 / 随机曲目 / 曲风栏 / 歌手栏 / 滑轨 / 表头 / 白线 全在它里面，
+   块内各块不再自己吸顶，整块一起钉住，中间不会出现「内容从条下面追上来」的空洞 */
+.pin{
+  position:sticky;top:0;z-index:16;
+  /* 刻意不用 flex：块容器的子元素 margin 还能互相折叠/穿出，
+     这块的内部间距就和拆开之前一模一样，高度才是 348/334 那个数 */
+}
+/* 只在这块真的吸住之后才铺玻璃底：滚到顶之前保持全透明，不出脏边 */
+.pin::before{
+  content:"";position:absolute;inset:0 0 -1px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(6,8,12,.97) 0%,
+    rgba(6,8,12,.95) 55%,
+    rgba(6,8,12,.74) 100%);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  opacity:0;transition:opacity .22s ease;
+}
+.pin.stuck::before{opacity:1}
+/* 块内三块回到流内：吸顶位置由整块统一决定 */
+.pin .now-wrap,.pin .random-btn,.pin .pane-top{
+  position:relative !important;top:auto !important;
+}
 .pane-scroll{
   position:relative;z-index:1;
   flex:1 1 auto;min-height:0;
@@ -1598,9 +1629,8 @@ html.in-wechat{--bbar:76px}
 html.in-wechat .pane{padding-bottom:var(--bbar,0px)}
 /* 原生细灰条在手机上几乎看不见，收掉，自己画一条常在的滑轨 */
 .pane-scroll::-webkit-scrollbar{width:0;height:0;display:none}
-/* 歌手页：心动卡 / 随机曲目 / 表头整块钉住，只有下面的歌曲列表滚动 */
-/* 顶上留一格刚好容得下描边呼吸光的间距，卡片上弧不被视口切掉 */
-body.artist-open #pane{padding-top:calc(var(--tbh,0px))}
+/* 歌手页：原来靠三块各自 sticky + --navfix 下推，整块吸附接管后这些全部作废，
+   位置由 .pin 统一给（规则留在下面只为比对，已被 .pin 内的 !important 覆盖） */
 body.artist-open .now-wrap{
   position:sticky;top:calc(var(--tbh,0px));z-index:14;
 }
@@ -1608,18 +1638,12 @@ body.artist-open .random-btn{
   /* 与初始页一致：心动条和随机曲目之间就是 14px（页面里那两个 margin 折叠出来的结果） */
   position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
 }
-/* pane 本体不动，只在它里面把表头往下推开一段，正好让给上面那两块 */
-body.artist-open .pane-top{margin-top:var(--navfix,0px)}
-/* 歌单页：心动卡和随机曲目也钉住（和歌手页同一套），面板再往下让出这段高度；
-   三者吸附点算好是同一下滚距离，不会互相错位 */
+/* 表头不再需要下推：它已经在 .pin 里，天然接在曲风栏下面 */
+body.artist-open .pane-top{margin-top:0}
+/* 歌单页：整块吸附后，pinpad 那套逐帧顶替作废，面板只需要让出整块高度（见 .pane 的 --pinh） */
 @media (max-width:520px){
   body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
   body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
-  /* 面板跟这两块停在同一高度，自身缩掉这段；末尾补同高的下边距给 sticky 留停靠位。
-     main 起个 BFC，这段下边距才不会折到外面去，页面总高也就不会变 */
-  /* 面板往上滑的这段（--pinpad，滚动时由 JS 逐帧算）正好抵消心动卡和随机曲目占去的高度，
-     曲风栏视觉上始终停在它们下面，页面顶部的时候它是 0，不会多出空洞 */
-  body:not(.artist-open) .pane{padding-top:calc(var(--tbh,0px) + var(--pinpad,0px))}
 }
 
 /* ===== 进歌手页：0—334 这整块（心动卡 / 随机曲目 / 固定栏）一起渐入，不做位移 ===== */
@@ -1638,9 +1662,8 @@ body.artist-open.is-entering .pane-top{
   position:absolute;right:calc(var(--wp,16px) * -1);width:5px;z-index:7;pointer-events:none;
   touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
   border-radius:999px 0 0 999px;
-  /* 滑轨方案1：几何静态化——顶端贴在白线上，底端压在页脚上沿。
-     两端都交给 CSS，不再读列表区的 rect，字母条展开/收起也牵不动它 */
-  top:calc(var(--tbh,0px) + var(--pinpad,0px) + var(--ptop,174px));
+  /* 滑轨方案1 + 整块吸附：顶端贴白线 = 面板顶（.pin 下缘），底端压页脚上沿 */
+  top:0;
   bottom:calc(var(--footh,49px) + var(--bbar,0px));
   /* 两端淡出：上端不硬碰到固定栏，下端也不切断 */
   background:linear-gradient(180deg,
@@ -1656,7 +1679,7 @@ body.artist-open.is-entering .pane-top{
 /* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
 body.alpha-on .pane-bar{opacity:0 !important;pointer-events:none !important}
 /* 滑轨方案1 / 固定区规约：固定栏（曲风/歌手/表头）的总高与表头槽高，手机 174·71、宽屏 160·57 */
-@media (min-width:521px){:root{--ptop:160px;--phead:57px}}
+@media (min-width:521px){:root{--ptop:160px;--phead:57px;--pinh:334px}}
 /* 手指热区：左右各多 9px，别逼人瞄准 5px */
 .pane-bar::before{content:"";position:absolute;left:-9px;right:0;top:-8px;bottom:-8px;border-radius:999px 0 0 999px}
 /* 滚动/拖动时淡入，同时才允许按住它拖；静止时完全不可触摸，不会误触 */
@@ -1728,6 +1751,9 @@ html[data-theme="light"] .pane-bar>i{
       <span>And never let go till we&rsquo;re gone.</span>
     </p>
 
+    <!-- ===== 整块吸附：心动卡 + 随机曲目 + 固定栏（曲风/歌手/滑轨/表头/白线）
+         装在同一层 .pin 里，只有这一层 sticky，块内各块不再自己吸顶 ===== -->
+    <div class="pin" id="pin">
     <div class="now-wrap">
     <section class="now is-picked">
       <span class="now-halo" aria-hidden="true"></span>
@@ -1754,8 +1780,7 @@ html[data-theme="light"] .pane-bar>i{
       <span class="rb-txt">随机曲目</span>
     </button>
 
-    <section class="pane" id="pane">
-      <div class="pane-top" id="paneTop">
+    <div class="pane-top" id="paneTop">
       <section class="filters">
       <div class="f-row f-row-tag">
         <span class="f-label" id="tagLabel">曲风</span>
@@ -1804,7 +1829,9 @@ html[data-theme="light"] .pane-bar>i{
       <i class="cut" aria-hidden="true"></i>
       <div class="alpha-bar" id="alphaBar"></div>
       </div><!-- /pane-top -->
+    </div><!-- /pin -->
 
+    <section class="pane" id="pane">
       <div class="pane-scroll" id="paneScroll">
       <ul class="list" id="list"></ul>
 
@@ -2983,6 +3010,8 @@ function scrollContentTop(el){
   let isMobile = mqMobile.matches;
   /* 吸附那两块（心动卡 + 随机曲目）的高度缓存：滚动热路径只读缓存，不量 DOM */
   let nvCache = -1, nhCache = -1;
+  /* 整块吸附：.pin 的高度（= 白线的 y）和它在文档里的位置，都缓存，滚动时不量 DOM */
+  var pinRef = null, pinHCache = -1, pinDocTop = -1, pinStuck = false;
 
   function syncOffsets(){
     /* 歌单标题这行永远贴屏幕最上端，胶囊拉出来就盖在它上面那一截上 */
@@ -3018,6 +3047,8 @@ function scrollContentTop(el){
        顺带把缓存刷新掉，滚动时就不用再量 */
     pinGeom(true);
     measurePaneDocTop();
+    /* 整块的文档位置会随上面那些块变高变矮而移动，缓存跟着作废 */
+    pinDocTop = -1;
   }
 
   /* 面板在文档里离顶多远。滚动时用它换算出「面板顶还剩多少」，
@@ -3057,6 +3088,15 @@ function scrollContentTop(el){
       nhCache = nh;
       document.documentElement.style.setProperty('--nowh', nh + 'px');
     }
+    /* 整块（心动卡 + 随机曲目 + 固定栏）的实际高度：白线 y、列表让位、滑轨顶端都用它 */
+    const pe = pinRef || (pinRef = document.getElementById('pin'));
+    if(pe){
+      const ph = Math.round(pe.offsetHeight);
+      if(ph > 40 && ph !== pinHCache){
+        pinHCache = ph;
+        document.documentElement.style.setProperty('--pinh', ph + 'px');
+      }
+    }
     const nv = navFixPx(nw, rb);
     if(nv !== nvCache){
       nvCache = nv;
@@ -3072,27 +3112,20 @@ function scrollContentTop(el){
     tuck(false);
     const paneEl = paneRef || (paneRef = document.getElementById('pane'));
     if(!paneEl) return;
-    if(!document.body.classList.contains('artist-open')){
-      /* 歌单页：面板往上滑多少，内部就补多少，曲风栏视觉上一直贴在随机曲目下面。
-         补的值逐帧算，页面顶部时是 0，所以不会多出空洞。
-         这里不取整：取整会让曲风栏跟着手指一格一格地跳 */
-      const nv = pinGeom() || 174;
-      /* 面板顶塌到 0 之后 sticky 就把它钉死了，再往上滑它也不再往上走：
-         所以不读 rect，用文档顶减去已滚距离就够了，全程纯算术 */
-      if(!paneDocTop) measurePaneDocTop();
-      const top = Math.max(0, paneDocTop - (window.scrollY || 0));
-      const pad = Math.max(0, nv - top);
-      if(Math.abs(pad - pinPad) > 0.35){
-        pinPad = pad;
-        document.documentElement.style.setProperty('--pinpad', pad.toFixed(2) + 'px');
+    /* 整块吸附后不再需要逐帧顶替（原 pinpad 那套）：pin 自己贴在 0，面板用固定的
+       --pinh 让位，两边都是常数，滚动里一次 DOM 都不用读 */
+    if(document.body.classList.contains('artist-open')) pinGeom(true);
+    /* 玻璃底只在这块真的吸住之后才铺出来 */
+    const pe = pinRef || (pinRef = document.getElementById('pin'));
+    if(pe){
+      if(pinDocTop < 0){
+        /* 用 rect 量文档位置（offsetTop 累加会把 margin 漏掉，会早几像素触发）。
+           已经吸住时 rect.top 是 0，那就拿当前位置当落点，误差只有一帧 */
+        const _r = pe.getBoundingClientRect();
+        pinDocTop = Math.round(_r.top > 0.5 ? _r.top + (window.scrollY || 0) : (window.scrollY || 0));
       }
-    } else {
-      if(pinPad !== 0){
-        pinPad = 0;
-        document.documentElement.style.setProperty('--pinpad', '0px');
-      }
-      /* 歌手页不动 padding，靠 --navfix 给 pane-top 让位；高度变了要重量一次 */
-      pinGeom(true);
+      const st = (window.scrollY || 0) >= pinDocTop - 0.5;
+      if(st !== pinStuck){ pinStuck = st; pe.classList.toggle('stuck', st); }
     }
   }
   function onScroll(){ if(!raf) raf = requestAnimationFrame(update); }
@@ -3266,11 +3299,12 @@ function openArtist(name, album, focusSong, restore){
   const avEl = $('#artistView');
   avCloseToken++;
   avEl.hidden = false;
-  /* 表头挪到滚动区外面：不吃背景，列表也不会从它背后穿过去 */
+  /* 表头并进整块吸附：和曲风栏、歌手栏一起装进 .pin，
+     白线（av-head 底边那条）自然落在整块底缘，和歌单页同一个位置 */
   const avHeadEl = document.querySelector('.av-head');
-  const paneScrollEl = document.getElementById('paneScroll');
-  if(avHeadEl && paneScrollEl && avHeadEl.parentElement !== paneScrollEl.parentElement){
-    paneScrollEl.parentNode.insertBefore(avHeadEl, paneScrollEl);
+  const pinEl = document.getElementById('pin');
+  if(avHeadEl && pinEl && avHeadEl.parentElement !== pinEl){
+    pinEl.appendChild(avHeadEl);
   }
   document.body.classList.add('artist-open');
   /* 从列表进来：固定栏从下方升上来落位。页内换歌手不再滑，免得每次换人都弹一下 */
@@ -3312,9 +3346,11 @@ function openArtist(name, album, focusSong, restore){
       if(target) inner = Math.max(0, absTop(target) - base);
     }
     ps.scrollTop = inner;
-    /* 整页落到底：pane 顶到视口，心动卡 / 随机曲目 / 表头当场就是钉住的状态 */
+    /* 整页落到底：面板顶的目标就是整块高度 —— 表头已经并进整块，和歌单页同一个数 */
     window.scrollTo(0, document.documentElement.scrollHeight);
-    const gap = Math.round(pane.getBoundingClientRect().top);
+    const _cs = getComputedStyle(document.documentElement);
+    const _pinh = Math.round(parseFloat(_cs.getPropertyValue('--pinh')) || 0);
+    const gap = Math.round(pane.getBoundingClientRect().top - _pinh);
     if(gap > 0){
       const cur = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
       document.body.style.paddingBottom = Math.round(cur + gap) + 'px';
@@ -3493,7 +3529,12 @@ function renderList(){
     }
     if(alphaBtn) alphaBtn.classList.toggle('on', !!grouped && alphaBar.classList.contains('on'));
     /* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
-    document.body.classList.toggle('alpha-on', !!grouped && alphaBar.classList.contains('on'));
+    const aOn = !!grouped && alphaBar.classList.contains('on');
+    if(aOn !== document.body.classList.contains('alpha-on')){
+      document.body.classList.toggle('alpha-on', aOn);
+      /* 字母条在整块里，展开会让整块变高：白线、面板让位、滑轨顶端都要跟着重量一次 */
+      if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
+    }
   }
 
   const box = $('#list');
@@ -4982,11 +5023,33 @@ requestAnimationFrame(loop);
   });
 })();
 
+/* 整块的高度会变（字母条展收、曲风栏换行、心动卡两行变三行），
+   一变就把 --pinh 重量一次：白线、面板让位、滑轨顶端全靠它 */
+(function(){
+  var pin = document.getElementById('pin');
+  if(!pin || typeof ResizeObserver !== 'function') return;
+  var last = pin.offsetHeight;
+  new ResizeObserver(function(){
+    var h = pin.offsetHeight;
+    if(Math.abs(h - last) < 2) return;
+    last = h;
+    document.documentElement.style.setProperty('--pinh', h + 'px');
+    if(window.__dadaBarSync) window.__dadaBarSync();
+    if(window.__dadaPinUpdate) window.__dadaPinUpdate();
+  }).observe(pin);
+})();
+
 /* 字母条展开时，底部留白交给它自己撑，列表头就不再补那块实底 */
 (function(){
   var bar = document.getElementById('alphaBar');
   if(!bar) return;
-  function sync(){ document.body.classList.toggle('alpha-on', bar.classList.contains('on')); }
+  function sync(){
+    const v = bar.classList.contains('on');
+    if(v === document.body.classList.contains('alpha-on')) return;
+    document.body.classList.toggle('alpha-on', v);
+    /* 整块高度跟着变，白线 / 面板让位 / 滑轨顶端重量一次 */
+    if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
+  }
   sync();
   if(window.MutationObserver){
     new MutationObserver(sync).observe(bar, {attributes:true, attributeFilter:['class']});
