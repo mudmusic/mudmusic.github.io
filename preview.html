@@ -211,16 +211,27 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
 
 /* 平时顶栏收在屏幕上方，只留一条小横线；按住横线往下拉，玻璃框才滑出来 */
-/* 小把手独立贴在视口顶上：位移量和胶囊滑出的路程一致（51 vs 50），
-   所以拉开/收起的过程中它始终贴着胶囊下沿，不会飘开 */
+/* 小把手：胶囊出来时先跟着滑到胶囊下沿，再往上钻进胶囊里淡掉；
+   收起来时反向——从胶囊里退出来、落回屏幕顶那 5px。
+   热区一直在最顶上，看不见也能往上推收起 */
 .bargrip{
   position:fixed;left:50%;top:0;transform:translateX(-50%);
   width:64px;height:5px;border-radius:0 0 8px 8px;
   background:rgba(255,255,255,.3);z-index:27;
   touch-action:none;cursor:pointer;
-  transition:top .26s cubic-bezier(.3,.7,.2,1);
 }
-body:not(.bar-hidden) .bargrip{top:calc(var(--tbh,56px) - 5px)}
+@keyframes gripIn{
+  0%{top:0;opacity:1}
+  55%{top:46px;opacity:1}
+  100%{top:36px;opacity:0}
+}
+@keyframes gripOut{
+  0%{top:36px;opacity:0}
+  50%{top:46px;opacity:1}
+  100%{top:0;opacity:1}
+}
+body:not(.bar-hidden) .bargrip{animation:gripIn .36s cubic-bezier(.3,.7,.2,1) forwards}
+body.bar-hidden .bargrip{animation:gripOut .36s cubic-bezier(.3,.7,.2,1) forwards}
 .bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:0;height:14px}
 html[data-theme="light"] .bargrip{background:rgba(36,48,64,.34)}
 /* 顶栏 */
