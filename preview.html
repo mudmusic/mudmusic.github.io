@@ -219,7 +219,7 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
   touch-action:none;cursor:pointer;
 }
 .bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:-2px;height:14px}
-html[data-theme="light"] .bargrip{background:rgba(18,28,42,.28)}
+html[data-theme="light"] .bargrip{background:rgba(96,112,138,.34)}
 /* 顶栏 */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -236,7 +236,7 @@ html[data-theme="light"] .bargrip{background:rgba(18,28,42,.28)}
 body.bar-hidden .topbar{
   transform:translateY(calc(-100% - 8px));
   opacity:1;pointer-events:none;
-  border-color:transparent;box-shadow:none;
+  border-color:transparent !important;box-shadow:none !important;
 }
 body.bar-hidden .bargrip{pointer-events:auto}
 /* 拉出来的时候，玻璃要能压在同色底衬上看得出层次，不然整条糊成一块黑 */
@@ -246,9 +246,9 @@ body:not(.bar-hidden) .topbar{
   box-shadow:0 22px 48px -30px rgba(0,0,0,.98),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.07);
 }
 html[data-theme="light"] body:not(.bar-hidden) .topbar{
-  border-color:rgba(96,112,138,.38);
-  background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(228,234,243,.66));
-  box-shadow:0 18px 40px -30px rgba(40,60,90,.45),inset 0 1px 0 rgba(255,255,255,.95);
+  border-color:rgba(110,126,150,.44);
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(240,244,250,.78));
+  box-shadow:0 16px 36px -22px rgba(60,78,104,.5),inset 0 1px 0 rgba(255,255,255,.95);
 }
 /* 胶囊外沿再罩一层略大的模糊：被遮住的内部够糊，没遮住的边缘也吃到 4px 模糊，
    玻璃和底图之间不再是硬切的一刀 */
@@ -260,9 +260,9 @@ html[data-theme="light"] body:not(.bar-hidden) .topbar{
 }
 body.bar-hidden .topbar::before{display:none}
 html[data-theme="light"] .topbar{
-  border-color:rgba(118,130,148,.34);
-  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(243,246,251,.76));
-  box-shadow:0 18px 40px -30px rgba(40,60,90,.55),inset 0 1px 0 rgba(255,255,255,.9);
+  border-color:rgba(126,140,162,.36);
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(244,247,251,.8));
+  box-shadow:0 14px 32px -24px rgba(60,78,104,.42),inset 0 1px 0 rgba(255,255,255,.92);
 }
 .top-label{
   font-family:'Gabriola','Segoe Script','Snell Roundhand','Brush Script MT',cursive;
@@ -1627,6 +1627,13 @@ body.artist-open .pane-top{padding-bottom:0}
     rgba(26,28,33,.76) 100%);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   opacity:0;transition:opacity .22s ease;
+}
+/* 白天换成浅色磨砂：夜间那层近黑的灰玻璃压在浅背景上会整块发脏、字也糊 */
+html[data-theme="light"] .pin::before{
+  background:linear-gradient(180deg,
+    rgba(250,252,255,.95) 0%,
+    rgba(247,250,254,.9) 60%,
+    rgba(240,245,251,.78) 100%);
 }
 .pin.stuck::before{opacity:1}
 /* 块内三块回到流内：吸顶位置由整块统一决定 */
