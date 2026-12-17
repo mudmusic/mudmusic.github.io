@@ -1623,20 +1623,32 @@ body.artist-open.is-entering .pane-top{
   100%{opacity:1}
 }
 .pane-bar{
-  position:absolute;right:calc(var(--wp,16px) * -1);width:5px;z-index:7;pointer-events:auto;
+  position:absolute;right:calc(var(--wp,16px) * -1);width:5px;z-index:7;pointer-events:none;
   touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
   border-radius:999px 0 0 999px;
+  /* 滑轨方案1：几何静态化——顶端贴在白线上，底端压在页脚上沿。
+     两端都交给 CSS，不再读列表区的 rect，字母条展开/收起也牵不动它 */
+  top:calc(var(--tbh,0px) + var(--pinpad,0px) + var(--ptop,174px));
+  bottom:calc(var(--footh,49px) + var(--bbar,0px));
   /* 两端淡出：上端不硬碰到固定栏，下端也不切断 */
   background:linear-gradient(180deg,
     rgba(255,255,255,0) 0,
     rgba(255,255,255,.09) 14px,
     rgba(255,255,255,.09) calc(100% - 20px),
     rgba(255,255,255,0) 100%);
-  opacity:.62;transition:opacity .26s ease;
+  /* 滑轨方案1：静止时不出现，滚动或拖动才淡入 */
+  opacity:0;transition:opacity .22s ease;
 }
+/* 内容不足一屏：无论怎么滚都不出现，也不吃触摸 */
+.pane-bar.empty{opacity:0 !important;pointer-events:none}
+/* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
+body.alpha-on .pane-bar{opacity:0 !important;pointer-events:none !important}
+/* 滑轨方案1：固定栏（曲风/歌手/表头）的总高，手机 174、宽屏 160 */
+@media (min-width:521px){:root{--ptop:160px}}
 /* 手指热区：左右各多 9px，别逼人瞄准 5px */
 .pane-bar::before{content:"";position:absolute;left:-9px;right:0;top:-8px;bottom:-8px;border-radius:999px 0 0 999px}
-.pane-bar.live{opacity:1}
+/* 滚动/拖动时淡入，同时才允许按住它拖；静止时完全不可触摸，不会误触 */
+.pane-bar.live{opacity:1;pointer-events:auto}
 .pane-bar.dragging{cursor:grabbing;opacity:1}
 .pane-bar>i{
   display:block;width:100%;height:40px;border-radius:999px 0 0 999px;
@@ -1655,7 +1667,7 @@ html[data-theme="light"] .pane-bar>i{
   box-shadow:0 0 8px -3px rgba(18,28,42,.4);}
 .pane-scroll>.list{padding-bottom:36px}
 /* 页脚常驻在滚动区外面：它顶上那道横线就是滑轨的下限 */
-#pane>.foot{margin-top:0;padding:13px 0 15px;flex:0 0 auto;z-index:2;
+#pane>.foot{margin-top:0;padding:0;height:var(--footh,49px);flex:0 0 var(--footh,49px);align-items:center;z-index:2;
   background:transparent;position:relative}
 </style>
 </head>
@@ -1847,12 +1859,8 @@ function scTo(y, behavior){
   var cH = -1, cSh = -1, cTrack = -1, cTh = 30, hideT = 0;
 
   function place(){
-    var pr = pane.getBoundingClientRect();
-    /* 轨道只在列表滚动区里走：对齐 #paneScroll 的顶边，而不是 paneTop 的底边
-       （歌手页里表头被移出滚动区，两者之间还夹着那一条，用底边会让滑轨压到表头上） */
-    var off = sc.getBoundingClientRect().top - pr.top;
-    bar.style.top = Math.round(off + 15) + 'px';
-    bar.style.height = Math.max(0, Math.round(sc.clientHeight - 26)) + 'px';
+    /* 滑轨方案1：轨道几何全部交给 CSS（顶端贴白线、底端压页脚），
+       这里不再写 top/height，只负责量尺和画点 */
     measure();
     pos();
   }
@@ -1863,7 +1871,8 @@ function scTo(y, behavior){
     cH = h; cSh = sh; cTrack = track;
     cTh = Math.min(track, Math.max(30, Math.round(h * h / Math.max(1, sh))));
     thumb.style.height = cTh + 'px';
-    bar.style.opacity = (sh <= h + 2) ? '0' : '';
+    /* 内容不足一屏时整条不出现（用 class，别写内联 opacity） */
+    bar.classList.toggle('empty', sh <= h + 2);
   }
   function pos(){
     if(!cTrack) return;
@@ -1905,7 +1914,9 @@ function scTo(y, behavior){
     var span = Math.max(1, track - th);
     var max = Math.max(0, cSh - cH);
     if(max <= 0) return;
-    sc.scrollTop = drag.top + (e.clientY - drag.y) / span * max;
+    /* 手感按「列表可视高度」归一：1px 拖动 = 列表高度的 1/cH。
+       这样以后轨道再改长短，拖起来的灵敏度都不会变 */
+    sc.scrollTop = drag.top + (e.clientY - drag.y) / Math.max(1, cH) * max;
     e.preventDefault();
   }, {passive:false});
   function endDrag(e){
@@ -3469,6 +3480,8 @@ function renderList(){
       alphaBar.innerHTML = '';
     }
     if(alphaBtn) alphaBtn.classList.toggle('on', !!grouped && alphaBar.classList.contains('on'));
+    /* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
+    document.body.classList.toggle('alpha-on', !!grouped && alphaBar.classList.contains('on'));
   }
 
   const box = $('#list');
