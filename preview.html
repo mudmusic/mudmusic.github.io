@@ -211,13 +211,13 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
 
 /* 平时顶栏收在屏幕上方，只留一条小横线；按住横线往下拉，玻璃框才滑出来 */
-/* 小把手：胶囊出来时先跟着滑到胶囊下沿，再往上钻进胶囊里淡掉；
-   收起来时反向——从胶囊里退出来、落回屏幕顶那 5px。
-   热区一直在最顶上，看不见也能往上推收起 */
+/* 小把手：胶囊出来时跟着滑到它下沿，再往上钻进胶囊、渐隐在胶囊后面消失；
+   收起来时反向——从胶囊后面退下来、落回屏幕顶那 5px。
+   z-index 压在 .wrap(2) 之下，所以一进胶囊的范围就被挡住，不会浮在玻璃上 */
 .bargrip{
   position:fixed;left:50%;top:0;transform:translateX(-50%);
   width:64px;height:5px;border-radius:0 0 8px 8px;
-  background:rgba(255,255,255,.3);z-index:27;
+  background:rgba(255,255,255,.3);z-index:1;
   touch-action:none;cursor:pointer;
 }
 @keyframes gripIn{
@@ -5060,6 +5060,12 @@ requestAnimationFrame(loop);
   grip.addEventListener('click', function(){
     if(moved){ moved = false; return; }
     setBar(!document.body.classList.contains('bar-hidden'));
+  });
+  /* 把手收进胶囊后面之后点不到它了，所以胶囊自己也能收：点标题栏空白（不含按钮）收起 */
+  bar.addEventListener('click', function(e){
+    if(e.target.closest('button')) return;
+    if(document.body.classList.contains('bar-hidden')) return;
+    setBar(true);
   });
 })();
 
