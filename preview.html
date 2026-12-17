@@ -211,16 +211,14 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
 
 /* 平时顶栏收在屏幕上方，只留一条小横线；按住横线往下拉，玻璃框才滑出来 */
+/* 小把手挂在胶囊下沿，是胶囊的一部分，跟着它一起动，永远不会脱开 */
 .bargrip{
-  position:fixed;left:50%;top:0;transform:translateX(-50%);
+  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
   width:64px;height:5px;border-radius:0 0 8px 8px;
-  background:rgba(255,255,255,.3);z-index:27;
+  background:rgba(255,255,255,.3);z-index:1;
   touch-action:none;cursor:pointer;
-  transition:top .26s cubic-bezier(.3,.7,.2,1),opacity .18s ease;
 }
-/* 胶囊出来以后，横线贴着它下沿凸出来，随时可以推回去 */
-body:not(.bar-hidden) .bargrip{top:calc(var(--tbh,56px) - 5px)}
-.bargrip::before{content:'';position:absolute;left:-30px;right:-30px;top:0;height:18px}
+.bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:-2px;height:14px}
 html[data-theme="light"] .bargrip{background:rgba(18,28,42,.28)}
 /* 顶栏 */
 .topbar{
@@ -233,7 +231,14 @@ html[data-theme="light"] .bargrip{background:rgba(18,28,42,.28)}
   backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
   transition:transform .26s cubic-bezier(.3,.7,.2,1),opacity .22s ease;
 }
-body.bar-hidden .topbar{transform:translateY(-160%);opacity:0;pointer-events:none}
+/* 收起时整个胶囊滑到视口上方，只让下沿那把 5px 的小把手露在顶上；
+   不再用 opacity 淡出，否则把手一起淡掉就拉不出来了 */
+body.bar-hidden .topbar{
+  transform:translateY(calc(-100% - 8px));
+  opacity:1;pointer-events:none;
+  border-color:transparent;box-shadow:none;
+}
+body.bar-hidden .bargrip{pointer-events:auto}
 /* 拉出来的时候，玻璃要能压在同色底衬上看得出层次，不然整条糊成一块黑 */
 body:not(.bar-hidden) .topbar{
   border-color:rgba(255,255,255,.46);
@@ -1714,7 +1719,6 @@ html[data-theme="light"] .pane-bar>i{
 </head>
 <body class="bar-hidden">
 
-<div class="bargrip" id="barGrip" aria-hidden="true"></div>
 <div class="bglayer"></div>
 <canvas id="ambience"></canvas>
 <div class="beam"></div>
@@ -1724,6 +1728,7 @@ html[data-theme="light"] .pane-bar>i{
 <div class="wrap">
 
   <div class="topbar">
+    <div class="bargrip" id="barGrip" aria-hidden="true"></div>
     <span class="top-label">Dada</span>
     <div class="top-actions">
       <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button>
