@@ -227,11 +227,12 @@ html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%
 }
 @keyframes gripOut{
   0%{top:36px;opacity:0}
-  50%{top:46px;opacity:1}
+  52%{top:36px;opacity:0}
+  53%{top:0;opacity:0}
   100%{top:0;opacity:1}
 }
 body:not(.bar-hidden) .bargrip{animation:gripIn .36s cubic-bezier(.3,.7,.2,1) forwards}
-body.bar-hidden .bargrip{animation:gripOut .36s cubic-bezier(.3,.7,.2,1) forwards}
+body.bar-hidden .bargrip{animation:gripOut .52s cubic-bezier(.3,.7,.2,1) forwards}
 .bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:0;height:14px}
 html[data-theme="light"] .bargrip{background:rgba(36,48,64,.34)}
 /* 顶栏 */
