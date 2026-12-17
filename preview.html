@@ -25,6 +25,15 @@
   --r:20px;
   /* 心动栏呼吸的统一节拍：外框、内圈微光、封面黑边全部引用这一个值 */
   --breathe:4.6s;
+  /* ===== 固定区规约（心动条 → 白光分割线）=====
+     歌单页和歌手页共用下面这几个值，两页的这块永远同高同位：
+       --phead   表头槽高度：手机 71、宽屏 57（list-head 与 av-head 共用）
+       --ptop    固定栏总高（曲风栏 + 表头）：手机 174、宽屏 160
+       --footh   页脚高度：49（两页一致，滑轨的底端就压在它上沿）
+     白线 y 天然等于 tbh + pinpad + ptop，因此手机恒为 348、宽屏恒为 334 */
+  --phead:71px;
+  --footh:49px;
+  --nowgap:14px;
 }
 html[data-theme="dark"]{
   --bg:#06080c;
@@ -1412,7 +1421,7 @@ body.artist-open .filters{margin:0 0 6px;padding:0}
 body.artist-open .kitty{display:none}
 body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
 /* 随机曲目跟着心动卡一起吸顶，让开卡片的呼吸光晕，别被它压住 */
-body.artist-open #randomBtn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + 14px);z-index:20}
+body.artist-open #randomBtn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:20}
 /* 歌手页 / 专辑页：心动卡右上角那颗圆形随机按钮留着，整颗贴在卡里（抽的还是这位歌手的歌） */
 body.artist-open .now #pickBtn{display:inline-flex}
 
@@ -1519,14 +1528,14 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
   .list-head{z-index:17}
   /* 多出的 6px 是原来 pane-top 底边那段留白：现在白光切线挂在列表头下缘，留白得算进这一行，
      这样线还落在 348，和歌手页一样，字母条展开也不会把线推走 */
-  .list-head{min-height:71px}
+  .list-head{min-height:var(--phead,71px)}
   .list-head h3{padding-left:6px}
   /* 字母条排在这一行下面 */
   .alpha-bar{padding-left:6px}
   /* 歌手页 / 专辑页：曲风栏和歌手栏都留在返回键那栏之上；上下留白和歌单页一模一样 */
   body.artist-open .filters{margin:-8px 0 0;padding:8px 0 0}
   /* 这一行仍是 65：歌单页把多出来的 6px 留在了自己的列表头上，两页白光横线照样落在同一个 y */
-  body.artist-open .av-head{min-height:65px}
+  body.artist-open .av-head{min-height:var(--phead,71px)}
   body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
 }
@@ -1543,15 +1552,17 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
   .list-head{flex-wrap:wrap}
   /* 宽屏歌单页这一行只有 31px 高，补到和歌手页同高（51），两页白光横线才落到同一个 y；
      再多 6px 补回 pane-top 让出去的那段底边留白，线就贴着这一行的下缘 */
-  .list-head{min-height:57px}
+  .list-head{min-height:var(--phead,57px)}
   .list-head>.lh-row2{flex:0 0 auto;justify-content:flex-end}
   /* 宽屏歌手页也留着曲风行：两页曲风栏同高，分界线才落在同一个高度 */
   body.artist-open .filters{margin:0;padding:0}
+  /* 固定区规约：宽屏下 av-head 也用歌单页的槽高（57），两边表头同起点同终点 */
+  body.artist-open .av-head{min-height:var(--phead,57px)}
   body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
   /* 宽屏跟手机端同一套：心动卡和随机曲目也钉住，面板补位，往上滑整块退回原位 */
   body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
-  body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + 14px);z-index:15}
+  body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
   body:not(.artist-open) .pane{padding-top:calc(var(--tbh,0px) + var(--pinpad,0px))}
 }
 /* ===== 歌单独立滚动：面板钉住不动，只有列表在自己的框里滚，内容物理上出不了这一块 ===== */
@@ -1569,8 +1580,9 @@ html[data-theme="light"] .kitty-bubble{background:#0b1017;color:#fff}
   /* 整块固定栏不再铺底图，跟歌手页一样只留一条发光缝线做分割 */
   background:none;border:0;border-radius:0;box-shadow:none;
 }
-/* 歌手页没有 .cut（它的线挂在 av-head 下缘），这 6px 留白还回去，两页的线才在同一个 y */
-body.artist-open .pane-top{padding-bottom:6px}
+/* 固定区规约：歌手页的表头（av-head）自己长到和歌单页同一个槽高（--phead），
+   这 6px 留白就不再需要了——两页的白光横线仍落在同一个 y（手机 348 / 宽屏 334） */
+body.artist-open .pane-top{padding-bottom:0}
 .pane-scroll{
   position:relative;z-index:1;
   flex:1 1 auto;min-height:0;
@@ -1594,7 +1606,7 @@ body.artist-open .now-wrap{
 }
 body.artist-open .random-btn{
   /* 与初始页一致：心动条和随机曲目之间就是 14px（页面里那两个 margin 折叠出来的结果） */
-  position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + 14px);z-index:14;
+  position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
 }
 /* pane 本体不动，只在它里面把表头往下推开一段，正好让给上面那两块 */
 body.artist-open .pane-top{margin-top:var(--navfix,0px)}
@@ -1602,7 +1614,7 @@ body.artist-open .pane-top{margin-top:var(--navfix,0px)}
    三者吸附点算好是同一下滚距离，不会互相错位 */
 @media (max-width:520px){
   body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
-  body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + 14px);z-index:15}
+  body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
   /* 面板跟这两块停在同一高度，自身缩掉这段；末尾补同高的下边距给 sticky 留停靠位。
      main 起个 BFC，这段下边距才不会折到外面去，页面总高也就不会变 */
   /* 面板往上滑的这段（--pinpad，滚动时由 JS 逐帧算）正好抵消心动卡和随机曲目占去的高度，
@@ -1643,8 +1655,8 @@ body.artist-open.is-entering .pane-top{
 .pane-bar.empty{opacity:0 !important;pointer-events:none}
 /* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
 body.alpha-on .pane-bar{opacity:0 !important;pointer-events:none !important}
-/* 滑轨方案1：固定栏（曲风/歌手/表头）的总高，手机 174、宽屏 160 */
-@media (min-width:521px){:root{--ptop:160px}}
+/* 滑轨方案1 / 固定区规约：固定栏（曲风/歌手/表头）的总高与表头槽高，手机 174·71、宽屏 160·57 */
+@media (min-width:521px){:root{--ptop:160px;--phead:57px}}
 /* 手指热区：左右各多 9px，别逼人瞄准 5px */
 .pane-bar::before{content:"";position:absolute;left:-9px;right:0;top:-8px;bottom:-8px;border-radius:999px 0 0 999px}
 /* 滚动/拖动时淡入，同时才允许按住它拖；静止时完全不可触摸，不会误触 */
