@@ -1115,6 +1115,15 @@ html[data-theme="light"] .av-head::after{background:linear-gradient(90deg,rgba(2
 #paneScroll.no-scroll{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .av-name{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.02em}
 .av-count{font-size:11.5px;color:var(--faint);margin-left:auto;letter-spacing:.05em}
+/* 歌手页这一行：‹ 名字 · 23 首 · 16 张专辑 ……（右端）按热度 按专辑 */
+.av-head .av-count{order:1;margin-left:0}
+.av-head #avModeHot{order:2;margin-left:auto}
+.av-head #avModeAlbum{order:3}
+/* 返回键：视觉还是 30，热区补到 44；按下立刻有反馈，去掉双击缩放延迟 */
+#avBack{position:relative;touch-action:manipulation}
+#avBack::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:999px}
+#avBack:active{transform:scale(.9);background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+html[data-theme="light"] #avBack:active{background:rgba(18,28,42,.08);border-color:rgba(18,28,42,.34)}
 /* 字母索引：横向一条，和上面那一段连成整块（无圆角无描边，接缝处看不到缝）
    这条永远占着位置：不点亮「按字母」时也只是空着，切换时高度不变、不会漏缝 */
 .alpha-bar{display:flex;align-items:center;gap:2px;min-height:26px;
