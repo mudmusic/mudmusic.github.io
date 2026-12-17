@@ -26,6 +26,8 @@
 --footh:49px;
 --nowgap:14px;
 --pinh:361px;
+--gph:18px;
+--tbhp:18px;
 }
 html[data-theme="dark"]{
 --bg:#06080c;
@@ -181,57 +183,48 @@ background:radial-gradient(120% 80% at 50% 0%,transparent 30%,rgba(0,0,0,.45) 10
 }
 html[data-theme="light"] .vignette{background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(120,140,170,.16) 100%)}
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
-.bargrip{
-position:fixed;left:50%;top:0;transform:translateX(-50%);
-width:64px;height:5px;border-radius:0 0 8px 8px;
-background:rgba(255,255,255,.3);z-index:1;
-pointer-events:none;
+.handgrip{
+position:fixed;left:50%;margin-left:-32px;top:calc(var(--tbh,0px) + 7px);
+width:64px;height:4px;border-radius:2px;
+background:rgba(255,255,255,.34);z-index:27;pointer-events:none;
+transition:top .42s cubic-bezier(.24,.86,.2,1),background .2s;
 }
-.bargrip-hit{
-position:fixed;left:50%;top:0;transform:translateX(-50%);
-width:96px;height:44px;z-index:27;
-pointer-events:none;touch-action:none;
+body.grip-drag .handgrip{transition:none}
+html[data-theme="light"] .handgrip{background:rgba(36,48,64,.34)}
+.handgrip-hit{
+position:fixed;left:50%;margin-left:-60px;top:calc(var(--tbh,0px) - 4px);
+width:120px;height:26px;z-index:28;
+background:transparent;touch-action:none;cursor:grab;
 }
-body.bar-hidden .bargrip-hit{pointer-events:auto;cursor:pointer}
-@keyframes gripIn{
-0%{top:0;opacity:1}
-55%{top:46px;opacity:1}
-100%{top:36px;opacity:0}
+@keyframes sheetClose{
+0%{transform:translateY(var(--pushc,6px))}
+58%{transform:translateY(-2px)}
+100%{transform:none}
 }
-@keyframes gripOut{
-0%{top:36px;opacity:0}
-52%{top:36px;opacity:0}
-53%{top:0;opacity:0}
-100%{top:0;opacity:1}
+body.bar-just-close .pin,
+body.bar-just-close .pane{animation:sheetClose .42s cubic-bezier(.24,.86,.2,1)}
+@media (prefers-reduced-motion:reduce){
+body.bar-just-close .pin,body.bar-just-close .pane{animation:none}
+.handgrip{transition:none}
 }
-body:not(.bar-hidden) .bargrip{animation:gripIn .36s cubic-bezier(.3,.7,.2,1) forwards}
-body.bar-hidden .bargrip{animation:gripOut .52s cubic-bezier(.3,.7,.2,1) forwards}
-.bargrip::before{content:'';position:absolute;left:-26px;right:-26px;top:0;height:14px}
-html[data-theme="light"] .bargrip{background:rgba(36,48,64,.34)}
 .topbar{
 display:flex;align-items:center;justify-content:space-between;gap:8px;
-margin:8px 0 2px;padding:22px 6px 5px 16px;
+margin:8px 0 2px;padding:5px 6px 5px 16px;
 position:sticky;top:8px;z-index:26;
 border:1px solid rgba(212,216,224,.42);border-radius:999px;
 background:linear-gradient(180deg,rgba(33,35,44,.8),rgba(13,14,19,.7));
 box-shadow:0 20px 44px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);
 backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
-transition:transform .26s cubic-bezier(.3,.7,.2,1),opacity .22s ease;
+transition:transform .42s cubic-bezier(.24,.86,.2,1),opacity .22s ease;
 }
-.top-grip{
-position:absolute;left:50%;top:8px;transform:translateX(-50%);
-width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.34);
-touch-action:none;cursor:grab;
-}
-html[data-theme="light"] .top-grip{background:rgba(36,48,64,.3)}
 .topbar.is-dragging{transition:none}
 @keyframes sheetPush{
-0%{transform:translateY(-6px)}
-58%{transform:translateY(2px)}
+0%{transform:translateY(calc(-1 * var(--pushd,6px)))}
+72%{transform:translateY(2px)}
 100%{transform:none}
 }
 body.bar-just-open .pin,
-body.bar-just-open .pane{animation:sheetPush .32s cubic-bezier(.2,.9,.2,1)}
+body.bar-just-open .pane{animation:sheetPush .42s cubic-bezier(.24,.86,.2,1)}
 @media (prefers-reduced-motion:reduce){
 body.bar-just-open .pin,body.bar-just-open .pane{animation:none}
 }
@@ -240,7 +233,6 @@ transform:translateY(calc(-100% - 8px));
 opacity:1;pointer-events:none;
 border-color:transparent !important;box-shadow:none !important;
 }
-body.bar-hidden .bargrip{pointer-events:auto}
 body:not(.bar-hidden) .topbar{
 border-color:rgba(255,255,255,.46);
 background:linear-gradient(180deg,rgba(172,188,214,.3),rgba(72,84,106,.4));
@@ -725,6 +717,7 @@ color:var(--dim);letter-spacing:0;
 #artistChips{flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding:3px 0}
 #artistChips::-webkit-scrollbar{display:none}
 #artistChips{scrollbar-width:none}
+#artistChips>.ac-tail{flex:0 0 auto;display:block;width:0;height:1px;pointer-events:none}
 #artistChips.edge-r{
 -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,0));
 mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,0));
@@ -987,7 +980,7 @@ background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.88) 16%,r
 box-shadow:0 0 6px rgba(255,255,255,.85),0 0 16px rgba(255,255,255,.36);
 pointer-events:none}
 body.artist-open .av-head{position:relative}
-#avList{padding-top:26px}
+#avList{padding-top:26px;padding-bottom:calc(var(--footh,49px) + 16px)}
 .av-empty{
 list-style:none;padding:34px 10px;text-align:center;
 color:var(--dim);font-size:13px;line-height:2;letter-spacing:.02em;
@@ -1009,6 +1002,9 @@ html[data-theme="light"] .av-head::after{background:linear-gradient(90deg,rgba(2
 html[data-theme="light"] #avBack:active{background:rgba(18,28,42,.08);border-color:rgba(18,28,42,.34)}
 .alpha-bar{display:flex;align-items:center;gap:2px;min-height:26px;
 padding:2px 0;margin:0;border:0;border-radius:0;
+background:none;
+-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent 100%);
+mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent 100%);
 overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
 position:sticky;top:var(--tb,62px);z-index:19;
 -webkit-overflow-scrolling:touch;
@@ -1017,7 +1013,7 @@ opacity:1;
 transition:max-height .3s cubic-bezier(.33,0,.2,1),opacity .26s ease,
 min-height .3s cubic-bezier(.33,0,.2,1),padding .3s cubic-bezier(.33,0,.2,1)}
 .alpha-bar::-webkit-scrollbar{display:none}
-.alpha-bar:empty{min-height:0;max-height:0;height:0;padding:0;overflow:hidden;opacity:0}
+.alpha-bar:empty{min-height:0;max-height:0;padding:0;overflow:hidden;opacity:0}
 .alpha-bar button{flex:0 0 auto;appearance:none;border:0;background:none;width:24px;height:22px;border-radius:6px;
 color:rgba(255,255,255,.6);font:600 11px/1 system-ui,-apple-system,sans-serif;cursor:pointer;
 transition:color .16s,background .16s}
@@ -1042,7 +1038,7 @@ box-shadow:inset 0 0 0 1px rgba(18,28,42,.14),0 5px 14px -9px rgba(0,0,0,.28)}
 html[data-theme="light"] .grp-cv:hover{box-shadow:inset 0 0 0 1px rgba(18,28,42,.34),0 5px 14px -9px rgba(0,0,0,.28)}
 .grp-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.82}
 #avList.alb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-gap:17px 11px;padding:4px 4px 18px;align-items:start}
+gap:17px 11px;padding:4px 4px calc(var(--footh,49px) + 16px);align-items:start}
 .alb-card{list-style:none;padding:0;min-width:0}
 .alb-cvb{width:100%;aspect-ratio:1 / 1;position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;
 cursor:pointer;background:rgba(255,255,255,.06);
@@ -1319,16 +1315,25 @@ background:transparent;color:#b9c1ce;font-size:14px;cursor:pointer}
 .adm-row button[data-act="del"]{grid-column:3}
 }
 .foot{
-margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
-display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+position:fixed;left:50%;transform:translateX(-50%);
+width:min(100%,780px);box-sizing:border-box;
+bottom:0;height:var(--footh,49px);z-index:15;
+padding:0 var(--wp,20px);border-top:1px solid var(--line);
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;
+overflow:hidden;
 font-size:11px;color:var(--faint);letter-spacing:.06em;line-height:1.8;
+background:rgba(10,12,18,.52);
+backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%);
 }
+html[data-theme="light"] .foot{background:rgba(247,250,253,.6)}
+.foot #footL{flex:0 0 auto}
+.foot .quote{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .foot .quote{font-family:var(--serif);font-style:italic;letter-spacing:.02em}
 .foot .src{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .2s,border-color .2s}
 .foot .src:hover{color:var(--ink);border-color:rgba(255,255,255,.5)}
 body.artist-open .filters{margin:0 0 6px;padding:0}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
-body.artist-open #randomBtn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:20}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
+body.artist-open #randomBtn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:20}
 body.artist-open .now #pickBtn{display:inline-flex}
 .now-wrap{position:relative;margin:96px 0 14px}
 .now-wrap .now{margin-top:0;margin-bottom:0}
@@ -1371,7 +1376,7 @@ margin:-8px 0 0;padding:8px 0 0;
 body.artist-open .filters{margin:-8px 0 0;padding:8px 0 0}
 body.artist-open .av-head{min-height:var(--phead,71px)}
 body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
 }
 @media (min-width:521px){
 .filters{
@@ -1384,13 +1389,13 @@ margin-bottom:0;
 body.artist-open .filters{margin:0;padding:0}
 body.artist-open .av-head{min-height:var(--phead,57px)}
 body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:19}
-body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
-body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
+body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:15}
+body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
 }
 .pane{
-position:sticky;top:calc(var(--pinh,0px) + var(--tbh,0px));z-index:12;
-height:calc(100svh - var(--pinh,0px) - var(--tbh,0px));
+position:sticky;top:calc(var(--pinh,0px) + var(--tbhp,18px));z-index:12;
+height:calc(100svh - var(--pinh,0px) - var(--tbhp,18px));
 display:flex;flex-direction:column;
 }
 .pane-top{
@@ -1400,24 +1405,24 @@ background:none;border:0;border-radius:0;box-shadow:none;
 }
 body.artist-open .pane-top{padding-bottom:0}
 .pin{
-position:sticky;top:var(--tbh,0px);z-index:16;
+position:sticky;top:var(--tbhp,18px);z-index:16;
 }
 .pin::before{
 content:"";position:absolute;z-index:-1;pointer-events:none;
-top:0;bottom:-1px;
+top:calc(var(--tbhp,18px) * -1);bottom:-1px;
 left:calc(var(--wp,20px) * -1);
 right:calc(var(--wp,20px) * -1);
 background:linear-gradient(180deg,
-rgba(26,28,33,.76) 0%,
-rgba(24,26,31,.64) 58%,
+rgba(24,26,31,.64) 0,
+rgba(24,26,31,.64) 62%,
 rgba(20,22,27,.46) 100%);
 -webkit-backdrop-filter:blur(7px) saturate(124%);backdrop-filter:blur(7px) saturate(124%);
 opacity:0;transition:opacity .22s ease;
 }
 html[data-theme="light"] .pin::before{
 background:linear-gradient(180deg,
-rgba(250,252,255,.9) 0%,
-rgba(247,250,254,.82) 58%,
+rgba(247,250,254,.82) 0,
+rgba(247,250,254,.82) 62%,
 rgba(240,245,251,.68) 100%);
 }
 .pin.stuck::before{opacity:1}
@@ -1436,15 +1441,15 @@ html.in-wechat{--bbar:76px}
 html.in-wechat .pane{padding-bottom:var(--bbar,0px)}
 .pane-scroll::-webkit-scrollbar{width:0;height:0;display:none}
 body.artist-open .now-wrap{
-position:sticky;top:calc(var(--tbh,0px));z-index:14;
+position:sticky;top:calc(var(--tbhp,18px));z-index:14;
 }
 body.artist-open .random-btn{
-position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
+position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
 }
 body.artist-open .pane-top{margin-top:0}
 @media (max-width:520px){
-body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbh,0px));z-index:15}
-body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbh,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
+body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:15}
+body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
 }
 body.artist-open.is-entering .now-wrap,
 body.artist-open.is-entering #randomBtn,
@@ -1460,19 +1465,19 @@ will-change:opacity;
 position:absolute;right:calc(var(--wp,16px) * -1);width:5px;z-index:7;pointer-events:none;
 touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
 border-radius:999px 0 0 999px;
-top:0;
+top:14px;
 bottom:calc(var(--footh,49px) + var(--bbar,0px));
 background:linear-gradient(180deg,
 rgba(255,255,255,0) 0,
 rgba(255,255,255,.09) 14px,
 rgba(255,255,255,.09) calc(100% - 20px),
 rgba(255,255,255,0) 100%);
-opacity:0;transition:opacity .22s ease;
+opacity:1;transition:opacity .22s ease;
 }
 .pane-bar.empty{opacity:0 !important;pointer-events:none}
 body.alpha-on .pane-bar{opacity:0 !important;pointer-events:none !important}
 @media (min-width:521px){:root{--ptop:160px;--phead:57px;--pinh:347px}}
-.pane-bar::before{content:"";position:absolute;left:-9px;right:0;top:-8px;bottom:-8px;border-radius:999px 0 0 999px}
+.pane-bar::before{content:"";position:absolute;left:-9px;right:0;top:0;bottom:-8px;border-radius:999px 0 0 999px}
 .pane-bar.live{opacity:1;pointer-events:auto}
 .pane-bar.dragging{cursor:grabbing;opacity:1}
 .pane-bar>i{
@@ -1490,23 +1495,20 @@ rgba(18,28,42,0) 100%)}
 html[data-theme="light"] .pane-bar>i{
 background:linear-gradient(180deg,rgba(18,28,42,.5),rgba(18,28,42,.34));
 box-shadow:0 0 8px -3px rgba(18,28,42,.4);}
-.pane-scroll>.list{padding-bottom:36px}
-#pane>.foot{margin-top:0;padding:0;height:var(--footh,49px);flex:0 0 var(--footh,49px);align-items:center;z-index:2;
-background:transparent;position:relative}
+.pane-scroll>.list{padding-bottom:calc(var(--footh,49px) + 16px)}
 </style>
 </head>
 <body class="bar-hidden">
-<div class="bargrip" id="barGrip" aria-hidden="true"></div>
-<div class="bargrip-hit" id="barHit" aria-hidden="true"></div>
+<div class="handgrip" id="barGrip" aria-hidden="true"></div>
+<div class="handgrip-hit" id="barHit" aria-hidden="true"></div>
 <div class="bglayer"></div>
 <canvas id="ambience"></canvas>
 <div class="beam"></div>
 <div class="beam b2"></div>
 <div class="vignette"></div>
-<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <div class="top-grip" id="topGrip" aria-hidden="true"></div> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg> </button> </div> </div> <header class="site-head"> <div class="avatar"><img src="data:image/webp;base64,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" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <main> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="pin" id="pin"> <div class="now-wrap"> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker">♪ Picked For You</p> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="随机抽一首曲目"> <svg class="ic-rand" viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 264px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="27" data-l="A" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(260 60% 70%),hsl(292 50% 38%))"><span class="ch">阿</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p1.music.126.net/G3CaguyN68IKKDrFuNeCQA==/109951170289918247.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">阿姆斯特丹</span><span class="r-sub"><span class="lnk" data-a="马思唯">马思唯</span><span class="sep">/</span><span class="lnk" data-a="KnowKnow">KnowKnow</span><span class="sep">/</span><span class="lnk" data-a="Higher Brothers">Higher Brothers</span><span class="sep">·</span><span class="lnk" data-al="黑马王子" data-owner="马思唯">黑马王子</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="10" data-l="Q" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(301 60% 70%),hsl(333 50% 38%))"><span class="ch">情</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/OgecAmrzpmrFDlj2k84pFQ==/109951169389573669.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">情感问题</span><span class="r-sub"><span class="lnk" data-a="是的麦克雷">是的麦克雷</span><span class="sep">·</span><span class="lnk" data-al="情感问题" data-owner="是的麦克雷">情感问题</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="61" data-l="N" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(140 60% 70%),hsl(172 50% 38%))"><span class="ch">霓</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/VR2KkMOrfrdoPGxSuOIrdw==/109951172218800146.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">霓虹甜心</span><span class="r-sub"><span class="lnk" data-a="马赛克">马赛克</span><span class="sep">·</span><span class="lnk" data-al="劲歌热舞" data-owner="马赛克">劲歌热舞</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="297" data-l="J" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(138 60% 70%),hsl(170 50% 38%))"><span class="ch">解</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p1.music.126.net/djyHwpfvdTVK8K5xCTSkDw==/109951168274623522.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">解药</span><span class="r-sub"><span class="lnk" data-a="YangYang">YangYang</span><span class="sep">·</span><span class="lnk" data-al="解药" data-owner="YangYang">解药</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="258" data-l="Q" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(108 60% 70%),hsl(140 50% 38%))"><span class="ch">清</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/pVEO0E7_sDjibYs6cR91zg==/109951168892957672.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">清醒梦</span><span class="r-sub"><span class="lnk" data-a="高旭">高旭</span><span class="sep">/</span><span class="lnk" data-a="AnsrJ">AnsrJ</span><span class="sep">·</span><span class="lnk" data-al="清醒梦" data-owner="高旭">清醒梦</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="180" data-l="W" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(313 60% 70%),hsl(345 50% 38%))"><span class="ch">無</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/vv8_loMJ5ZFGGh55xxcpdA==/109951169155146776.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">無视 Ft.JinJiBeWater隼</span><span class="r-sub"><span class="lnk" data-a="BOBBYNOPEACE">BOBBYNOPEACE</span><span class="sep">/</span><span class="lnk" data-a="JinJiBeWater_隼">JinJiBeWater_隼</span><span class="sep">·</span><span class="lnk" data-al="王国之泪" data-owner="BOBBYNOPEACE">王国之泪</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li></ul> </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 378px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
+<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg> </button> </div> </div> <header class="site-head"> <div class="avatar"><img src="data:image/webp;base64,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" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <main> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="pin" id="pin"> <div class="now-wrap"> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker">♪ Picked For You</p> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="随机抽一首曲目"> <svg class="ic-rand" viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 264px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill on" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="298" data-l="L" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(128 60% 70%),hsl(160 50% 38%))"><span class="ch">裂</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p1.music.126.net/YTNKAk1AKPRtrHBaMIfxOA==/109951168214555551.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">裂缝</span><span class="r-sub"><span class="lnk" data-a="刘兆宇">刘兆宇</span><span class="sep">/</span><span class="lnk" data-a="YangYang">YangYang</span><span class="sep">·</span><span class="lnk" data-al="裂缝" data-owner="刘兆宇">裂缝</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="180" data-l="W" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(313 60% 70%),hsl(345 50% 38%))"><span class="ch">無</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/vv8_loMJ5ZFGGh55xxcpdA==/109951169155146776.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">無视 Ft.JinJiBeWater隼</span><span class="r-sub"><span class="lnk" data-a="BOBBYNOPEACE">BOBBYNOPEACE</span><span class="sep">/</span><span class="lnk" data-a="JinJiBeWater_隼">JinJiBeWater_隼</span><span class="sep">·</span><span class="lnk" data-al="王国之泪" data-owner="BOBBYNOPEACE">王国之泪</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="370" data-l="K" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(51 60% 70%),hsl(83 50% 38%))"><span class="ch">K</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/l_Rfrd9mlt3hz6aZ0yYUUA==/109951169544003956.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">KNIFE LUV</span><span class="r-sub"><span class="lnk" data-a="CranetheBlue">CranetheBlue</span><span class="sep">/</span><span class="lnk" data-a="林姿辰">林姿辰</span><span class="sep">·</span><span class="lnk" data-al="KNIFE LUV" data-owner="CranetheBlue">KNIFE LUV</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="188" data-l="T" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(299 60% 70%),hsl(331 50% 38%))"><span class="ch">偷</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p1.music.126.net/QGz52525n-ZEqf9LENbZig==/109951163256839164.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">偷心</span><span class="r-sub"><span class="lnk" data-a="SASIOVERLXRD">SASIOVERLXRD</span><span class="sep">/</span><span class="lnk" data-a="连麻Swimming">连麻Swimming</span><span class="sep">·</span><span class="lnk" data-al="偷心" data-owner="SASIOVERLXRD">偷心</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="44" data-l="H" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(30 60% 70%),hsl(62 50% 38%))"><span class="ch">红</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p1.music.126.net/-UEqoOLy2P4dWzH3WrBlbA==/109951167164989067.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">红豆</span><span class="r-sub"><span class="lnk" data-a="方大同">方大同</span><span class="sep">·</span><span class="lnk" data-al="The Soulboy Collection" data-owner="方大同">The Soulboy Collection</span></span></span><button class="r-tag" data-tag-of="R&amp;B"><span>R&amp;B</span></button></li><li class="row" data-i="169" data-l="B" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(142 60% 70%),hsl(174 50% 38%))"><span class="ch">不</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-o="https://p2.music.126.net/bsi28MXwrG6T2MTyY5FJfg==/109951168507187252.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.o&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">不在乎</span><span class="r-sub"><span class="lnk" data-a="YKEY">YKEY</span><span class="sep">·</span><span class="lnk" data-al="不在乎" data-owner="YKEY">不在乎</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li></ul> </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 404px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
 <div class="wrap">
 <div class="topbar">
-<div class="top-grip" id="topGrip" aria-hidden="true"></div>
 <span class="top-label">Dada</span>
 <div class="top-actions">
 <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button>
@@ -1618,14 +1620,14 @@ background:transparent;position:relative}
 <ul class="list" id="avList"></ul>
 </div>
 </div>
-<footer class="foot">
-<span id="footL">Dada · 歌单</span>
-<span class="quote" id="footR">Some songs only make sense at night.</span>
-</footer>
 <div class="pane-bar" id="paneBar" aria-hidden="true"><i></i></div>
 </section>
 </main>
 </div>
+<footer class="foot">
+<span id="footL">Dada · 歌单</span>
+<span class="quote" id="footR">Some songs only make sense at night.</span>
+</footer>
 <div class="alb-mask" id="albMask"></div>
 <section class="alb-sheet" id="albSheet" role="dialog" aria-label="专辑歌曲">
 <div class="alb-hd">
@@ -2442,8 +2444,47 @@ tagLab.title = '';
 }
 syncFiltersPin();
 }
+/* 歌手栏横向滚动：只改 scrollLeft，不重排 DOM。260ms 缓出，
+把某个名字送到最左（=「居首」）时，整排名字跟着一起滑过去 */
+function acScrollTo(x){
+const box = $('#artistChips');
+if(!box) return;
+const max = Math.max(0, box.scrollWidth - box.clientWidth);
+const to = Math.max(0, Math.min(max, Math.round(x)));
+const from = box.scrollLeft;
+if(box.__acRaf){ cancelAnimationFrame(box.__acRaf); box.__acRaf = 0; }
+if(Math.abs(to - from) < 1) return;
+const t0 = performance.now(), D = 260;
+function step(t){
+const k = Math.min(1, (t - t0) / D);
+const e = 1 - Math.pow(1 - k, 3);
+box.scrollLeft = from + (to - from) * e;
+box.__acRaf = k < 1 ? requestAnimationFrame(step) : 0;
+}
+box.__acRaf = requestAnimationFrame(step);
+}
+/* 让某个名字贴到歌手栏最左；name 为空就回到进歌手页之前那一格 */
+function acFocus(name){
+const box = $('#artistChips');
+if(!box) return;
+if(!name){ acScrollTo(artistListScroll); return; }
+const el = box.querySelector('[data-artist="' + String(name).replace(/"/g, '\\"') + '"]');
+if(!el){ acScrollTo(0); return; }
+const pad = parseFloat(getComputedStyle(box).paddingLeft) || 0;
+acScrollTo(box.scrollLeft + (el.getBoundingClientRect().left - box.getBoundingClientRect().left) - pad);
+}
+/* 尾部补一段空白：不补的话最右边那几位名字永远滑不到最左 */
+function acTail(){
+const box = $('#artistChips');
+if(!box) return;
+const chips = box.querySelectorAll('[data-artist]');
+let tail = box.querySelector('.ac-tail');
+if(!tail){ tail = document.createElement('i'); tail.className = 'ac-tail'; box.appendChild(tail); }
+const last = chips[chips.length - 1];
+tail.style.width = Math.max(0, box.clientWidth - (last ? last.offsetWidth : 60) - 8) + 'px';
+}
 /* 歌手那一行：收录所有歌手，数量多的在前，同数量按拼音。
-歌手页里当前这位用 CSS order 顶到最前，DOM 顺序不动，进出页都不用重排 */
+歌手页里点谁就把谁滚到最左，DOM 顺序永远不动 */
 function renderArtistChips(){
 const aMap = {};
 TRACKS.forEach(r => {
@@ -2457,14 +2498,15 @@ const avOpen = document.body.classList.contains('artist-open');
 const avNow = avOpen ? (avState.name || '') : '';
 let sh = '';
 aKeys.forEach(a => {
-sh += '<button class="chip ' + (state.artist === a ? 'on' : '') + '" data-artist="' + esc(a) + '"' +
-(a === avNow ? ' style="order:-1"' : '') + '><span>' + esc(a) + '</span><b>' + aMap[a] + '</b></button>';
+sh += '<button class="chip ' + (state.artist === a ? 'on' : '') + '" data-artist="' + esc(a) + '">' +
+'<span>' + esc(a) + '</span><b>' + aMap[a] + '</b></button>';
 });
 const acEl = $('#artistChips');
 const acLeft = acEl ? acEl.scrollLeft : 0;
 acEl.innerHTML = sh;
-/* 当前这位已经在最前，滑块回到行首就是它 */
-acEl.scrollLeft = avNow ? 0 : acLeft;
+acTail();
+/* 重新渲染后当前这位要重新贴到最左；在列表页就还原刚才那一格 */
+if(avNow) acFocus(avNow); else if(acEl) acEl.scrollLeft = acLeft;
 $('#statTotal').textContent = TRACKS.length;
 markArtistChip();
 }
@@ -2472,15 +2514,14 @@ function renderChips(){
 renderTagChips();
 renderArtistChips();
 }
-/* 进出歌手页只动这一行的「谁排第一」和标签，不重建 200 多颗 chip */
+/* 进出歌手页只动这一行的滚动位置，不重建 200 多颗 chip：
+进页 / 页内换人 → 被点的那位滑到最左；回列表 → 滑回进页前那一格 */
 function setArtistRow(name){
 const box = $('#artistChips');
 if(!box) return;
-Array.prototype.forEach.call(box.querySelectorAll('[data-artist]'), function(b){
-b.style.order = (name && b.getAttribute('data-artist') === name) ? '-1' : '';
-});
 markArtistChip();
-box.scrollLeft = name ? 0 : artistListScroll;
+acTail();
+acFocus(name || '');
 }
 /* 只改「亮不亮」，不重建 DOM：每次重绘列表 / 歌手页后都拿真实筛选校对一遍，
 免得某条路径漏了 renderChips，出现「筛了但 chip 不亮」 */
@@ -2613,7 +2654,17 @@ var avStack = [];
 var artistTagDirty = false;
 /* 列表页里歌手栏滑到哪儿了（退出歌手页时滑回原处） */
 var artistListScroll = 0;
-var avState = { name: '', album: '', mode: 'album', focus: null, tag: '全部' };
+var avState = { name: '', album: '', mode: 'album', focus: null, tag: '全部', shuff: null, lastShuff: null };
+/* 抽中之后整张列表重排：抽中的那首固定第一，其余随机打散（老虎机落格后的一叠）
+只存索引顺序，data-i 仍是 TRACKS 下标，点击/高亮照旧 */
+function slotShuffle(lead){
+const ids = artistTracks().map(r => TRACKS.indexOf(r)).filter(x => x >= 0 && x !== lead);
+for(let k = ids.length - 1; k > 0; k--){
+const j = Math.floor(Math.random() * (k + 1));
+const t = ids[k]; ids[k] = ids[j]; ids[j] = t;
+}
+return [lead].concat(ids);
+}
 /* 歌手页里的曲风筛选：只在这位歌手名下筛，不动全局筛选 */
 function artistTracks(){
 return TRACKS.filter(r => splitArtists(r.a).indexOf(avState.name) >= 0
@@ -2634,7 +2685,8 @@ const albSet = new Set(mine.map(r => r.al));
 $('#avCount').textContent = mine.length + ' 首·' + albSet.size + ' 张专辑';
 const bA = $('#avModeAlbum'), bH = $('#avModeHot');
 if(bA) bA.classList.toggle('on', avState.mode === 'album');
-if(bH) bH.classList.toggle('on', avState.mode === 'hot');
+/* 抽中后列表是打乱的，就不算「按热度」了：这颗键随之熄灭，点一下才回到热度序 */
+if(bH) bH.classList.toggle('on', avState.mode === 'hot' && !avState.shuff);
 /* 歌手页左上角的「‹」常显：回到跳进歌手页之前的那一屏（滚动位置由 closeArtist 还原） */
 const avBackBtn = $('#avBack');
 if(avBackBtn){
@@ -2679,9 +2731,23 @@ const ak = r => avState.name + '\u0001' + r.t;
 const ap = r => (typeof SONG_ART_HOT === 'object' && SONG_ART_HOT[ak(r)] != null) ? SONG_ART_HOT[ak(r)] : 999;
 const hp = r => (typeof SONG_HOT === 'object' && SONG_HOT[hk(r)]) || 0;
 const hr = r => (typeof SONG_RANK === 'object' && SONG_RANK[hk(r)] != null) ? SONG_RANK[hk(r)] : 9;
+/* 抽中过一次就按打乱后的顺序排：抽中的那首在第一位，其余跟着 shuffle 走 */
+const sh = (avState.shuff && avState.shuff.length) ? avState.shuff : null;
+if(sh){
+const rank = new Map();
+sh.forEach((ix, k) => rank.set(ix, k));
+html = mine.slice()
+.sort((x, y) => {
+const rx = rank.has(TRACKS.indexOf(x)) ? rank.get(TRACKS.indexOf(x)) : 1e9;
+const ry = rank.has(TRACKS.indexOf(y)) ? rank.get(TRACKS.indexOf(y)) : 1e9;
+return (rx - ry) || (TRACKS.indexOf(x) - TRACKS.indexOf(y));
+})
+.map(avRow).join('');
+} else {
 html = mine.slice()
 .sort((x, y) => (ap(x) - ap(y)) || (hp(y) - hp(x)) || (hr(x) - hr(y)) || (TRACKS.indexOf(x) - TRACKS.indexOf(y)))
 .map(avRow).join('');
+}
 }
 $('#avList').innerHTML = html;
 $('#avList').classList.toggle('alb-grid', avState.mode === 'album');
@@ -2741,8 +2807,10 @@ const hidden = document.body.classList.contains('bar-hidden');
 const bb = (topbar && !hidden) ? topbar.offsetHeight + 8 : 0;
 /* 顶上让出的高度 = 胶囊 + 那条小把手，由 CSS 的 padding 用 */
 tbPx = 0;
-const padTop = hidden ? 0 : Math.round(bb) + 6;
+/* --tbh：胶囊底边在屏幕上的 y；--tbhp：再往下让出 18px 小手带，内容从这里开始 */
+const padTop = hidden ? 0 : Math.round(bb);
 document.documentElement.style.setProperty('--tbh', padTop + 'px');
+document.documentElement.style.setProperty('--tbhp', (padTop + 18) + 'px');
 document.documentElement.style.setProperty('--tb', '0px');
 document.documentElement.style.setProperty('--tb', tbPx + 'px');
 document.documentElement.style.setProperty('--fh', Math.round(fil.offsetHeight) + 'px');
@@ -2837,8 +2905,8 @@ if(document.body.classList.contains('artist-open')) pinGeom(true);
 /* 玻璃底只在这块真的吸住之后才铺出来 */
 const pe = pinRef || (pinRef = document.getElementById('pin'));
 if(pe){
-/* 整块现在贴在 --tbh（玻璃栏展开时 73）而不是 0，吸附判定也要跟着抬同一段 */
-const tbNow = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 0);
+/* 整块现在贴在 --tbhp（胶囊底 + 18px 小手带）而不是 0，吸附判定也要跟着抬同一段 */
+const tbNow = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbhp')) || 18);
 if(pinDocTop < 0){
 /* 用 rect 量文档位置（offsetTop 累加会把 margin 漏掉，会早几像素触发）。
 已经吸住时 rect.top 就是 --tbh，那就拿当前位置当落点，误差只有一帧 */
@@ -2894,21 +2962,9 @@ root.style.setProperty('--nowmt', Math.round(mt) + 'px');
 /* --nowh 只记心动卡本身的高度，随机曲目自己按「10 + nowh + 14」排（和初始页那 14px 一致） */
 root.style.setProperty('--nowh', nowH + 'px');
 root.style.setProperty('--navfix', navFixPx(nw, rb) + 'px');
-/* 万一页身被手势挤动，立刻拉回底部，三块就不会被带松 */
-if(!window.__dadaPinScroll){
-window.__dadaPinScroll = true;
-let pinTick = false;
-window.addEventListener('scroll', function(){
-if(!document.body.classList.contains('artist-open') || pinTick) return;
-if(typeof window.__dadaPinY !== 'number') return;
-if(Math.abs(window.scrollY - window.__dadaPinY) < 2) return;
-pinTick = true;
-requestAnimationFrame(function(){
-pinTick = false;
-window.scrollTo(0, window.__dadaPinY);
-});
-}, {passive:true});
-}
+/* 这里原来挂了一个 scroll 监听：只要页身被动就每帧拉回 __dadaPinY。
+那等于把歌手页的页身钉死（滚动无效）。现在两边滚动口径一致，取消这段回拉，
+页身交给 .pin / .pane 各自的 sticky 处理 */
 }
 function clearArtistFix(){
 const st = document.documentElement.style;
@@ -2992,6 +3048,11 @@ avStack.push({ name: avState.name, mode: avState.mode, tag: avState.tag, y: scTo
 if(avStack.length > 20) avStack.shift();
 }
 avState.name = name;
+/* 换了歌手 / 重新进页：上一轮抽中留下的打乱顺序作废，回到按热度 */
+avState.shuff = null;
+avState.lastShuff = null;
+const avListEl = document.getElementById('avList');
+if(avListEl) avListEl.classList.remove('no-anim');
 /* 曲风前提：页内换歌手就沿用页里已选的曲风，从列表进来则跟着列表当下的筛选 */
 if(fromList){
 avState.tag = (state.tag && state.tag !== '全部') ? state.tag : '全部';
@@ -3067,15 +3128,15 @@ ps.scrollTop = inner;
 window.scrollTo(0, document.documentElement.scrollHeight);
 const _cs = getComputedStyle(document.documentElement);
 const _pinh = Math.round(parseFloat(_cs.getPropertyValue('--pinh')) || 0);
-const _tb = Math.round(parseFloat(_cs.getPropertyValue('--tbh')) || 0);
+const _tb = Math.round(parseFloat(_cs.getPropertyValue('--tbhp')) || 18);
 const gap = Math.round(pane.getBoundingClientRect().top - _pinh - _tb);
 if(gap > 0){
 const cur = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
 document.body.style.paddingBottom = Math.round(cur + gap) + 'px';
 window.scrollTo(0, document.documentElement.scrollHeight);
 }
-/* 页身锁住，只剩列表能滚：上面那三块不会被页面上滑带松 */
-document.documentElement.style.overflow = 'hidden';
+/* 页身不再锁：歌手页与歌单页共用同一套页身滚动（.pin / .pane 各自 sticky 自己吸），
+页身锁死那套只在需要时由外部临时调用 __dadaLockScroll */
 window.__dadaPinY = Math.round(window.scrollY);
 /* 数组一变（曲风行收起、歌手行留着），固定栏高度跟着变，滑轨要重新量一次 */
 if(window.__dadaBarSync) window.__dadaBarSync();
@@ -3155,6 +3216,10 @@ return !!(b && b.classList.contains('on'));
 function renderList(){
 const filtered = isFiltered();
 const searching = !!state.query;
+/* 每次重渲染都撤掉上一次「把抽中行顶到首位」临时垫的那截底部高度，
+不然切回随机 20 首那档，列表底下还挂着几百像素空白 */
+const listEl0 = document.getElementById('list');
+if(listEl0) listEl0.style.paddingBottom = '';
 /* 点曲风 / 歌手只是把 pool 缩小，不再改变「全部 / 随机」这套视图；搜索则一律列全部匹配 */
 const showAll = !!state.showAll || searching;
 let list;
@@ -3182,9 +3247,10 @@ list.sort((x, y) => x.t.length - y.t.length || x.t.localeCompare(y.t, 'zh'));
 list.sort((x, y) => x.a.localeCompare(y.a, 'zh') || x.t.localeCompare(y.t, 'zh'));
 }
 }
-/* 只有「全部 + 不是热度 + 不在搜索 + 字母条亮着」才排字母分组和字母条：
-最后这一项让「按字母」再点一次能真正收起来（否则 on 去掉了条子还在，成了关不掉的） */
-const grouped = showAll && !searching && !state.hotSort && !!(alphaBarOn());
+/* 「全部 + 不是热度 + 不在搜索」就排字母分组、字母条里也备好字母：
+分组头只看「是不是按热度」—— 按字母时始终显示，按热度时隐去；
+字母条本身的展开 / 收起仍由它自己的 on 管（收起时只是不占高度，不影响分组） */
+const grouped = showAll && !searching && !state.hotSort;
 const titleEl = $('#listTitle');
 if(titleEl){
 if(filtered){
@@ -3217,7 +3283,8 @@ paintModeSwitch(showAll);
 const allMode = showAll;
 const sortBtn = $('#sortBtn'), shufBtn = $('#shuffleBtn');
 if(sortBtn) sortBtn.style.display = allMode ? 'none' : '';
-if(sortBtn) sortBtn.classList.toggle('on', state.sortMode === 'len');  /* 按字数亮着，和按字母同一套玻璃 */
+/* 「按推荐」和「按字数」两态亮同一套：这颗按钮在随机区里恒亮，不跟着排序方式开关 */
+if(sortBtn) sortBtn.classList.add('on');
 if(shufBtn) shufBtn.style.display = allMode ? 'none' : '';
 const hotBtn = $('#hotBtn');
 if(hotBtn){
@@ -3227,7 +3294,11 @@ hotBtn.classList.toggle('on', showAll && !!state.hotSort);
 const alphaBtn = $('#alphaBtn'), alphaBar = $('#alphaBar');
 if(alphaBtn) alphaBtn.style.display = (allMode && !searching) ? '' : 'none';
 if(alphaBar){
-if(grouped){
+/* 两件事分开管：
+① 列表里的字母分组头只看「是不是在按热度」（grouped，见上）；
+② 字母条本身还是由自己的 on 决定露不露 —— 点「按字母」能收起、再点能展开 */
+const barShow = !!grouped && alphaBar.classList.contains('on');
+if(barShow){
 const seenL = {};
 list.forEach(r => { seenL[songLetter(r)] = 1; });
 const letters = Object.keys(seenL).sort((a, b) => {
@@ -3235,14 +3306,21 @@ if(a === '#') return -1;
 if(b === '#') return 1;
 return a < b ? -1 : (a > b ? 1 : 0);
 });
+/* 重建字母表时把手点过的那个字母接着点亮：抽卡、重排都不该把它弄灭 */
+const keepOn = alphaBar.querySelector('button.on');
+const keepL = keepOn ? keepOn.getAttribute('data-l') : null;
 alphaBar.innerHTML = letters.map(l => '<button data-l="' + l + '">' + l + '</button>').join('');
+if(keepL){
+const kb = alphaBar.querySelector('button[data-l="' + keepL + '"]');
+if(kb) kb.classList.add('on');
+}
 } else {
 alphaBar.classList.remove('on');
 alphaBar.innerHTML = '';
 }
-if(alphaBtn) alphaBtn.classList.toggle('on', !!grouped && alphaBar.classList.contains('on'));
+if(alphaBtn) alphaBtn.classList.toggle('on', barShow);
 /* 字母方案1：字母条展开时，右侧滑轨整条不出现、不可拖 */
-const aOn = !!grouped && alphaBar.classList.contains('on');
+const aOn = barShow;
 if(aOn !== document.body.classList.contains('alpha-on')){
 document.body.classList.toggle('alpha-on', aOn);
 /* 字母条在整块里，展开会让整块变高：白线、面板让位、滑轨顶端都要跟着重量一次 */
@@ -3392,21 +3470,107 @@ void card.offsetWidth;
 card.classList.add('is-tuck');
 setTimeout(function(){ card.classList.remove('is-tuck'); }, 640);
 }
+/* 老虎机滚动：抽中后让歌手自己的列表一路滚下来，把抽中那行停在列表首位。
+先瞬移到目标上方约 9 行（用户看不到，因为紧接着就滚），保证每次都有一段“滚过一叠”的过程；
+再用四阶缓出把尾巴拉长，越到后面越慢，最后对齐到像素级 */
+function slotScrollToRow(row, ps, lead){
+if(!row || !ps) return;
+/* lead：停下时在行顶上方留出的余量。歌单页要给 2px —— 行间距正是 2px，
+正好把上一行让出去、露出那条缝，选中框的 1px 描边和外发光就不会贴到列表裁剪边上被削掉 */
+const pad = Math.max(0, lead || 0);
+const rowTop = row.getBoundingClientRect().top - ps.getBoundingClientRect().top + ps.scrollTop;
+const max = Math.max(0, ps.scrollHeight - ps.clientHeight);
+const target = Math.min(max, Math.max(0, Math.round(rowTop - pad)));
+const rowH = row.offsetHeight || 56;
+const from = Math.min(target, Math.max(0, target - rowH * 9));
+const dist = target - from;
+const T = 1080;
+ps.scrollTop = from;
+if(dist < 2) return;
+const t0 = performance.now();
+(function step(t){
+const k = Math.min(1, (t - t0) / T);
+const e = 1 - Math.pow(1 - k, 4);
+ps.scrollTop = from + dist * e;
+if(k < 1) requestAnimationFrame(step);
+else ps.scrollTop = target;
+})(t0);
+}
+/* 洗牌位移（FLIP）：重排前记下每行在内容里的纵坐标，重排后从旧位置滑到新位置。
+同时给列表挂 no-anim，关掉 .row 自带的 rise 入场，只留纯位移——
+不然每次重排都整片淡入一次，看着像刷新，不像洗牌 */
+function flipShuffle(prev){
+const ul = document.getElementById('avList');
+if(!ul) return;
+ul.classList.add('no-anim');
+const moved = [];
+Array.prototype.forEach.call(ul.querySelectorAll('.row'), function(el){
+const p = prev.get(el.dataset.i);
+if(p == null) return;
+const dy = p - el.offsetTop;
+if(Math.abs(dy) < 1) return;
+el.style.animation = 'none';
+el.style.transition = 'none';
+el.style.transform = 'translateY(' + dy + 'px)';
+moved.push(el);
+});
+if(!moved.length) return;
+requestAnimationFrame(function(){
+requestAnimationFrame(function(){
+moved.forEach(function(el, k){
+/* 每行错开十几毫秒，叠出一叠纸牌被拨开的感觉 */
+el.style.transition = 'transform .8s cubic-bezier(.2,.8,.2,1) ' + Math.min(140, k * 14) + 'ms';
+el.style.transform = 'translateY(0)';
+});
+setTimeout(function(){
+moved.forEach(function(el){
+el.style.transition = '';
+el.style.transform = '';
+el.style.animation = '';
+});
+}, 1080);
+});
+});
+}
+/* 换一套行序：shuff 为 null 就是按热度。换完从旧位置滑过去，跟抽中那次同一套洗牌手感 */
+function applyAvOrder(shuff){
+const prev = new Map();
+Array.prototype.forEach.call(document.querySelectorAll('#avList .row'), function(el){
+prev.set(el.dataset.i, el.offsetTop);
+});
+avState.shuff = shuff;
+renderArtist(null, { noScroll: true });
+const ps = document.getElementById('paneScroll');
+if(ps) ps.scrollTop = 0;
+flipShuffle(prev);
+}
+/* 老虎机落格：抽中之后把歌手列表整张重排，抽中的那首钉在第一格，其余随机打散。
+只在「按热度」视图里做（专辑视图是封面格，没有行的顺序可言） */
+function slotShuffleList(i){
+if(avState.mode === 'album') return false;
+const order = slotShuffle(i);
+avState.lastShuff = order;      /* 记一份：按热度点亮之后再点一下能回到这一套 */
+applyAvOrder(order);
+return true;
+}
 function pick(i, shake){
 state.idx = i;
 setNow();
-setActiveRow();
 const avEl = document.getElementById('artistView');
+let shuffled = false;
+if(avEl && !avEl.hidden) shuffled = slotShuffleList(i);
+setActiveRow();
 if(avEl && !avEl.hidden){
-/* 歌手页里整页是锁住的：只把歌手自己的列表滚到抽中的那首 */
+if(!shuffled){
+/* 专辑视图没法改行序：至少把抽中那首滚到列表首位 */
 const row = document.querySelector('#avList .row[data-i="' + i + '"]');
-const ps = document.getElementById('paneScroll');
-if(row && ps){
-const top = row.getBoundingClientRect().top - ps.getBoundingClientRect().top + ps.scrollTop - 56;
-ps.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+slotScrollToRow(row, document.getElementById('paneScroll'));
 }
 if(shake) setTimeout(tuckNow, 260);
 } else {
+/* 「全部」和随机 20 首一样，只把心动卡送到顶栏下的落点（卡顶 187）：
+底部列表不做任何自动滚动、也不垫高 —— 抽中的那首可能落在视野之外，
+但列表停在原地，不跟着整页一起往上涌 */
 scrollToNow(shake);
 }
 flashPick();
@@ -3417,7 +3581,8 @@ var NOW_Y = null, NOW_KEY = '', NOW_TOP = null;
 function calcNowY(el){
 const box = el.getBoundingClientRect();
 const barEl = document.querySelector('.topbar');
-const barBottom = 8 + (barEl ? barEl.offsetHeight : 42);
+/* 顶栏底 + 18px 小手带，再往下才是内容 */
+const barBottom = 8 + (barEl ? barEl.offsetHeight : 42) + 18;
 const y0 = box.top + window.pageYOffset;
 /* 卡片顶停在顶栏下面 56px；再让出 63px 的老留白（历次验收过的呼吸位），
 这样抽中后「Love can touch us one time…」整段能从顶部完整露出来，不贴边被切 */
@@ -3469,7 +3634,6 @@ return;
 requestAnimationFrame(watch);
 })();
 }
-/* 背景循环：手机也持续飘动，用 pattern 填充 + 限帧保证流畅 */
 var lastDrawT = 0;
 var frameGap = isSmallScreen() ? 1000 / 30 : 15;
 function loop(now){
@@ -3792,20 +3956,47 @@ renderArtist(null, {noScroll: true});
 scTo(keepY);
 });
 $('#avModeHot').addEventListener('click', () => {
-if(avState.mode === 'hot') return;
+/* 这颗键在「抽中打乱」之后变成来回切的开关：
+乱序（灭）→ 点 → 回到按热度（亮）；再点 → 熄灭，回到刚刚那一套乱序 */
+if(avState.mode === 'hot'){
+if(avState.shuff){
+avState.lastShuff = avState.shuff;
+applyAvOrder(null);
+return;
+}
+if(avState.lastShuff){
+applyAvOrder(avState.lastShuff);
+return;
+}
+return;
+}
 avState.mode = 'hot';
+avState.shuff = null;
 const keepY = scTop();
 renderArtist(null, {noScroll: true});
 scTo(keepY);
 });
 var rolling = false;
+/* 抽取池 = 列表里此刻真正看得见的那几行。
+曲风 / 歌手 / 「全部·随机」都体现在列表里，所以照着列表抽，抽中的一定能被看到、
+也能高亮出来；列表空着（比如刚筛出 0 首）才退回按筛选条件算池子 */
+function visiblePool(){
+const avEl = document.getElementById('artistView');
+const inArtist = !!(avEl && !avEl.hidden);
+const rows = document.querySelectorAll((inArtist ? '#avList' : '#list') + ' .row');
+const out = [];
+Array.prototype.forEach.call(rows, function(el){
+const i = Number(el.dataset.i);
+if(i >= 0 && TRACKS[i]) out.push(TRACKS[i]);
+});
+if(out.length) return out;
+return inArtist ? artistTracks() : pool();
+}
 /* 抽卡：先在心动条里把封面和歌名快速来回切几轮，最后定格真正抽中的那首。
 池子跟着当前作用域走：歌手页里只用这位歌手（再叠上页内选的曲风），列表里用当前筛选 */
 function rollPick(){
 if(rolling) return;
-const avEl = document.getElementById('artistView');
-const inArtist = !!(avEl && !avEl.hidden);
-const p = inArtist ? artistTracks() : pool();
+const p = visiblePool();
 if(!p.length){
 /* 晃的是整条 .now-wrap：卡片和它那圈描边一起动，不会只剩卡片在里面晃 */
 const card = document.querySelector('.now-wrap');
@@ -3965,6 +4156,24 @@ if(bar){ bar.classList.remove('on'); bar.innerHTML = ''; }
 const ab = $('#alphaBtn');
 if(ab) ab.classList.remove('on');
 }
+/* 「按字母 / 按热度」是一组二选一，任何时刻最多亮一个：
+mode='alpha' → 字母表展开、按字母点亮、列表按字母分组
+mode='hot'   → 字母表收起（分组头跟着隐去）、按热度点亮、列表按热度排
+按钮的亮灭最后由 renderList 按状态统一刷一遍，这里只管状态和字母表的开合 */
+function setAlphaMode(mode){
+const bar = $('#alphaBar');
+const isAlpha = mode !== 'hot';
+state.hotSort = !isAlpha;
+if(bar){
+bar.classList.toggle('on', isAlpha);
+/* 换档了，上一档点过的那个字母不再算数，先把手印清掉（renderList 重建时也就不会复活） */
+Array.from(bar.querySelectorAll('button.on')).forEach(b => b.classList.remove('on'));
+}
+renderList();
+/* 换档后列表回到这一档排序的第一首（# 分组 / 热度第 1 名）；页面滚动位置不动 */
+const ps = document.getElementById('paneScroll');
+if(ps) ps.scrollTop = 0;
+}
 $('#backBtn').addEventListener('click', navBack);
 /* 列表头在文档里的自然位置：临时摘掉 sticky 量一次（点击时才调用，不会掉帧） */
 function headLayoutTop(){
@@ -4098,30 +4307,27 @@ $('#alphaBtn').addEventListener('click', function(){
 flashPill(this, 620);
 const bar = $('#alphaBar');
 if(!bar) return;
+/* 现在是不是已经站在「按字母」这一档 */
+const wasAlpha = bar.classList.contains('on') && !state.hotSort;
 /* 随机态下点它：先切到「当前分类的全部」，字母索引才有意义 */
 if(!state.showAll){
 resetView(true);
 renderList();
 }
-state.hotSort = false;      /* 按字母与按热度互斥 */
-bar.classList.toggle('on');
-$('#alphaBtn').classList.toggle('on', bar.classList.contains('on'));
-renderList();
+/* 已经亮着再点一下，不停在这里，直接切到「按热度」；否则回到「按字母」 */
+setAlphaMode(wasAlpha ? 'hot' : 'alpha');
 });
 $('#hotBtn').addEventListener('click', function(){
 flashPill(this, 620);
 const bar = $('#alphaBar');
+const wasHot = !!(bar && !bar.classList.contains('on') && state.hotSort);
 if(!state.showAll){
 /* 切到当前分类的全部，再按热度排 */
 resetView(true);
-state.hotSort = true;
 renderList();
-return;
 }
-state.hotSort = !state.hotSort;
-/* 按热度与按字母互斥：开热度就关掉字母索引，反之亦然 */
-if(state.hotSort && bar) bar.classList.remove('on');
-renderList();
+/* 已经亮着再点一下，回到「按字母」；否则切到「按热度」 */
+setAlphaMode(wasHot ? 'alpha' : 'hot');
 });
 $('#alphaBar').addEventListener('click', (e) => {
 const b = e.target.closest('button');
@@ -4159,6 +4365,9 @@ const i = SORT_SEQ.indexOf(state.sortMode);
 state.sortMode = SORT_SEQ[(i + 1) % SORT_SEQ.length];
 $('#sortLabel').textContent = SORT_LABEL[state.sortMode];
 renderList();
+/* 和「按字母 / 按热度」一样：换档后列表回到这一档的第一首，页面滚动位置不动 */
+const ps = document.getElementById('paneScroll');
+if(ps) ps.scrollTop = 0;
 });
 $('#themeBtn').addEventListener('click', () => {
 const cur = document.documentElement.getAttribute('data-theme');
@@ -4643,17 +4852,16 @@ if(el) ro.observe(el);
 });
 }catch(e){}
 })();
-/* 顶栏：收起时顶上留一把 5px 小手，展开时胶囊顶部有一条把手段；
-两处都是跟手拖动呼出 / 呼入，松手按位移和速度吸附；点一下也能开合 */
+/* 顶栏：胶囊下沿常驻一条 18px 的小手带，收起和呼出都用同一把小手拖；
+收起态往下拉 = 拉出来，展开态往上推 = 收回去；松手按位移和速度吸附；点一下也能开合 */
 (function(){
 var grip = document.getElementById('barGrip');
-/* 收起态真正接手势的是那条透明热区（96×44），grip 只管画 */
+/* 接手指的是那条透明热区（120×26），grip 只管画 */
 var hit = document.getElementById('barHit') || grip;
-var topGrip = document.getElementById('topGrip');
 var bar = document.querySelector('.topbar');
-if(!grip || !bar) return;
+if(!bar) return;
 var HIDDEN_T = 'translateY(calc(-100% - 8px))';
-var openT = 0, holdClick = 0;
+var openT = 0, closeT = 0, holdClick = 0;
 /* 顶栏一动，吸顶偏移就得重算；动画途中量到的位置会偏，所以连着对几次直到稳住 */
 function settle(n){
 if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
@@ -4661,45 +4869,69 @@ if(n > 0) setTimeout(function(){ settle(n - 1); }, 60);
 }
 /* 呼出后，列表被顶开一下 */
 function flashOpen(){
+document.body.classList.remove('bar-just-close');
 document.body.classList.add('bar-just-open');
 clearTimeout(openT);
-openT = setTimeout(function(){ document.body.classList.remove('bar-just-open'); }, 420);
+openT = setTimeout(function(){ document.body.classList.remove('bar-just-open'); }, 490);
+}
+/* 呼入后，整块落位时轻轻回弹一下（+6 → -2 → 0），与胶囊上滑同一帧起跑 */
+function flashClose(){
+document.body.classList.remove('bar-just-open');
+document.body.classList.add('bar-just-close');
+clearTimeout(closeT);
+closeT = setTimeout(function(){ document.body.classList.remove('bar-just-close'); }, 470);
 }
 function setBar(hidden){
 if(document.body.classList.contains('bar-hidden') === hidden) return;
 bar.classList.remove('is-dragging');
 bar.style.transition = ''; bar.style.transform = '';
-document.body.classList.toggle('bar-hidden', hidden);
-if(!hidden) flashOpen();
+shiftVars(hidden);
 settle(9);
 }
 window.__dadaBar = setBar;
+/* 让位那一段的位移写进 --pushd / --pushc：吸住时约 50px，未吸住就退回 6px 的小呼吸。
+必须切状态前后各读一次 --tbhp 才能拿到真实差值 */
+function shiftVars(hidden){
+var root = document.documentElement;
+var oldT = parseFloat(getComputedStyle(root).getPropertyValue('--tbhp')) || 18;
+var pe = document.getElementById('pin');
+var stuck = !!(pe && pe.classList.contains('stuck'));
+document.body.classList.toggle('bar-hidden', hidden);
+if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
+var newT = parseFloat(getComputedStyle(root).getPropertyValue('--tbhp')) || 18;
+var d = stuck ? Math.max(0, Math.round(Math.abs(newT - oldT))) : 0;
+root.style.setProperty(hidden ? '--pushc' : '--pushd', (d || 6) + 'px');
+if(!hidden) flashOpen(); else flashClose();
+}
 /* 拖完落位：先切状态，再把跟手那点位移补完，最后把控制权交回 CSS */
 function land(hidden){
 if(document.body.classList.contains('bar-hidden') !== hidden){
-document.body.classList.toggle('bar-hidden', hidden);
-if(!hidden) flashOpen();
+shiftVars(hidden);
 }
-bar.style.transition = 'transform .26s cubic-bezier(.3,.7,.2,1)';
+bar.style.transition = 'transform .42s cubic-bezier(.24,.86,.2,1)';
 bar.style.transform = hidden ? HIDDEN_T : 'translateY(0px)';
 setTimeout(function(){
 bar.style.transition = '';
 bar.style.transform = '';
 bar.classList.remove('is-dragging');
-}, 280);
+}, 440);
 settle(9);
 }
-/* openDir=1：现在是收起的，往下拉出来；openDir=-1：现在展开着，往上推回去 */
-function bindDrag(el, openDir){
+/* 同一把小手两个方向：按下那一刻是收起的就往下拉出来（openDir=1），
+是展开着的就往上推回去（openDir=-1） */
+function bindDrag(el){
 if(!el) return;
-var y0 = 0, delta = 0, dragging = false, lastY = 0, lastT = 0, vel = 0, span = 0;
+var y0 = 0, delta = 0, dragging = false, lastY = 0, lastT = 0, vel = 0, span = 0, openDir = 1;
 function pt(e){ return e.touches ? e.touches[0] : e; }
 function begin(e){
 var p = pt(e);
 y0 = p.clientY; lastY = y0; lastT = Date.now(); delta = 0; vel = 0;
+openDir = document.body.classList.contains('bar-hidden') ? 1 : -1;
 span = bar.offsetHeight + 8; dragging = true;
 bar.classList.add('is-dragging');
 bar.style.transition = '';
+/* 拖动期间小手由 JS 逐帧跟，先把过渡关掉，免得每帧重启动画 */
+document.body.classList.add('grip-drag');
 }
 function move(e){
 if(!dragging) return;
@@ -4710,6 +4942,10 @@ delta = openDir > 0
 bar.style.transform = openDir > 0
 ? 'translateY(calc(-100% - 8px + ' + delta + 'px))'
 : 'translateY(' + (-delta) + 'px)';
+if(grip){                                   /* 小手永不高于胶囊底：跟着它走 */
+var gb = Math.round(bar.getBoundingClientRect().bottom);
+grip.style.top = (gb + 7) + 'px';
+}
 var t = Date.now();
 if(t - lastT > 10){ vel = (p.clientY - lastY) / (t - lastT); lastY = p.clientY; lastT = t; }
 if(e.cancelable) e.preventDefault();
@@ -4717,6 +4953,10 @@ if(e.cancelable) e.preventDefault();
 function end(){
 if(!dragging) return;
 dragging = false;
+document.body.classList.remove('grip-drag');
+if(grip){                                   /* 交回 CSS：把内联 top 清掉，让它走 0.42s 过渡 */
+grip.style.top = '';
+}
 /* 手指真的拉动了，后面跟来的那次 click 不算点击 */
 if(delta > 6) holdClick = Date.now() + 420;
 var far = delta > span * 0.4;
@@ -4745,14 +4985,36 @@ if(Date.now() < holdClick) return;
 setBar(openDir > 0 ? false : true);
 });
 }
-bindDrag(hit, 1);        /* 收起态：顶上那把 5px 小手，往下拉 */
-bindDrag(topGrip, -1);   /* 展开态：胶囊顶上的把手段，往上推 */
-/* 点胶囊空白收起（按钮和把手除外） */
+bindDrag(hit);   /* 一把小手：收起往下拉 / 展开往上推，方向按当前状态定 */
+/* 点胶囊空白：只把页面滚回最顶部（一路缓出到 0，末尾不回弹），胶囊不收起。
+歌手页的曲目挂在面板内部那条轴上，那边就跟着 #paneScroll 一起回顶，
+两条轴同一个 360ms 曲线，保证「回到顶部」这件事在两种页面上手感一致 */
+function scrollPageTop(){
+var av = document.body.classList.contains('artist-open');
+var sc = document.getElementById('paneScroll');
+var from = window.pageYOffset || 0;
+var fromS = (av && sc) ? sc.scrollTop : 0;
+if(from < 1 && fromS < 1) return;
+var t0 = performance.now(), T = 360;
+function step(t){
+var k = Math.min(1, (t - t0) / T);
+var e = 1 - Math.pow(1 - k, 3);
+window.scrollTo(0, from * (1 - e));
+if(fromS > 0) sc.scrollTop = fromS * (1 - e);
+if(k < 1) requestAnimationFrame(step);
+else {
+window.scrollTo(0, 0);
+if(fromS > 0) sc.scrollTop = 0;
+}
+}
+requestAnimationFrame(step);
+}
+/* 点胶囊空白只滚动，不收起；开合交给小手 */
 bar.addEventListener('click', function(e){
 if(Date.now() < holdClick) return;
-if(e.target.closest('button') || e.target.closest('.top-grip')) return;
+if(e.target.closest('button')) return;
 if(document.body.classList.contains('bar-hidden')) return;
-setBar(true);
+scrollPageTop();
 });
 })();
 /* 整块的高度会变（字母条展收、曲风栏换行、心动卡两行变三行），
