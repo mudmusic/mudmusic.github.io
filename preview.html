@@ -1601,7 +1601,11 @@ body.artist-open .pane-top{padding-bottom:0}
 }
 /* 只在这块真的吸住之后才铺玻璃底：滚到顶之前保持全透明，不出脏边 */
 .pin::before{
-  content:"";position:absolute;inset:0 0 -1px;z-index:-1;pointer-events:none;
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:0;bottom:-1px;
+  /* 左右出血一个内边距，铺到视口两边：不然吸住后左右会各露一条底图 */
+  left:calc(var(--wp,20px) * -1);
+  right:calc(var(--wp,20px) * -1);
   background:linear-gradient(180deg,
     rgba(6,8,12,.97) 0%,
     rgba(6,8,12,.95) 55%,
