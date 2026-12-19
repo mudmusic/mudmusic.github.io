@@ -1,5 +1,5 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-f741ca93b8';
+const CACHE = 'dada-f7f45f2d17';
 const ASSETS = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -22,12 +22,27 @@ self.addEventListener('fetch', e => {
   const isDoc = req.mode === 'navigate';
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const hit = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then(r => {
-      if (r && r.ok) cache.put(req, r.clone());
+    if (!isDoc) {
+      /* 静态资源：先给缓存（秒开），后台顺手更新 */
+      const hit = await cache.match(req, { ignoreSearch: true });
+      const net = fetch(req).then(r => {
+        if (r && r.ok) cache.put(req, r.clone());
+        return r;
+      }).catch(() => hit);
+      if (hit) { net; return hit; }
+      return net;
+    }
+    /* 页面本身：先走网络，新版本一发布就立刻可见；网络不通再退回缓存，离线照样开得起来 */
+    const key = new Request(u.origin + (u.pathname === '/' ? '/index.html' : u.pathname));
+    try {
+      const r = await fetch(req, { cache: 'no-cache' });
+      if (r && r.ok) cache.put(key, r.clone());
       return r;
-    }).catch(() => hit);
-    if (hit) { net; return hit; }                 /* 有缓存立刻给，更新留给后台 */
-    return net;
+    } catch (err) {
+      const hit = (await cache.match(key, { ignoreSearch: true })) ||
+                  (await cache.match('./index.html', { ignoreSearch: true }));
+      if (hit) return hit;
+      throw err;
+    }
   })());
 });
