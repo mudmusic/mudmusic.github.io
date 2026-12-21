@@ -1,6 +1,6 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v68-e4f1ee2414';
-const ASSETS = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png'];
+const CACHE = 'dada-v69-79f5053858';
+const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
