@@ -1,5 +1,5 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v65-386cad00ac';
+const CACHE = 'dada-v66-bf10d517ba';
 const ASSETS = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -19,6 +19,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin !== location.origin) return;      /* 网易云封面等外链不插手 */
+  if (u.pathname.slice(-8) === '/ver.txt') return;   /* 版本号必须每次问服务器，不能被缓存挡住 */
   const isDoc = req.mode === 'navigate';
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
