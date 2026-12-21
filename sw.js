@@ -1,8 +1,7 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v77-fff439addd';
+const CACHE = 'dada-v78-3d51bdb38d';
 const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png',
-  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp',
-  './dada-serif-900.woff2', './dada-serif-600.woff2'];
+  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
