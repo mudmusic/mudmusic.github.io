@@ -1,6 +1,8 @@
 {
   "name": "Dada · 歌单",
   "short_name": "Dada · 歌单",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#06080c",
