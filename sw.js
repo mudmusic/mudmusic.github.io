@@ -1,10 +1,15 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v76-5cde332d8d';
-const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png'];
+const CACHE = 'dada-v77-fff439addd';
+const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png',
+  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp',
+  './dada-serif-900.woff2', './dada-serif-600.woff2'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
+  /* 逐个加：某一个 404 不影响其它的进缓存 */
+  e.waitUntil(caches.open(CACHE)
+    .then(c => Promise.all(ASSETS.map(u => c.add(u).catch(() => {}))))
+    .catch(() => {}));
 });
 
 self.addEventListener('activate', e => {
