@@ -1,5 +1,5 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v73-6a8bde6e72';
+const CACHE = 'dada-v74-386e10865e';
 const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
