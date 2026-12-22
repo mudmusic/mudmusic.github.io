@@ -28,6 +28,7 @@
 --pinh:361px;
 --gph:6px;
 --tbhp:56px;
+--sat:env(safe-area-inset-top,0px);
 --ease:cubic-bezier(.22,.82,.26,1);
 --sparkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.26' stop-color='%23eef5ff' stop-opacity='.96'/%3E%3Cstop offset='.58' stop-color='%23cfe0ff' stop-opacity='.52'/%3E%3Cstop offset='1' stop-color='%23a9c6ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='h' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23d6e6ff' stop-opacity='.55'/%3E%3Cstop offset='.45' stop-color='%23a8c8ff' stop-opacity='.24'/%3E%3Cstop offset='1' stop-color='%237fa8ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='b' x='-60%25' y='-60%25' width='220%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='15' fill='url(%23h)' filter='url(%23b)'/%3E%3Cpath d='M30 6C30.9 22.5 37.5 29.1 54 30 37.5 30.9 30.9 37.5 30 54 29.1 37.5 22.5 30.9 6 30 22.5 29.1 29.1 22.5 30 6Z' fill='url(%23g)'/%3E%3C/svg%3E");
 --noise-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .52 0 0 0 0 .56 0 0 0 0 .64 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -240,7 +241,6 @@ box-shadow:0 20px 44px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)
 backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
 transition:transform .46s var(--ease),opacity .24s ease;
 }
-.topbar.is-dragging{transition:none}
 .topbar{
 border-color:rgba(255,255,255,.46);
 background:linear-gradient(180deg,rgba(172,188,214,.3),rgba(72,84,106,.4));
@@ -1562,8 +1562,8 @@ backdrop-filter:blur(7px) saturate(124%);-webkit-backdrop-filter:blur(7px) satur
 .foot .src{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .2s,border-color .2s}
 .foot .src:hover{color:var(--ink);border-color:rgba(255,255,255,.5)}
 body.artist-open .filters{margin:0 0 6px;padding:0}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
-body.artist-open #randomBtn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:20}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:19}
+body.artist-open #randomBtn{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:20}
 body.artist-open .now #pickBtn{display:inline-flex}
 .now-wrap{position:relative;margin:64px 0 14px}
 .now-wrap .now{margin-top:0;margin-bottom:0}
@@ -1608,7 +1608,7 @@ margin:-8px 0 0;padding:8px 0 0;
 body.artist-open .filters{margin:-8px 0 0;padding:8px 0 0}
 body.artist-open .av-head{min-height:var(--phead,71px)}
 body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:19}
 }
 @media (min-width:521px){
 .filters{
@@ -1621,13 +1621,13 @@ margin-bottom:0;
 body.artist-open .filters{margin:0;padding:0}
 body.artist-open .av-head{min-height:var(--phead,57px)}
 body.artist-open .pane-top{border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:19}
-body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:15}
-body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
+body.artist-open .now-wrap{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:19}
+body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:15}
+body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
 }
 .pane{
-position:sticky;top:calc(var(--pinh,0px) + var(--tbhp,18px));z-index:12;
-height:calc(100svh - var(--pinh,0px) - var(--tbhp,18px));
+position:sticky;top:calc(var(--pinh,0px) + var(--tbhp,0px) + var(--sat,0px));z-index:12;
+height:calc(100svh - var(--pinh,0px) - var(--tbhp,0px) - var(--sat,0px));
 transition:top .46s var(--ease);
 display:flex;flex-direction:column;
 }
@@ -1638,7 +1638,7 @@ background:none;border:0;border-radius:0;box-shadow:none;
 }
 body.artist-open .pane-top{padding-bottom:0}
 .pin{
-position:sticky;top:var(--tbhp,18px);z-index:16;
+position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:16;
 transition:top .46s var(--ease),padding-top .46s var(--ease);
 -webkit-transform:translateZ(0);transform:translateZ(0);
 -webkit-isolation:isolate;isolation:isolate;
@@ -1659,13 +1659,13 @@ box-sizing:border-box;
 }
 body.pin-stuck .pin,
 .pin.stuck{
-top:0;
-padding-top:var(--tbhp,18px);
+top:var(--sat,0px);
+padding-top:var(--tbhp,0px);
 }
 body.pin-stuck .pin .now-wrap{margin-top:0}
 .pin::before{
 content:"";position:absolute;z-index:-1;pointer-events:none;
-top:calc(var(--tbhp,18px) * -1);bottom:-1px;
+top:calc(var(--tbhp,0px) * -1);bottom:-1px;
 left:calc(var(--wp,20px) * -1);
 right:calc(var(--wp,20px) * -1);
 background-image:
@@ -1705,15 +1705,15 @@ scrollbar-width:none;-ms-overflow-style:none;
 html.in-wechat{--bbar:0px}
 .pane-scroll::-webkit-scrollbar{width:0;height:0;display:none}
 body.artist-open .now-wrap{
-position:sticky;top:calc(var(--tbhp,18px));z-index:14;
+position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:14;
 }
 body.artist-open .random-btn{
-position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
+position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:14;
 }
 body.artist-open .pane-top{margin-top:0}
 @media (max-width:520px){
-body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,18px));z-index:15}
-body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,18px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
+body:not(.artist-open) .now-wrap{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px));z-index:15}
+body:not(.artist-open) .random-btn{position:sticky;top:calc(var(--tbhp,0px) + var(--sat,0px) + var(--nowh,82px) + var(--nowgap,14px));z-index:15}
 }
 body.artist-open.is-entering .now-wrap,
 body.artist-open.is-entering #randomBtn,
@@ -1820,7 +1820,7 @@ flex-wrap:wrap;padding:2px 0;
 }
 .pane{position:static;height:auto;display:block}
 .pane-scroll{flex:none;height:auto;min-height:0;overflow:visible;overscroll-behavior:auto}
-.pane-bar{position:fixed;top:calc(var(--tbhp,18px) + var(--pinh,0px) + 14px);opacity:0;pointer-events:none;transition:opacity .18s ease}
+.pane-bar{position:fixed;top:calc(var(--tbhp,0px) + var(--sat,0px) + var(--pinh,0px) + 14px);opacity:0;pointer-events:none;transition:opacity .18s ease}
 .pin.stuck + .pane .pane-bar{opacity:1}
 .pin.stuck + .pane .pane-bar.live{opacity:1}
 .pane-bar.empty{opacity:0 !important}
@@ -1839,7 +1839,7 @@ transition:top .46s var(--ease);
 }
 .pin-blur{
 pointer-events:none;position:fixed;z-index:13;left:0;right:0;top:0;
-height:calc(var(--tbhp,18px) + var(--pinh,361px));
+height:calc(var(--tbhp,0px) + var(--pinh,361px) + var(--sat,0px));
 -webkit-backdrop-filter:blur(14px) saturate(132%);backdrop-filter:blur(14px) saturate(132%);
 visibility:hidden;
 transition:top .46s var(--ease),height .46s var(--ease);
@@ -1848,7 +1848,7 @@ body.grip-drag .pin-glass,body.grip-drag .pin-strip,body.grip-drag .pin-blur,
 html.tb-tx .pin-glass,html.tb-tx .pin-strip,html.tb-tx .pin-blur{transition:none !important}
 .pin-glass{
 left:0;right:0;
-top:var(--tbhp,18px);
+top:calc(var(--tbhp,0px) + var(--sat,0px));
 height:var(--pinh,361px);
 background-image:var(--noise-grain),linear-gradient(180deg,rgba(12,14,20,.84) 0,rgba(12,14,20,.82) 58%,rgba(10,12,17,.70) 100%);
 background-size:140px 140px,100% 100%;
@@ -1856,7 +1856,7 @@ background-repeat:repeat,no-repeat;
 }
 .pin-strip{
 left:0;right:0;top:0;
-height:calc(var(--tbhp,18px));
+height:calc(var(--tbhp,0px) + var(--sat,0px));
 background-image:var(--noise-grain),linear-gradient(180deg,rgba(12,14,20,.87) 0,rgba(12,14,20,.86) 45%,rgba(12,14,20,.85) 75%,rgba(12,14,20,.84) 100%);
 background-size:140px 140px,100% 100%;
 background-repeat:repeat,no-repeat;
@@ -1868,7 +1868,7 @@ body.pin-stuck .pin-cap{
 display:block;position:absolute;pointer-events:none;z-index:9;
 left:calc(var(--wp,20px) * -1);right:calc(var(--wp,20px) * -1);
 top:0;
-height:calc(var(--tbhp,18px) + 1px);
+height:var(--tbhp,0px);
 background-image:var(--noise-grain),linear-gradient(180deg,rgba(10,12,17,.96) 0,rgba(10,12,17,.955) 88%,rgba(12,14,20,.93) 97%,rgba(12,14,20,.90) 100%);
 background-size:140px 140px,100% 100%;
 background-repeat:repeat,no-repeat;
@@ -1903,7 +1903,7 @@ background-repeat:repeat,no-repeat;
 #list .row,#avList .row,#artistView .alb-row{animation:none !important;will-change:auto !important;opacity:1 !important}
 .pinfade{
 position:fixed;left:0;right:0;height:60px;z-index:15;pointer-events:none;
-top:calc(var(--tbhp,18px) + var(--pinh,0px));
+top:calc(var(--tbhp,0px) + var(--pinh,0px) + var(--sat,0px));
 background:linear-gradient(180deg,rgba(6,8,12,.86) 0,rgba(6,8,12,.60) 26%,rgba(6,8,12,.32) 56%,rgba(6,8,12,.10) 80%,rgba(6,8,12,0) 100%);
 opacity:0;transition:opacity .24s ease;
 }
@@ -1936,7 +1936,7 @@ rgba(255,255,255,.78) 100%);
 <div class="beam"></div>
 <div class="beam b2"></div>
 <div class="vignette"></div>
-<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico snd" id="sndBtn" aria-label="切换到无声" title="有声 / 无声"> <svg class="snd-waves" viewBox="0 0 24 24"><g><path d="M4.6 9.6h3.1L12 6.2v11.6L7.7 14.4H4.6z"></path><path d="M15.4 9.3a3.7 3.7 0 0 1 0 5.4"></path><path d="M18 6.9a7.1 7.1 0 0 1 0 10.2"></path></g></svg> <svg class="snd-slash" viewBox="0 0 24 24"><path d="M4.6 9.6h3.1L12 6.2v11.6L7.7 14.4H4.6z"></path><path d="m15.4 9.4 5.2 5.2"></path><path d="m20.6 9.4-5.2 5.2"></path></svg> </button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><g><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></g></svg> </button> </div> </div> <header class="site-head"> <div class="avatar"><img src="avatar.webp" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <main> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats" style="opacity: 1;"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="pin-blur" aria-hidden="true"></div> <div class="pin-glass" aria-hidden="true"></div> <div class="pin-strip" aria-hidden="true"></div>  <div class="pin-slot" id="pinSlot" aria-hidden="true"><i class="pin-sent" id="pinSentIn"></i><i class="pin-sent" id="pinSentOut"></i></div>  <div class="pin" id="pin"> <div class="pin-cap" aria-hidden="true"></div> <div class="now-wrap"> <div class="cat-pad" aria-hidden="true"></div> <div class="cat" id="cat" role="button" tabindex="0" aria-label="小猫"> <div class="cat-in"> <img class="c-w" src="cat-w.webp?v=56" alt=""> <img class="c-b" src="cat-b.webp?v=56" alt=""> </div> </div> <span class="cat-bub" id="catBub" aria-hidden="true"></span> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker" id="nowKicker">♪ Picked For You</p> <div class="now-play" id="nowPlay" hidden=""> <button class="np-btn" id="npBtn" aria-label="播放 / 暂停"> <svg class="np-ico-play" viewBox="0 0 10 11"><path d="M1.4 1.1 9 5.5 1.4 9.9z"></path></svg> <svg class="np-ico-pause" viewBox="0 0 10 11"><rect x="1.6" y="1.2" width="2.6" height="8.6" rx=".5"></rect><rect x="6" y="1.2" width="2.6" height="8.6" rx=".5"></rect></svg> </button> <div class="np-bar" id="npBar"><i id="npFill"></i><u id="npDot"></u></div> <span class="np-time" id="npTime">0:00 / --:--</span> </div> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="切换心动 / 情绪模式"> <svg class="ic-heart" viewBox="0 0 24 24"><g class="beat"><path d="M12 20.2s-7.3-4.7-7.3-9.5A4.25 4.25 0 0 1 12 7.5a4.25 4.25 0 0 1 7.3 3.2c0 4.8-7.3 9.5-7.3 9.5z"></path><g class="star-wrap"><path class="star" d="M12 9.95l.56 1.6 1.6.56-1.6.56L12 14.27l-.56-1.6-1.6-.56 1.6-.56z"></path></g></g></svg> <svg class="ic-mood" viewBox="0 0 24 24"><g class="beat"><path d="M3.6 13.6h3.2l1.9-6.4 2.3 11.2 2.1-8.2 1.8 3.4h3.5"></path></g></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 284px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> <div class="f-row f-row-mood" id="moodRow"> <span class="f-label" id="moodLabel">情绪</span> <div class="f-col"> <div class="f-chips" id="moodChips"><button class="chip " data-mood="甜蜜"><span>甜蜜</span><b>84</b></button><button class="chip " data-mood="浪漫"><span>浪漫</span><b>41</b></button><button class="chip " data-mood="怀旧"><span>怀旧</span><b>54</b></button><button class="chip " data-mood="深夜"><span>深夜</span><b>45</b></button><button class="chip " data-mood="悲伤"><span>悲伤</span><b>96</b></button><button class="chip " data-mood="苦情"><span>苦情</span><b>87</b></button><button class="chip " data-mood="律动"><span>律动</span><b>27</b></button><i class="ac-tail"></i></div> <div class="hsrail" id="moodRail" style="visibility: hidden;"><div class="hsrail-thumb" id="moodThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill on" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="229" data-l="W" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(335 60% 70%),hsl(7 50% 38%))"><span class="ch">晚</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951170473693123.jpg" data-o="https://p1.music.126.net/-rC55JsnmEWvafJQsAZaWw==/109951170473693123.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">晚安</span><span class="r-sub"><span class="lnk" data-a="颜人中">颜人中</span><span class="sep">·</span><span class="lnk" data-al="晚安" data-owner="颜人中">晚安</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="199" data-l="Y" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(287 60% 70%),hsl(319 50% 38%))"><span class="ch">忧</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951166786378873.jpg" data-o="https://p1.music.126.net/8CvOuA2IlxRl7t1mznoQ7A==/109951166786378873.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">忧乐美 (Feat.JinJiBeWater隼)</span><span class="r-sub"><span class="lnk" data-a="Yaoanzhu">Yaoanzhu</span><span class="sep">/</span><span class="lnk" data-a="JinJiBeWater_隼">JinJiBeWater_隼</span><span class="sep">·</span><span class="lnk" data-al="忧乐美" data-owner="Yaoanzhu">忧乐美</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="119" data-l="Z" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(235 60% 70%),hsl(267 50% 38%))"><span class="ch">直</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951166903464913.jpg" data-o="https://p2.music.126.net/ICTBsMBcifxvBFK5S7Rt_g==/109951166903464913.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">直到我</span><span class="r-sub"><span class="lnk" data-a="青井">青井</span><span class="sep">·</span><span class="lnk" data-al="直到我" data-owner="青井">直到我</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="397" data-l="Q" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(79 60% 70%),hsl(111 50% 38%))"><span class="ch">其</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951173108055169.jpg" data-o="https://p1.music.126.net/QGsFLChmf5_vzxq0VK3Ydg==/109951173108055169.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">其实我会痛</span><span class="r-sub"><span class="lnk" data-a="TINY7">TINY7</span><span class="sep">·</span><span class="lnk" data-al="其实我会痛" data-owner="TINY7">其实我会痛</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="352" data-l="M" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(79 60% 70%),hsl(111 50% 38%))"><span class="ch">魔</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951171496575241.jpg" data-o="https://p1.music.126.net/kTcpNhSyLO6yl6-UugDQsQ==/109951171496575241.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">魔咒</span><span class="r-sub"><span class="lnk" data-a="TINY7">TINY7</span><span class="sep">·</span><span class="lnk" data-al="魔咒" data-owner="TINY7">魔咒</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="303" data-l="G" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(138 60% 70%),hsl(170 50% 38%))"><span class="ch">关</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951169878106104.jpg" data-o="https://p1.music.126.net/9N6kdF_ezlkgzbLaqJQiOw==/109951169878106104.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">关机又关机</span><span class="r-sub"><span class="lnk" data-a="YangYang">YangYang</span><span class="sep">·</span><span class="lnk" data-al="关机又关机" data-owner="YangYang">关机又关机</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li></ul>  </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 564px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
+<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico snd" id="sndBtn" aria-label="切换到无声" title="有声 / 无声"> <svg class="snd-waves" viewBox="0 0 24 24"><g><path d="M4.6 9.6h3.1L12 6.2v11.6L7.7 14.4H4.6z"></path><path d="M15.4 9.3a3.7 3.7 0 0 1 0 5.4"></path><path d="M18 6.9a7.1 7.1 0 0 1 0 10.2"></path></g></svg> <svg class="snd-slash" viewBox="0 0 24 24"><path d="M4.6 9.6h3.1L12 6.2v11.6L7.7 14.4H4.6z"></path><path d="m15.4 9.4 5.2 5.2"></path><path d="m20.6 9.4-5.2 5.2"></path></svg> </button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><g><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></g></svg> </button> </div> </div> <header class="site-head"> <div class="avatar"><img src="avatar.webp" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <main> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="pin-blur" aria-hidden="true"></div> <div class="pin-glass" aria-hidden="true"></div> <div class="pin-strip" aria-hidden="true"></div>  <div class="pin-slot" id="pinSlot" aria-hidden="true"><i class="pin-sent" id="pinSentIn"></i><i class="pin-sent" id="pinSentOut"></i></div>  <div class="pin" id="pin"> <div class="pin-cap" aria-hidden="true"></div> <div class="now-wrap"> <div class="cat-pad" aria-hidden="true"></div> <div class="cat" id="cat" role="button" tabindex="0" aria-label="小猫"> <div class="cat-in"> <img class="c-w" src="cat-w.webp?v=56" alt=""> <img class="c-b" src="cat-b.webp?v=56" alt=""> </div> </div> <span class="cat-bub" id="catBub" aria-hidden="true"></span> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker" id="nowKicker">♪ Picked For You</p> <div class="now-play" id="nowPlay" hidden=""> <button class="np-btn" id="npBtn" aria-label="播放 / 暂停"> <svg class="np-ico-play" viewBox="0 0 10 11"><path d="M1.4 1.1 9 5.5 1.4 9.9z"></path></svg> <svg class="np-ico-pause" viewBox="0 0 10 11"><rect x="1.6" y="1.2" width="2.6" height="8.6" rx=".5"></rect><rect x="6" y="1.2" width="2.6" height="8.6" rx=".5"></rect></svg> </button> <div class="np-bar" id="npBar"><i id="npFill"></i><u id="npDot"></u></div> <span class="np-time" id="npTime">0:00 / --:--</span> </div> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="切换心动 / 情绪模式"> <svg class="ic-heart" viewBox="0 0 24 24"><g class="beat"><path d="M12 20.2s-7.3-4.7-7.3-9.5A4.25 4.25 0 0 1 12 7.5a4.25 4.25 0 0 1 7.3 3.2c0 4.8-7.3 9.5-7.3 9.5z"></path><g class="star-wrap"><path class="star" d="M12 9.95l.56 1.6 1.6.56-1.6.56L12 14.27l-.56-1.6-1.6-.56 1.6-.56z"></path></g></g></svg> <svg class="ic-mood" viewBox="0 0 24 24"><g class="beat"><path d="M3.6 13.6h3.2l1.9-6.4 2.3 11.2 2.1-8.2 1.8 3.4h3.5"></path></g></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 284px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> <div class="f-row f-row-mood" id="moodRow"> <span class="f-label" id="moodLabel">情绪</span> <div class="f-col"> <div class="f-chips" id="moodChips"><button class="chip " data-mood="甜蜜"><span>甜蜜</span><b>84</b></button><button class="chip " data-mood="浪漫"><span>浪漫</span><b>41</b></button><button class="chip " data-mood="怀旧"><span>怀旧</span><b>54</b></button><button class="chip " data-mood="深夜"><span>深夜</span><b>45</b></button><button class="chip " data-mood="悲伤"><span>悲伤</span><b>96</b></button><button class="chip " data-mood="苦情"><span>苦情</span><b>87</b></button><button class="chip " data-mood="律动"><span>律动</span><b>27</b></button><i class="ac-tail"></i></div> <div class="hsrail" id="moodRail" style="visibility: hidden;"><div class="hsrail-thumb" id="moodThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill on" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="429" data-l="X" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(57 60% 70%),hsl(89 50% 38%))"><span class="ch">锈</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951170169444876.jpg" data-o="https://p2.music.126.net/Kc9SWUoUlrcf7tPihgap-A==/109951170169444876.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">锈 (我们两个都拉过勾)</span><span class="r-sub"><span class="lnk" data-a="江辰">江辰</span><span class="sep">·</span><span class="lnk" data-al="瘾" data-owner="江辰">瘾</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="428" data-l="G" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(57 60% 70%),hsl(89 50% 38%))"><span class="ch">跪</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951171021316153.jpg" data-o="https://p2.music.126.net/mWFH-YKLvRtVMWAu14HqPw==/109951171021316153.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">跪下</span><span class="r-sub"><span class="lnk" data-a="江辰">江辰</span><span class="sep">·</span><span class="lnk" data-al="跪下" data-owner="江辰">跪下</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="246" data-l="Z" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(102 60% 70%),hsl(134 50% 38%))"><span class="ch">值</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951168780490549.jpg" data-o="https://p2.music.126.net/L6_zSFcB4M3P0yeVeHONeg==/109951168780490549.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">值得</span><span class="r-sub"><span class="lnk" data-a="温政贤">温政贤</span><span class="sep">·</span><span class="lnk" data-al="值得" data-owner="温政贤">值得</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="26" data-l="M" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(196 60% 70%),hsl(228 50% 38%))"><span class="ch">迷</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/18677404023325159.jpg" data-o="https://p1.music.126.net/b1eSBbx2Yia0k89ocfOnjQ==/18677404023325159.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">迷途羔羊</span><span class="r-sub"><span class="lnk" data-a="张震岳">张震岳</span><span class="sep">·</span><span class="lnk" data-al="天兵" data-owner="张震岳">天兵</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="353" data-l="T" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(97 60% 70%),hsl(129 50% 38%))"><span class="ch">天</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951174430248246.jpg" data-o="https://p1.music.126.net/Z1xqL3MF2UBXdNeGzr74Vw==/109951174430248246.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">天蝎座pt2</span><span class="r-sub"><span class="lnk" data-a="罗言">罗言</span><span class="sep">·</span><span class="lnk" data-al="EXIT" data-owner="罗言">EXIT</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="90" data-l="C" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(304 60% 70%),hsl(336 50% 38%))"><span class="ch">从</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951163560511731.jpg" data-o="https://p2.music.126.net/6RgxhdyqU1r0VxrsH_E9vQ==/109951163560511731.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">从今以后</span><span class="r-sub"><span class="lnk" data-a="Gen Neo">Gen Neo</span><span class="sep">·</span><span class="lnk" data-al="从今以后" data-owner="Gen Neo">从今以后</span></span></span><button class="r-tag" data-tag-of="R&amp;B"><span>R&amp;B</span></button></li></ul>  </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 564px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
 <div class="wrap">
 <div class="topbar">
 <span class="top-label">Dada</span>
@@ -2814,7 +2814,7 @@ const NP_EXTS = ['mp3', 'm4a', 'flac', 'wav'];
 /* 试听上限：到点自动停、进度归零。本地片段本身就是这个长度，外链整首也会被截在这里 */
 const NP_CLIP = 30;
 /* 音频文件版本号：换过码率或裁过时长就加 1，浏览器不会拿旧缓存凑数 */
-const NP_VER = '98';
+const NP_VER = '99';
 /* 远程音源前缀：传到对象存储后把地址填在这里，结尾带 /，例如
 'https://dada-1250000000.cos.ap-beijing.myqcloud.com/dada/'
 留空则只读本地目录 */
@@ -3668,28 +3668,13 @@ var g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('
 return isFinite(g) ? g : 6;
 }
 function syncOffsets(){
-/* v95：胶囊底到内容之间的空档不再写死 18，统一读 :root 的 --gph（原来那条小手带的位置） */
-/* 歌单标题这行永远贴屏幕最上端，胶囊拉出来就盖在它上面那一截上 */
-const hidden = document.body.classList.contains('bar-hidden');
-const bb = (topbar && !hidden) ? topbar.offsetHeight + 8 : 0;
-/* 顶上让出的高度 = 胶囊 + 那条小把手，由 CSS 的 padding 用 */
+/* v98/v99：胶囊和「头像 + Dada · 歌单」都跟随页面一起滚走，屏幕顶上没有要让位的东西，
+所以 --tbh（胶囊底）和 --tbhp（吸住时让出的顶带）恒为 0：
+吸住的整块直接从 0 开始，顶带盖层 / 玻璃顶边 / 白线全部跟着塌到 0。
+原来的 bar-hidden / grip-drag 自愈逻辑随小手一起删掉了 */
 tbPx = 0;
-/* --tbh：胶囊底边在屏幕上的 y；--tbhp：再往下让出 --gph 那条空档，内容从这里开始 */
-const padTop = hidden ? 0 : Math.round(bb);
-/* 跟手拖动中这两个值由 move() 逐帧写，别在这里盖回去。
-兜底自愈：真机上 touchend 偶尔收不到（手势被系统接管 / 长按断连），
-grip-drag 会一直挂着，--tbhp 就停在被拉开的位置、心动条再也回不到顶上。
-只要这一次拖动其实已经结束（没有活动的拖动在手），就把状态拉回真实值 */
-if(document.body.classList.contains('grip-drag') && !window.__dadaDragBusy){
-document.body.classList.remove('grip-drag');
-}
-if(!document.body.classList.contains('grip-drag')){
-/* v98：胶囊和头像那一组都跟随页面滚走了，屏幕顶上再没有要躲的东西：
---tbh（胶囊底）、--tbhp（顶带高度，吸住时让出的那一段）一律归零，
-吸住的整块直接从 0 开始，顶带盖层 / 玻璃顶边 / 白线全部跟着塌到 0 */
 document.documentElement.style.setProperty('--tbh', '0px');
 document.documentElement.style.setProperty('--tbhp', '0px');
-}
 document.documentElement.style.setProperty('--tb', '0px');
 document.documentElement.style.setProperty('--tb', tbPx + 'px');
 document.documentElement.style.setProperty('--fh', Math.round(fil.offsetHeight) + 'px');
@@ -3938,7 +3923,8 @@ document.body.appendChild(d);
 急速甩动也跟得上（老的「按滚动数值算」已经废弃，那个依赖量出来的位置） */
 if(pinDocTop < 0){ pinRecal(); }
 else pinGeomCheck();
-fadeHead();
+/* v99：页头 / 「434 首」那块不再做淡出 —— 胶囊和头像组都跟随页面滚走，
+它们本来就会整块滑出去，没什么要「淡掉免得露出半截」的了 */
 /* v90：顶带盖子的开关直接按几何判：.pin 的上沿一旦贴到 --tbhp 就算吸住，
 把 .pin-cap 打开。不依赖 pin-stuck 那个类，某个浏览器里状态没落到类上也不会漏 */
 if(capEl){
@@ -3948,30 +3934,6 @@ var _on = _pt <= _tb + 1;
 if(capEl.__on !== _on){ capEl.__on = _on; capEl.classList.toggle('on', _on); }
 }
 }
-/* 页头与「434 首 / 曲风」这块：滚到玻璃带底下就淡掉。
-落点停在诗句上时它们正好被玻璃托着露出半截，看着像没滚干净。
-v97：头像那一组已经钉死在顶上了，不再参与淡出（只有 --stats 还留在这张表里） */
-var fadeEls = [], fadeDoc = [], fadeBar = 68;
-function headFadeMeasure(){
-fadeEls = [document.querySelector('.stats')].filter(Boolean);
-const sh = document.querySelector('.site-head');
-if(sh) sh.style.opacity = '';
-const tb = document.querySelector('.topbar');
-fadeBar = 8 + (tb ? tb.offsetHeight : 38) + 18;
-fadeDoc = fadeEls.map(function(el){ return el.getBoundingClientRect().bottom + (window.scrollY || 0); });
-fadeEls.forEach(function(el){ el.style.opacity = ''; });
-}
-function fadeHead(){
-if(!fadeEls.length) return;
-const y = window.scrollY || 0;
-for(let k = 0; k < fadeEls.length; k++){
-const gap = fadeDoc[k] - y - fadeBar;
-const o = Math.max(0, Math.min(1, gap / 44));
-const el = fadeEls[k];
-if(el.__fo !== o){ el.__fo = o; el.style.opacity = o; }
-}
-}
-headFadeMeasure();
 function onScroll(){
 if(!raf) raf = requestAnimationFrame(update);
 /* 滚动这一下把固定栏玻璃的模糊摘掉，停下 150ms 再装回去：
@@ -3991,7 +3953,7 @@ window.addEventListener('scroll', onScroll, {passive:true});
 const box = document.getElementById('paneScroll');
 if(box) box.addEventListener('scroll', onScroll, {passive:true});
 })();
-window.addEventListener('resize', function(){ isMobile = mqMobile.matches; syncOffsets(); headFadeMeasure(); onScroll(); });
+window.addEventListener('resize', function(){ isMobile = mqMobile.matches; syncOffsets(); onScroll(); });
 /* 字体换完 / 从后台回来 / 转屏之后版面都会再动一次，吸附位置跟着重量 */
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pinRecal(); });
 window.addEventListener('pageshow', function(){ pinRecal(); });
@@ -6236,292 +6198,15 @@ if(el) ro.observe(el);
 });
 }catch(e){}
 })();
-/* 顶栏（v94）：玻璃框常驻屏幕最上面，不再有「收起 / 呼出」。
-下面这段还留着 setBar / land 这些函数体，但已经没有入口能调到它们
-（把手节点已删、手势没绑、__dadaBar 在块尾被替换成空函数） */
+/* ===== 顶栏（v99 清理版）=====
+v94 删掉小手时，「收起 / 呼出」那一整套就已经没有入口了；v98 起胶囊也不再吸顶，
+所以 bindDrag / setBar / land / shiftVars / hardSync / restick / flashOpen / flashClose
+连同 grip / hit / HIDDEN_T 一起删干净，这里只留还在用的三件：
+① 点胶囊空白滚回页顶  ② 首帧放开过渡  ③ ?dbg=1 的读数条 */
 (function(){
-var grip = document.getElementById('barGrip');
-/* 接手指的是那条透明热区（120×26），grip 只管画 */
-var hit = document.getElementById('barHit') || grip;
 var bar = document.querySelector('.topbar');
 if(!bar) return;
-var HIDDEN_T = 'translateY(calc(-100% - 8px - env(safe-area-inset-top,0px)))';
-var openT = 0, closeT = 0, holdClick = 0;
-/* v95：空档单一来源 --gph，和主脚本里的 tbGap() 同一个算法 */
-function tbGap(){
-var g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gph'));
-return isFinite(g) ? g : 6;
-}
-/* 顶栏一动，吸顶偏移就得重算；动画途中量到的位置会偏，所以连着对几次直到稳住 */
-function settle(n){
-if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
-/* v80：原来 60ms 一次连着量 9 次，正好铺满整个 0.46s 过渡 —— 每次都要强制排版
-（量好几处 offsetHeight 再写一排 CSS 变量），动画期间主线程被反复打断，
-真机上就是「点一下卡一下」。--tbhp 只跟状态走、动画途中是常量，
-所以头一次立刻量准，其余复核全部挪到过渡走完以后再跑 */
-if(n > 0) setTimeout(function(){ settle(n - 1); }, n > 7 ? 520 : 60);
-}
-/* 呼出后，列表被顶开一下 */
-function flashOpen(){
-document.body.classList.remove('bar-just-close');
-document.body.classList.add('bar-just-open');
-clearTimeout(openT);
-openT = setTimeout(function(){ document.body.classList.remove('bar-just-open'); }, 490);
-}
-/* 呼入后，整块落位时轻轻回弹一下（+6 → -2 → 0），与胶囊上滑同一帧起跑 */
-function flashClose(){
-document.body.classList.remove('bar-just-open');
-document.body.classList.add('bar-just-close');
-clearTimeout(closeT);
-closeT = setTimeout(function(){ document.body.classList.remove('bar-just-close'); }, 470);
-}
-function setBar(hidden){
-if(document.body.classList.contains('bar-hidden') === hidden) return;
-bar.classList.remove('is-dragging');
-bar.style.transition = ''; bar.style.transform = '';
-shiftVars(hidden);
-settle(9);
-}
-window.__dadaBar = setBar;
-/* 拉出玻璃框会让固定区整块下移，浏览器会把页面滚回一点（Chrome 的滚动锚定），
-收起时它不会自动滚回去：页面就比原来少滚了 50px，心动条于是停在自然位置上、
-上方空出一条——看着像「没吸附回顶部」。这里记下拉出前的滚动位置，
-收起落位后按几何差把它补回去（差多少补多少，已经对齐就不动） */
-var openY = -1;
-function glideTo(target){
-var from = window.pageYOffset || 0, t0 = performance.now(), T = 240;
-if(Math.abs(target - from) < 1) return;
-function step(t){
-var k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3);
-window.scrollTo(0, from + (target - from) * e);
-if(k < 1) requestAnimationFrame(step);
-}
-requestAnimationFrame(step);
-}
-function restick(){
-/* 歌单页现在是整页滚：固定区让位不再改变文档高度，浏览器不会把页面滚丢，
-也就不需要那套「差多少补多少」；乱补反而会自己跳一下 */
-if(docScroll()) return;
-var pe = document.getElementById('pin');
-var keep = openY; openY = -1;
-if(!pe) return;
-var root = document.documentElement;
-function wantT(){ return parseFloat(getComputedStyle(root).getPropertyValue('--tbhp')) || 18; }
-function dyNow(){ return Math.round(pe.getBoundingClientRect().top - wantT()); }
-function maxY(){ return Math.max(0, (root.scrollHeight || 0) - window.innerHeight); }
-var d0 = dyNow(), t0 = 0, n = 0;
-function done(){}
-/* 收起后把少的这段滚动直接补回来。真机上 iOS 惯性/锚定会在随后继续动页面，
-所以不是补一次就算，而是一路复核：每次差多少就立刻补多少，最多补 6 次 */
-function fix(n, tag){
-var dy = dyNow();
-if(Math.abs(dy) <= 1){ if(tag) done('ok'); return; }
-var y = window.pageYOffset || 0, max = maxY();
-var tgt = Math.min(max, Math.max(0, y + dy));
-if(Math.abs(tgt - y) >= 1){
-window.scrollTo(0, tgt);
-} else {
-window.scrollBy(0, dy);   /* 已经贴着文档底边：硬推一下 */
-}
-if(tag) done(tag);
-}
-fix(false);
-[200, 420, 700, 1050, 1450, 1900].forEach(function(ms){
-setTimeout(function(){ n++; fix(n === 6, 'n' + n); }, ms);
-});
-}
-/* 落位时直接把偏移按状态写死：真机上出现过 syncOffsets 那一刻没写进去的偶发情况
-（grip-drag 类还挂着 / 量到的顶栏高度不对），--tbhp 就停在被拉开的位置，
-心动条于是回不到顶上。这里不再依赖任何测量，状态是什么就写什么 */
-function forceOffsets(hidden){
-var root = document.documentElement;
-if(hidden){
-document.body.classList.remove('grip-drag');
-window.__dadaDragBusy = false;
-}
-var padTop = hidden ? 0 : (bar.offsetHeight + 8);
-/* v98：顶上没有吸住的东西了，两个值都归零（见 syncOffsets 里的说明） */
-root.style.setProperty('--tbh', '0px');
-root.style.setProperty('--tbhp', '0px');
-}
-/* 让位那一段的位移写进 --pushd / --pushc：吸住时约 50px，未吸住就退回 6px 的小呼吸。
-必须切状态前后各读一次 --tbhp 才能拿到真实差值 */
-function shiftVars(hidden, fromT){
-var root = document.documentElement;
-var oldT = (fromT != null) ? fromT : (parseFloat(getComputedStyle(root).getPropertyValue('--tbhp')) || 18);
-var pe = document.getElementById('pin');
-var stuck = !!(pe && pe.classList.contains('stuck'));
-if(!hidden && document.body.classList.contains('bar-hidden')){
-/* 刚拉出来：记住这一刻页面滚到哪，收起时用它判断要不要把滚动补回去 */
-openY = stuck ? (window.pageYOffset || 0) : -1;
-}
-document.body.classList.toggle('bar-hidden', hidden);
-forceOffsets(hidden);
-if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
-var newT = parseFloat(getComputedStyle(root).getPropertyValue('--tbhp')) || 18;
-var d = stuck ? Math.max(0, Math.round(Math.abs(newT - oldT))) : 0;
-root.style.setProperty(hidden ? '--pushc' : '--pushd', (d || 6) + 'px');
-if(!hidden){ flashOpen(); }
-else {
-flashClose();
-/* 等落位动画走完再补滚动：这时候面板高度已经回到收起态，能滚多远也是准的 */
-setTimeout(restick, 470);
-}
-}
-/* 落位后的硬校准：收起这条路在真机上出现过「玻璃框回去了、心动条还停在拉开的位置」。
-这里不看过渡、也不管动画有没有跑完，直接按当前 --tbhp 把 .pin 的 top 钉死两帧，
-再把控制权交回 CSS 的过渡。真机上哪怕过渡被打断，位置也一定是收起来的那个 */
-function hardSync(){
-var pe = document.getElementById('pin');
-if(!pe) return;
-var v = (getComputedStyle(document.documentElement).getPropertyValue('--tbhp') || '18px').trim() || '18px';
-pe.style.transition = 'none';
-pe.style.top = v;
-requestAnimationFrame(function(){
-requestAnimationFrame(function(){
-pe.style.transition = '';
-pe.style.top = '';
-});
-});
-}
-/* 拖完落位：先切状态，再把跟手那点位移补完，最后把控制权交回 CSS */
-function land(hidden, fromT){
-if(document.body.classList.contains('bar-hidden') !== hidden){
-shiftVars(hidden, fromT);
-} else if(window.__dadaSyncOffsets){
-/* 状态没变（拉一点点又放回去）：把跟手时挪动的那点按同一条曲线送回原位 */
-window.__dadaSyncOffsets();
-}
-bar.style.transition = 'transform .42s cubic-bezier(.24,.86,.2,1)';
-bar.style.transform = hidden ? HIDDEN_T : 'translateY(0px)';
-setTimeout(function(){
-bar.style.transition = '';
-bar.style.transform = '';
-bar.classList.remove('is-dragging');
-/* 收起这条路在 iOS 上偶发「心动条停在拉开的位置不重绘」：
-先按真实 --tbhp 硬校准位置，再补一次滚动微扰，让 sticky 重新算一遍 */
-if(hidden){
-forceOffsets(true);
-hardSync();
-requestAnimationFrame(function(){
-var y = window.pageYOffset || 0;
-window.scrollTo(0, y + 1);
-window.scrollTo(0, y);
-});
-}
-}, 520);   /* v80：原来是 440 —— 硬校准早于 0.46s 过渡结束就动手，会把最后一段掐住不动 */
-settle(9);
-}
-/* 同一把小手两个方向：按下那一刻是收起的就往下拉出来（openDir=1），
-是展开着的就往上推回去（openDir=-1） */
-function bindDrag(el){
-if(!el) return;
-var y0 = 0, delta = 0, dragging = false, lastY = 0, lastT = 0, vel = 0, span = 0, openDir = 1, startTb = 18;
-var watchT = 0, lastMoveT = 0;
-function pt(e){ return e.touches ? e.touches[0] : e; }
-function begin(e){
-var p = pt(e);
-y0 = p.clientY; lastY = y0; lastT = Date.now(); delta = 0; vel = 0;
-openDir = document.body.classList.contains('bar-hidden') ? 1 : -1;
-/* 记住拖之前的落点，收尾时按「起点 → 终点」算让位那段，不按手指停在哪算 */
-startTb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbhp')) || 18;
-span = bar.offsetHeight + 8; dragging = true;
-window.__dadaDragBusy = true;
-lastMoveT = Date.now();
-/* 兜底：手指不动了 0.9 秒还没收到 touchend，就当已经松手（iOS 上手势被系统接管时常见） */
-clearInterval(watchT);
-watchT = setInterval(function(){
-if(!dragging){ clearInterval(watchT); watchT = 0; return; }
-if(Date.now() - lastMoveT > 900){ end(); }
-}, 250);
-bar.classList.add('is-dragging');
-bar.style.transition = '';
-/* 拖动期间小手由 JS 逐帧跟，先把过渡关掉，免得每帧重启动画 */
-document.body.classList.add('grip-drag');
-}
-function move(e){
-if(!dragging) return;
-lastMoveT = Date.now();
-var p = pt(e), d = p.clientY - y0;
-delta = openDir > 0
-? Math.max(0, Math.min(span, d))
-: Math.max(0, Math.min(span, -d));
-bar.style.transform = openDir > 0
-? 'translateY(calc(-100% - 8px - env(safe-area-inset-top,0px) + ' + delta + 'px))'
-: 'translateY(' + (-delta) + 'px)';
-/* 心动条按同一比例跟着走：胶囊露多少，--tbhp 就补多少，全程贴手指 */
-var pad = Math.max(0, Math.round(openDir > 0 ? delta : span - delta));
-document.documentElement.style.setProperty('--tbh', pad + 'px');
-document.documentElement.style.setProperty('--tbhp', (pad + tbGap()) + 'px');
-if(grip){                                   /* 小手永不高于胶囊底：跟着它走 */
-var gb = Math.round(bar.getBoundingClientRect().bottom);
-grip.style.top = (gb + 7) + 'px';
-}
-var t = Date.now();
-if(t - lastT > 10){ vel = (p.clientY - lastY) / (t - lastT); lastY = p.clientY; lastT = t; }
-if(e.cancelable) e.preventDefault();
-}
-function end(){
-window.__dadaDragBusy = false;
-if(watchT){ clearInterval(watchT); watchT = 0; }
-if(!dragging) return;
-dragging = false;
-document.body.classList.remove('grip-drag');
-if(grip){                                   /* 交回 CSS：把内联 top 清掉，让它走 0.42s 过渡 */
-grip.style.top = '';
-}
-/* 手指真的拉动了，后面跟来的那次 click 不算点击 */
-if(delta > 6) holdClick = Date.now() + 420;
-/* v80：只是「点了一下」（没真拉动、也没甩）就不走 land() 那套落位流程 ——
-里面 440ms 后有一次硬校准（把 .pin 的 transition 置 none 直接钉 top），
-正好掐在 0.46s 过渡的尾巴上，点一下的那声「卡」就出在这里。
-点按只把手势状态摘干净，开合交给随后那次 click 一次走完 */
-if(delta <= 6 && Math.abs(vel) < 0.35){
-bar.classList.remove('is-dragging');
-bar.style.transition = ''; bar.style.transform = '';
-window.__dadaDragBusy = false;
-if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
-/* v80：不再等浏览器补那次 click（松手到 click 还有 60~100ms 空窗，
-看着就是「按下去没反应、然后啪一下跳」）。松手这一刻直接开合，
-随后那次 click 用 holdClick 丢出去 */
-holdClick = Date.now() + 400;
-setBar(openDir > 0 ? false : true);
-return;
-}
-var far = delta > span * 0.4;
-var fastOpen = vel > 0.35, fastClose = vel < -0.35;
-var hidden = openDir > 0 ? !(far || fastOpen) : (far || fastClose);
-land(hidden, startTb);
-}
-el.addEventListener('touchstart', begin, {passive:true});
-el.addEventListener('touchmove', move, {passive:false});
-el.addEventListener('touchend', end);
-el.addEventListener('touchcancel', end);
-el.addEventListener('mousedown', function(e){
-begin(e);
-function mm(ev){ move(ev); }
-function mu(){
-document.removeEventListener('mousemove', mm);
-document.removeEventListener('mouseup', mu);
-end();
-}
-document.addEventListener('mousemove', mm);
-document.addEventListener('mouseup', mu);
-});
-el.addEventListener('click', function(e){
-e.preventDefault();
-if(Date.now() < holdClick) return;
-setBar(openDir > 0 ? false : true);
-});
-}
-/* v94：小手和「滑动呼出 / 呼入」整套下线。
-#barGrip / #barHit 两个节点已经从 HTML 里删掉（所以 bindDrag 拿不到东西、不会绑任何手势），
-这里再把状态兜一遍：玻璃框常驻，bar-hidden 一律摘掉，外部就算有人叫 __dadaBar 也不动 */
-document.body.classList.remove('bar-hidden','grip-drag','bar-just-open','bar-just-close');
-window.__dadaDragBusy = false;
-if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
-window.__dadaBar = function(){};
-/* 点胶囊空白：只把页面滚回最顶部（一路缓出到 0，末尾不回弹），胶囊不收起。
+/* 点胶囊空白：只把页面滚回最顶部（一路缓出到 0，末尾不回弹）。
 歌手页的曲目挂在面板内部那条轴上，那边就跟着 #paneScroll 一起回顶，
 两条轴同一个 360ms 曲线，保证「回到顶部」这件事在两种页面上手感一致 */
 function scrollPageTop(){
@@ -6544,21 +6229,43 @@ if(fromS > 0) sc.scrollTop = 0;
 }
 requestAnimationFrame(step);
 }
-/* 点胶囊空白只滚动，不收起；开合交给小手 */
+window.__dadaScrollTop = scrollPageTop;
+/* 点胶囊空白只滚动回顶（三个键自己处理自己的点击） */
 bar.addEventListener('click', function(e){
-if(Date.now() < holdClick) return;
 if(e.target.closest('button')) return;
-if(document.body.classList.contains('bar-hidden')) return;
 scrollPageTop();
 });
+/* v99：固定区（吸住的那一整块）空白处双击也回顶 —— 胶囊滚走以后，
+深滚时得留一个能回顶的手势。只认这一块**自己的空白**：卡片之间那几道
+14px 的缝、左右内边距，凡是落在任何子块上（卡片、曲风/歌手胶囊、表头、行、按钮）
+都不算，免得抢掉它们自己的点击；按下和抬起要几乎同一个点（<10px，排掉滑动），
+两次轻点间隔 360ms 内、相距 <40px 才成立 */
+(function(){
+var pe = document.getElementById('pin');
+if(!pe) return;
+var dX = 0, dY = 0, moved = false, lastT = 0, lastX = 0, lastY = 0;
+pe.addEventListener('pointerdown', function(e){
+dX = e.clientX; dY = e.clientY; moved = false;
+}, {passive:true});
+pe.addEventListener('pointermove', function(e){
+if(Math.abs(e.clientX - dX) > 10 || Math.abs(e.clientY - dY) > 10) moved = true;
+}, {passive:true});
+pe.addEventListener('pointerup', function(e){
+if(moved || e.target !== pe) return;
+var now = Date.now();
+if(now - lastT < 360 && Math.abs(e.clientX - lastX) < 40 && Math.abs(e.clientY - lastY) < 40){
+lastT = 0;
+scrollPageTop();
+return;
+}
+lastT = now; lastX = e.clientX; lastY = e.clientY;
+}, {passive:true});
+})();
 /* 首帧别让心动条自己滑一下：等版面落定再放开过渡 */
 requestAnimationFrame(function(){ requestAnimationFrame(function(){
 document.documentElement.classList.remove('tb-tx');
 }); });
-/* v91 定案：顶带由 .pin-cap 盖，它必须在 .pin 盒内才有保证（见 CSS 那段注释）。
-v87 那个「列表内 sticky 顶盖」方案已整体删除，不再有 ?cover 开关 */
-/* 真机排查用：地址后面加 ?dbg=1 才会出现的小读数条，
-拉框前后各看一眼就知道 --tbhp / 心动条位置 / 吸附类停在哪个数上 */
+/* 真机排查用：地址后面加 ?dbg=1 才会出现的小读数条 */
 if(/[?&]dbg=1/.test(location.search)){
 var hud = document.createElement('div');
 hud.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9999;pointer-events:none;' +
@@ -6575,12 +6282,7 @@ hud.textContent =
 '\nbody ' + (document.body.className || '-') +
 '\nsy ' + Math.round(window.pageYOffset || 0) +
 '  bar ' + (barEl ? Math.round(barEl.getBoundingClientRect().top) : -1) +
-'\nstrip ' + (function(){ var s = document.querySelector('.pin-strip'); if(!s) return 'none';
-var c = getComputedStyle(s), r = s.getBoundingClientRect();
-return c.visibility[0] + ' h' + Math.round(r.height) + ' t' + Math.round(r.top); })() +
-'  cap ' + (function(){ var s = document.querySelector('.pin-cap'); if(!s) return 'none';
-var c = getComputedStyle(s), r = s.getBoundingClientRect();
-return c.display[0] + ' h' + Math.round(r.height) + ' t' + Math.round(r.top); })();
+'\npinh ' + (getComputedStyle(document.documentElement).getPropertyValue('--pinh') || '?').trim();
 requestAnimationFrame(tick);
 })();
 }
