@@ -1,5 +1,5 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v99-5850d13daf';
+const CACHE = 'dada-v100-0b8e0eb5c3';
 const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png',
   './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp'];
 
