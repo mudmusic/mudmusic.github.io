@@ -1,7 +1,10 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v100-0b8e0eb5c3';
+const CACHE = 'dada-v102-dad9ac31dc';
 const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png',
-  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp'];
+  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp',
+  './index.html', './for-ii/index.html',
+  './app.css?v=cc7197e9',
+  './app.js?v=67b3269e'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -37,16 +40,22 @@ self.addEventListener('fetch', e => {
       if (hit) { net; return hit; }
       return net;
     }
-    /* 页面本身：先走网络，新版本一发布就立刻可见；网络不通再退回缓存，离线照样开得起来 */
-    const key = new Request(u.origin + (u.pathname === '/' ? '/index.html' : u.pathname));
-    try {
-      const r = await fetch(req, { cache: 'no-cache' });
+    /* 页面本身：先给缓存（秒开），后台同时拉新版写回缓存，下次打开就是新的；
+       带 ?v= 的是「版本对不上、强制重开」，那种只认网络，避免又被缓存挡回去 */
+    const key = new Request(u.origin + (u.pathname.slice(-1) === '/' ? u.pathname + 'index.html' : u.pathname));
+    const force = /[?&]v=/.test(u.search);
+    const net = fetch(req, { cache: 'no-cache' }).then(r => {
       if (r && r.ok) cache.put(key, r.clone());
       return r;
+    });
+    if (force) return net;
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) { net.catch(() => {}); return hit; }
+    try {
+      return await net;
     } catch (err) {
-      const hit = (await cache.match(key, { ignoreSearch: true })) ||
-                  (await cache.match('./index.html', { ignoreSearch: true }));
-      if (hit) return hit;
+      const old = await cache.match('./index.html', { ignoreSearch: true });
+      if (old) return old;
       throw err;
     }
   })());
