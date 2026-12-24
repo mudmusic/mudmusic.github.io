@@ -1614,6 +1614,21 @@ grid-template-areas:"cov t t" "cov a al";gap:0 6px}
 .adm-l2 button[data-act="hide"]{grid-column:1}
 .adm-l2 button[data-act="del"]{grid-column:2}
 }
+.adm-panel,.adm-panel *,.adm-covpop,.adm-covpop *{color:#fff !important}
+.adm-gate input::placeholder{color:rgba(255,255,255,.55)}
+.adm-tabs button.on{
+background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.62);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.adm-primary{
+border:1px solid rgba(255,255,255,.62);
+background:rgba(255,255,255,.16);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.adm-primary:hover{background:rgba(255,255,255,.24)}
+.adm-primary:active{background:rgba(255,255,255,.3)}
+.adm-primary:disabled{opacity:.6}
+.adm-sel option{background:#12151b;color:#fff}
 .foot{
 position:relative;z-index:auto;
 margin:0 calc(var(--wp,16px) * -1);
@@ -2160,11 +2175,11 @@ backdrop-filter:blur(18px) saturate(112%);
 }
 html[data-theme-lock][data-theme="light"] #alphaBtn.on,
 html[data-theme-lock][data-theme="light"] #hotBtn.on{
-background:linear-gradient(180deg,#ffffff 0,#ffe3ee 100%);
-color:#a8324f;
-border-color:rgba(150,52,80,.92);
+background:linear-gradient(180deg,#ffe1ec 0,#ffc3d7 100%);
+color:#8f2a48;
+border:1px solid rgba(150,52,80,.95);
 font-weight:700;
-box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 3px 10px -5px rgba(150,52,80,.5);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 3px 10px -5px rgba(150,52,80,.55);
 }
 html[data-theme-lock][data-theme="light"] #alphaBtn.on::after,
 html[data-theme-lock][data-theme="light"] #hotBtn.on::after{
@@ -2173,42 +2188,65 @@ border-color:rgba(150,52,80,.34);
 .share-btn{letter-spacing:.5px}
 .qr-mask{
 position:fixed;inset:0;z-index:9700;display:none;
-align-items:center;justify-content:center;padding:22px;
-background:rgba(6,8,13,.62);
--webkit-backdrop-filter:blur(7px) saturate(112%);
-backdrop-filter:blur(7px) saturate(112%);
+align-items:center;justify-content:center;padding:44px 22px 26px;
+background:rgba(4,5,8,.66);
+-webkit-backdrop-filter:blur(9px) saturate(110%);
+backdrop-filter:blur(9px) saturate(110%);
 }
 .qr-mask.on{display:flex}
 .qr-card{
-position:relative;width:min(82vw,318px);padding:34px 18px 16px;border-radius:23px;
-background:rgba(13,16,23,.90);border:1px solid rgba(231,196,138,.34);
-box-shadow:0 34px 80px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.10);
--webkit-backdrop-filter:blur(22px) saturate(122%);
-backdrop-filter:blur(22px) saturate(122%);
-text-align:center;
-animation:qrIn .28s cubic-bezier(.22,.9,.28,1) both;
+position:relative;width:min(84vw,322px);
+padding:50px 20px 19px;border-radius:28px;text-align:center;
+background:rgba(9,10,13,.82);
+border:1px solid rgba(255,255,255,.30);
+box-shadow:0 42px 92px -40px rgba(0,0,0,.98),inset 0 1px 0 rgba(255,255,255,.10);
+-webkit-backdrop-filter:blur(26px) saturate(124%);
+backdrop-filter:blur(26px) saturate(124%);
+animation:qrIn .3s cubic-bezier(.22,.9,.28,1) both;
 }
-@keyframes qrIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.qr-plate{background:#fff;border-radius:15px;padding:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+@keyframes qrIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.qr-ava{
+position:absolute;top:-38px;left:50%;transform:translateX(-50%);
+width:74px;height:74px;border-radius:50%;overflow:hidden;
+background:radial-gradient(circle at 50% 40%,#2a2f3a,#0b0d12 72%);
+border:1.5px solid rgba(255,255,255,.72);
+box-shadow:0 12px 28px -14px rgba(0,0,0,.95),0 0 26px -8px rgba(255,255,255,.20);
+}
+.qr-ava[hidden]{display:none}
+.qr-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.qr-name{margin:0;display:flex;align-items:baseline;justify-content:center;gap:7px;font-family:var(--serif)}
+.qr-name .sc{font-weight:900;font-size:22px;line-height:1.15;letter-spacing:.01em}
+.qr-name .cn{font-weight:700;font-size:17px;letter-spacing:.06em;opacity:.92}
+.qr-sub{margin:8px 0 0;font-size:10.5px;letter-spacing:.14em;line-height:1.5;opacity:.62}
+.qr-sub[hidden]{display:none}
+.qr-rule{display:flex;align-items:center;justify-content:center;gap:9px;margin:13px 0 15px;opacity:.55}
+.qr-rule i{display:block;width:40px;height:1px;background:currentColor;opacity:.5}
+.qr-rule b{display:block;width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+.qr-plate{background:#fff;border-radius:20px;padding:12px;box-shadow:0 20px 44px -28px rgba(0,0,0,.95)}
 .qr-plate img{
-display:block;width:100%;height:auto;
+display:block;width:100%;height:auto;border-radius:6px;
 image-rendering:pixelated;image-rendering:crisp-edges;
 -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;
 }
-.qr-tt{margin:13px 0 0;font-size:13.5px;letter-spacing:.6px;color:var(--ink,#f1ece2)}
-.qr-sub{margin:5px 0 0;font-size:11.5px;letter-spacing:.3px;opacity:.62;line-height:1.5}
+.qr-cta{margin:16px 0 0;font-size:12px;letter-spacing:.44em;text-indent:.44em;opacity:.92}
+.qr-count{margin:8px 0 0;font-size:10.5px;letter-spacing:.16em;opacity:.5}
+.qr-count[hidden]{display:none}
 .qr-x{
-position:absolute;top:8px;right:8px;width:26px;height:26px;
+position:absolute;top:9px;right:11px;width:26px;height:26px;
 border:0;border-radius:50%;background:rgba(255,255,255,.12);
-color:rgba(241,236,226,.78);font-size:12px;line-height:1;cursor:pointer;
+color:rgba(241,236,226,.80);font-size:12px;line-height:1;cursor:pointer;
 -webkit-appearance:none;appearance:none;
 }
-.qr-x:active{background:rgba(255,255,255,.20)}
+.qr-x:active{background:rgba(255,255,255,.22)}
+html[data-theme="light"] .qr-mask{background:rgba(56,30,40,.44)}
 html[data-theme="light"] .qr-card{
-background:rgba(255,250,251,.95);border-color:rgba(192,96,127,.34);
-box-shadow:0 30px 70px -34px rgba(120,60,80,.55),inset 0 1px 0 rgba(255,255,255,.9);
+background:rgba(255,251,252,.94);border-color:rgba(140,86,104,.18);color:#2b1f24;
+box-shadow:0 36px 80px -40px rgba(120,60,80,.60),inset 0 1px 0 rgba(255,255,255,.95);
 }
-html[data-theme="light"] .qr-mask{background:rgba(52,28,38,.46)}
+html[data-theme="light"] .qr-ava{
+border-color:rgba(255,255,255,.95);
+box-shadow:0 12px 26px -14px rgba(120,60,80,.70);
+}
 html[data-theme="light"] .qr-x{background:rgba(0,0,0,.07);color:#3a2a30}
 @media (prefers-reduced-motion:reduce){.qr-card{animation:none}}
 @media (min-width:1100px){
