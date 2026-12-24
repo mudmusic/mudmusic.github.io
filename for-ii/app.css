@@ -1590,6 +1590,78 @@ background:rgba(255,255,255,.05);color:#e9eef6;font-size:13px;outline:none;font-
 .adm-covpop input:focus{border-color:rgba(214,175,106,.7)}
 .adm-covpop .row2{display:flex;gap:8px}
 .adm-covpop .row2 button{flex:1;padding:10px 8px;font-size:13px}
+.imp-mask{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;
+padding:16px;background:rgba(6,8,12,.72);backdrop-filter:blur(6px)}
+.imp-mask[hidden]{display:none}
+.imp-card{width:min(780px,100%);max-height:min(82vh,760px);display:flex;flex-direction:column;
+border-radius:18px;background:#12151b;border:1px solid rgba(255,255,255,.14);
+box-shadow:0 30px 70px -26px rgba(0,0,0,.92);overflow:hidden}
+.imp-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.imp-head b{font-size:15px;font-weight:600;letter-spacing:.02em;color:#fff}
+.imp-head .imp-x{margin-left:auto}
+.imp-sub{padding:0 16px 10px;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.56)}
+.imp-sub em{font-style:normal;color:rgba(214,175,106,.92)}
+.imp-bar{display:flex;gap:8px;padding:0 16px 4px}
+.imp-bar input{flex:1;min-width:0;padding:11px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.14);
+background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;outline:none;font-family:inherit}
+.imp-bar input::placeholder{color:rgba(255,255,255,.38)}
+.imp-bar input:focus{border-color:rgba(214,175,106,.7)}
+.imp-bar .imp-go{flex:0 0 auto;padding:0 18px;border-radius:11px;cursor:pointer;font-size:13.5px;font-weight:600;
+color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5)}
+.imp-bar .imp-go:hover{background:rgba(255,255,255,.24)}
+.imp-bar .imp-go:disabled{opacity:.55;cursor:default}
+.imp-msg{margin:6px 16px 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+.imp-msg.bad{color:#ffb1a8}
+.imp-msg.ok{color:rgba(214,175,106,.95)}
+.imp-meta{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:9px 11px;border-radius:12px;
+background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.imp-meta img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:rgba(255,255,255,.07)}
+.imp-meta .imp-mt{min-width:0}
+.imp-meta .imp-mt b{display:block;font-size:13px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-meta .imp-mt span{font-size:11px;color:rgba(255,255,255,.55)}
+.imp-list{flex:1 1 auto;min-height:90px;overflow:auto;-webkit-overflow-scrolling:touch;margin:10px 16px 0;
+border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
+.imp-list .imp-empty{padding:26px 14px;text-align:center;font-size:12px;color:rgba(255,255,255,.45);line-height:1.7}
+.imp-row{display:grid;grid-template-columns:38px minmax(0,1fr) 92px;align-items:center;gap:10px;
+padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.06)}
+.imp-row:last-child{border-bottom:0}
+.imp-cov{width:38px;height:38px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.07);
+display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.4)}
+.imp-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.imp-tt{min-width:0}
+.imp-tt b{display:block;font-size:13px;font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-tt span{display:block;font-size:11px;color:rgba(255,255,255,.52);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-row select{padding:6px 20px 6px 8px;border-radius:8px;font-size:12px;font-family:inherit;
+color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);outline:none}
+.imp-row select option{background:#12151b;color:#fff}
+.imp-foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.09);margin-top:10px}
+.imp-cnt{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.5)}
+.imp-foot button{flex:0 0 auto;white-space:nowrap;padding:10px 18px;border-radius:11px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.imp-foot .imp-start{font-weight:600;color:#fff;background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.imp-foot .imp-start:hover{background:rgba(255,255,255,.24)}
+.imp-foot .imp-start:disabled{opacity:.45;cursor:default}
+.imp-foot .imp-cancel{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.22)}
+@media (max-width:700px){
+.imp-mask{padding:0}
+.imp-card{width:100%;height:100%;max-height:none;border-radius:0;border:0}
+.imp-row{grid-template-columns:34px minmax(0,1fr) 84px;gap:8px;padding:7px 9px}
+.imp-cov{width:34px;height:34px}
+.imp-head{padding:12px 14px 8px}
+.imp-sub{padding:0 14px 8px;font-size:11px}
+.imp-bar{padding:0 14px 2px}
+.imp-bar .imp-go{padding:0 14px;font-size:13px}
+.imp-list{margin:8px 14px 0}
+.imp-foot{padding:10px 12px;gap:8px}
+.imp-foot button{padding:9px 14px;font-size:13px}
+.imp-cnt{font-size:11px}
+}
+.adm-row.fresh{animation:admFresh 1.9s ease}
+@keyframes admFresh{
+0%{background:rgba(214,175,106,.26);box-shadow:inset 0 0 0 1px rgba(214,175,106,.65)}
+70%{background:rgba(214,175,106,.14);box-shadow:inset 0 0 0 1px rgba(214,175,106,.3)}
+100%{background:rgba(255,255,255,.028);box-shadow:none}
+}
 .adm-primary{padding:11px 22px;border-radius:11px;border:0;background:#f2f5fa;color:var(--ink2);
 font-size:14px;font-weight:600;cursor:pointer;margin-top:auto}
 .adm-gate .adm-primary{width:100%;max-width:280px;margin-top:18px}

@@ -783,7 +783,7 @@ mode:'heart'
 /* 情绪分类：七类——由暖到冷再到燃：
 甜蜜/浪漫/怀旧/深夜/悲伤/苦情/律动。数量从阵列里现算，不写死；某类 0 首就不出现 */
 const MOOD_ORDER = ['甜蜜','浪漫','怀旧','深夜','悲伤','苦情','律动'];
-const SITE_VER = '164';
+const SITE_VER = '166';
 /* v155：云层画布（#ambience + makeCloudTile/sizeAmb/initClouds/drawClouds）整体删除。
 它用 340px 的光斑图案平铺，非整数缩放下接缝补不干净，屏幕上就是一条笔直的
 竖线/横线，跟着云一起漂 —— 即「背景上有横线竖线在动」。现在背景只剩
@@ -3504,6 +3504,7 @@ mask.innerHTML = `
 <div class="adm-bar">
 <input id="admSearch" placeholder="搜索歌名 / 歌手 / 专辑">
 <button class="adm-mini" id="admAdd">＋ 新增一首</button>
+<button class="adm-mini" id="admImport">⇩ 批量导入</button>
 <span class="adm-dim" id="admCount"></span>
 </div>
 <div class="adm-list" id="admList"></div>
@@ -3526,7 +3527,7 @@ mask.innerHTML = `
 <label class="adm-f"><span>站名（中文）</span><input id="cNameCn"></label>
 <label class="adm-f"><span>副标题</span><input id="cSub"></label>
 <label class="adm-f"><span>小标题 kicker</span><input id="cKicker"></label>
-<label class="adm-f"><span>留白英文（每行一句）</span><textarea id="cQuote" rows="3"></textarea></label>
+<label class="adm-f"><span>留白文案（每行一句）</span><textarea id="cQuote" rows="3"></textarea></label>
 <label class="adm-f"><span>页脚左侧</span><input id="cFootL"></label>
 <label class="adm-f"><span>页脚右侧</span><input id="cFootR"></label>
 <p class="adm-dim" id="cTokenHint">发布凭证由服务器保管（Cloudflare 环境变量），这台设备上不再保存任何 token。</p>
@@ -3894,6 +3895,165 @@ renderRows();
 var first = qs('#admList .adm-row input.t');
 if(first){ first.focus(); first.select(); }
 });
+/* ================= v165 批量导入 =================
+贴一条 QQ音乐 / 网易云 / 酷狗 的歌单或歌曲链接 → 服务端去读曲目 → 列表里选曲风 → 开始导入。
+导入只改本地 draft（等于手动加了这些歌），必须再点「保存并发布」才写回线上。 */
+var IMP_API = 'api/import';
+var impSongs = null, impTitle = '', impLoading = false;
+var impMask = document.createElement('div');
+impMask.className = 'imp-mask';
+impMask.id = 'impMask';
+impMask.hidden = true;
+impMask.innerHTML = ''
++ '<div class="imp-card" role="dialog" aria-modal="true" aria-label="批量导入">'
++   '<header class="imp-head"><b>批量导入</b><button class="adm-x imp-x" id="impClose" aria-label="关闭">×</button></header>'
++   '<div class="imp-sub">粘贴<em>QQ音乐 / 网易云音乐 / 酷狗音乐</em>的歌单或歌曲链接，自动读取曲名、歌手、专辑、日期和封面</div>'
++   '<div class="imp-bar">'
++     '<input id="impUrl" autocomplete="off" spellcheck="false" placeholder="把分享链接粘贴到这里，然后点「读取」">'
++     '<button class="imp-go" id="impGo">读取</button>'
++   '</div>'
++   '<p class="imp-msg" id="impMsg"></p>'
++   '<div class="imp-list" id="impList"><p class="imp-empty">还没有内容<br>先把链接贴到上面，点「读取」</p></div>'
++   '<footer class="imp-foot">'
++     '<span class="imp-cnt" id="impCnt"></span>'
++     '<button class="imp-cancel" id="impCancel">取消</button>'
++     '<button class="imp-start" id="impStart" disabled>开始导入</button>'
++   '</footer>'
++ '</div>';
+document.body.appendChild(impMask);
+function impMsg(t, cls){
+var el = qs('#impMsg');
+el.textContent = t || '';
+el.className = 'imp-msg' + (cls ? ' ' + cls : '');
+}
+function impRender(){
+var box = qs('#impList'), cnt = qs('#impCnt'), st = qs('#impStart');
+if(!impSongs || !impSongs.length){
+box.innerHTML = '<p class="imp-empty">还没有内容<br>先把链接贴到上面，点「读取」</p>';
+cnt.textContent = '';
+st.disabled = true;
+return;
+}
+var html = impSongs.map(function(s, i){
+var cover = s.pic ? '<img src="' + esc(s.pic) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span>无图</span>';
+var meta = [s.a || '未知歌手', s.al || '', s.dt || ''].filter(Boolean).join(' · ');
+return '<div class="imp-row" data-i="' + i + '">'
++ '<div class="imp-cov">' + cover + '</div>'
++ '<div class="imp-tt"><b>' + esc(s.t) + '</b><span>' + esc(meta) + '</span></div>'
++ '<select data-k="g">' + GENRE_LIST.map(function(g){
+return '<option' + (s.g === g ? ' selected' : '') + '>' + esc(g) + '</option>';
+}).join('') + '</select>'
++ '</div>';
+}).join('');
+box.innerHTML = html;
+cnt.textContent = '读出 ' + impSongs.length + ' 首' + (impTitle ? ' · ' + impTitle : '') + '（曲风默认流行，可逐首改）';
+st.disabled = false;
+}
+function impPost(body, cb){
+var x = new XMLHttpRequest();
+x.open('POST', IMP_API, true);
+x.setRequestHeader('Content-Type', 'application/json');
+x.onload = function(){
+var j = null;
+try{ j = JSON.parse(x.responseText || '{}'); }catch(e){}
+cb(x.status, j, x.responseText || '');
+};
+x.onerror = function(){ cb(0, null, ''); };
+x.send(JSON.stringify(body));
+}
+function impRead(){
+if(impLoading) return;
+var url = (qs('#impUrl').value || '').trim();
+if(!url){ qs('#impUrl').focus(); impMsg('先把链接粘贴进来', 'bad'); return; }
+var pass = '';
+try{ pass = sessionStorage.getItem('dada-pass') || ''; }catch(e){}
+if(!pass){ impMsg('这次会话的口令已经不在了，关掉面板重进一次', 'bad'); return; }
+impLoading = true;
+var go = qs('#impGo');
+go.disabled = true; go.textContent = '读取中…';
+impMsg('正在联网读取曲目，歌单长的话要 3–10 秒…');
+impSongs = null; impTitle = '';
+qs('#impStart').disabled = true;
+impPost({ pass: pass, url: url }, function(st, j, txt){
+impLoading = false;
+go.disabled = false; go.textContent = '读取';
+if(st === 200 && j && j.songs){
+impTitle = j.title || '';
+impSongs = j.songs.map(function(s){
+return { t: s.t || '', a: s.a || '', al: s.al || '', pic: s.pic || '', dt: s.dt || '', g: '流行' };
+});
+if(!impSongs.length){ impMsg('这个链接里没读到歌，换个链接试试', 'bad'); impRender(); return; }
+var plat = j.platform === 'netease' ? '网易云' : j.platform === 'qq' ? 'QQ音乐' : '酷狗';
+var kind = j.kind === 'playlist' ? '歌单' : j.kind === 'album' ? '专辑' : '单曲';
+impMsg('已读取' + plat + kind + (impTitle ? '《' + impTitle + '》' : '') + '，确认没问题就点「开始导入」', 'ok');
+impRender();
+return;
+}
+if(st === 401){ impMsg('口令失效了，关掉面板重新进一次', 'bad'); return; }
+if(st === 429){ impMsg('读太频繁了，等十分钟再试', 'bad'); return; }
+var err = (j && (j.error || j.err)) || ('读取失败（' + st + '）');
+impMsg(String(err).slice(0, 120), 'bad');
+impRender();
+});
+}
+function impOpen(){
+impSongs = null; impTitle = '';
+qs('#impUrl').value = '';
+impRender();
+impMsg('支持歌单 / 专辑 / 单曲链接；酷狗只支持「精选集」');
+impMask.hidden = false;
+setTimeout(function(){ qs('#impUrl').focus(); }, 80);
+}
+function impClose(){ impMask.hidden = true; }
+qs('#impUrl').addEventListener('input', function(){ impMsg(''); });
+qs('#impUrl').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); impRead(); } });
+qs('#impGo').addEventListener('click', impRead);
+qs('#impClose').addEventListener('click', impClose);
+qs('#impCancel').addEventListener('click', impClose);
+impMask.addEventListener('click', function(e){ if(e.target === impMask) impClose(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !impMask.hidden) impClose(); });
+qs('#impList').addEventListener('change', function(e){
+var sel = e.target;
+if(!sel.dataset || sel.dataset.k !== 'g' || sel.tagName !== 'SELECT' || !impSongs) return;
+var row = sel.closest('.imp-row');
+if(!row) return;
+impSongs[+row.dataset.i].g = sel.value;
+});
+qs('#impStart').addEventListener('click', function(){
+if(!impSongs || !impSongs.length) return;
+var key = function(s){ return s.t + '\u0001' + s.a; };
+var have = {};
+draft.forEach(function(d){ have[key(d)] = 1; });
+var add = [], dup = 0;
+impSongs.forEach(function(s){
+if(!s.t) return;
+if(have[key(s)]){ dup++; return; }
+have[key(s)] = 1;
+add.push({ t: s.t, a: s.a, al: s.al, pic: s.pic, g: s.g || '流行', m: '', dt: normDate(s.dt || ''), hidden: false });
+});
+if(!add.length){
+impMsg('这些歌曲目里都已经有了，没有可导入的', 'bad');
+return;
+}
+Array.prototype.unshift.apply(draft, add);   /* 导入的排在最前，顺序跟链接里一致 */
+qs('#admSearch').value = '';
+renderRows();
+showTab('songs');
+impClose();
+var rows = qs('#admList').querySelectorAll('.adm-row');
+for(var i = 0; i < add.length && i < rows.length; i++) rows[i].classList.add('fresh');
+setTimeout(function(){
+Array.prototype.forEach.call(qs('#admList').querySelectorAll('.adm-row.fresh'), function(r){ r.classList.remove('fresh'); });
+}, 2100);
+var note = qs('#admNote');
+if(note) note.textContent = '已导入 ' + add.length + ' 首' + (dup ? '（跳过 ' + dup + ' 首重复的）' : '') + '，点「保存并发布」才会上线';
+/* 回到曲目页顶部：搜索栏和「新增/批量导入」要露出来，别把面板滚到半截 */
+var pane = qs('#tabSongs');
+if(pane) pane.scrollTop = 0;
+var list = qs('#admList');
+if(list){ list.scrollTop = 0; list.parentElement && (list.parentElement.scrollTop = 0); }
+});
+qs('#admImport').addEventListener('click', impOpen);
 qs('#admSave').addEventListener('click', function(){
 /* v123：第 7 位带上发行时间；老数据没有就是空串 */
 var arr = draft.map(function(d){ return [d.t, d.a, d.al, d.pic, d.g, d.m, normDate(d.dt || '')]; });
