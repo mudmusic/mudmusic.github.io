@@ -1,10 +1,10 @@
 /* 由 build_site.py 生成，别手改 */
-const CACHE = 'dada-v102-dad9ac31dc';
+const CACHE = 'dada-v157-29725e57b0';
 const ASSETS = ['./manifest.json', './icon-180.png', './icon-512.png',
-  './bg-night.webp', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp',
+  './bg-night.webp?v=919c68', './bg-day.webp', './avatar.webp', './cat-w.webp', './cat-b.webp',
   './index.html', './for-ii/index.html',
-  './app.css?v=cc7197e9',
-  './app.js?v=67b3269e'];
+  './app.css?v=8d79bbd0',
+  './app.js?v=6596ff7f'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -31,14 +31,17 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (!isDoc) {
-      /* 静态资源：先给缓存（秒开），后台顺手更新 */
-      const hit = await cache.match(req, { ignoreSearch: true });
-      const net = fetch(req).then(r => {
+      /* 静态资源：URL 里带 ?v=<内容指纹>，换了版本就是新地址，所以按原样（含查询串）精确匹配。
+         以前用 ignoreSearch，旧缓存里那份 app.js 会把新哈希的请求也接走，页面变成「新壳旧芯」 */
+      const hit = await cache.match(req);
+      if (hit) {
+        fetch(req).then(r => { if (r && r.ok) cache.put(req, r.clone()); }).catch(() => {});
+        return hit;
+      }
+      return fetch(req).then(r => {
         if (r && r.ok) cache.put(req, r.clone());
         return r;
-      }).catch(() => hit);
-      if (hit) { net; return hit; }
-      return net;
+      });
     }
     /* 页面本身：先给缓存（秒开），后台同时拉新版写回缓存，下次打开就是新的；
        带 ?v= 的是「版本对不上、强制重开」，那种只认网络，避免又被缓存挡回去 */
@@ -49,12 +52,12 @@ self.addEventListener('fetch', e => {
       return r;
     });
     if (force) return net;
-    const hit = await cache.match(key, { ignoreSearch: true });
+    const hit = await cache.match(key);
     if (hit) { net.catch(() => {}); return hit; }
     try {
       return await net;
     } catch (err) {
-      const old = await cache.match('./index.html', { ignoreSearch: true });
+      const old = await cache.match('./index.html');
       if (old) return old;
       throw err;
     }
