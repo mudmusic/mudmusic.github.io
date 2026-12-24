@@ -39,14 +39,14 @@ if(m) m.setAttribute('content', '#06080c');
 }
 })();
 </script>
-<link rel="stylesheet" href="app.css?v=ca454cac">
+<link rel="stylesheet" href="app.css?v=84b15ff1">
 </head>
 <body>
 <div class="bglayer"></div>
 <div class="beam"></div>
 <div class="beam b2"></div>
 <div class="vignette"></div>
-<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry share-btn" id="shareBtn" title="分享这个歌单">分享</button> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜" title="昼夜切换"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg> </button> </div> </div>  <div class="rail"> <header class="site-head"> <div class="avatar"><img id="avatarImg" data-def="avatar.webp" src="avatar.webp" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="rail-slot" id="railSlot"></div> </div> <main>  <div class="pin-blur" aria-hidden="true"></div> <div class="pin-glass" aria-hidden="true"></div> <div class="pin-strip" aria-hidden="true"></div>  <div class="pin-slot" id="pinSlot" aria-hidden="true"><i class="pin-sent" id="pinSentIn"></i><i class="pin-sent" id="pinSentOut"></i></div>  <div class="pin" id="pin"> <div class="pin-cap" aria-hidden="true"></div> <div class="now-wrap"> <div class="cat-pad" aria-hidden="true"></div> <div class="cat" id="cat" role="button" tabindex="0" aria-label="小猫"> <div class="cat-in"> <img class="c-w" src="cat-w.webp?v=56" alt=""> <img class="c-b" src="cat-b.webp?v=56" alt=""> </div> </div> <span class="cat-bub" id="catBub" aria-hidden="true"></span> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker" id="nowKicker">♪ Picked For You</p> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="切换心动 / 情绪模式"> <svg class="ic-heart" viewBox="0 0 24 24"><g class="beat"><path d="M12 20.2s-7.3-4.7-7.3-9.5A4.25 4.25 0 0 1 12 7.5a4.25 4.25 0 0 1 7.3 3.2c0 4.8-7.3 9.5-7.3 9.5z"></path><g class="star-wrap"><path class="star" d="M12 9.95l.56 1.6 1.6.56-1.6.56L12 14.27l-.56-1.6-1.6-.56 1.6-.56z"></path></g></g></svg> <svg class="ic-mood" viewBox="0 0 24 24"><g class="beat"><path d="M3.6 13.6h3.2l1.9-6.4 2.3 11.2 2.1-8.2 1.8 3.4h3.5"></path></g></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 284px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> <div class="f-row f-row-mood" id="moodRow"> <span class="f-label" id="moodLabel">情绪</span> <div class="f-col"> <div class="f-chips" id="moodChips"><button class="chip " data-mood="甜蜜"><span>甜蜜</span><b>84</b></button><button class="chip " data-mood="浪漫"><span>浪漫</span><b>41</b></button><button class="chip " data-mood="怀旧"><span>怀旧</span><b>54</b></button><button class="chip " data-mood="深夜"><span>深夜</span><b>45</b></button><button class="chip " data-mood="悲伤"><span>悲伤</span><b>96</b></button><button class="chip " data-mood="苦情"><span>苦情</span><b>87</b></button><button class="chip " data-mood="律动"><span>律动</span><b>27</b></button><i class="ac-tail"></i></div> <div class="hsrail" id="moodRail" style="visibility: hidden;"><div class="hsrail-thumb" id="moodThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill on" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="411" data-l="S" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(215 17% 64%),hsl(215 22% 33%))"><span class="ch">时</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951173729275424.jpg" data-o="https://p1.music.126.net/q42-aVxqYwK1kCYsVVsWbA==/109951173729275424.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">时间零</span><span class="r-sub"><span class="lnk" data-a="刘思鉴">刘思鉴</span><span class="sep">·</span><span class="lnk" data-al="发生在闷热夏天" data-owner="刘思鉴">发生在闷热夏天</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="177" data-l="L" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(228 17% 64%),hsl(228 22% 33%))"><span class="ch">泪</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951169046039250.jpg" data-o="https://p2.music.126.net/PD6q0C_VHwIbdJ9dcKt-lg==/109951169046039250.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">泪桥</span><span class="r-sub"><span class="lnk" data-a="火鸡">火鸡</span><span class="sep">·</span><span class="lnk" data-al="泪桥" data-owner="火鸡">泪桥</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="3" data-l="Y" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(210 17% 64%),hsl(210 22% 33%))"><span class="ch">阳</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951167193041941.jpg" data-o="https://p2.music.126.net/qx1f3oMS-vPSrfdvYZMl8A==/109951167193041941.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">阳光下的星星</span><span class="r-sub"><span class="lnk" data-a="金海心">金海心</span><span class="sep">·</span><span class="lnk" data-al="独立日" data-owner="金海心">独立日</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="162" data-l="M" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(209 17% 64%),hsl(209 22% 33%))"><span class="ch">末</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951168944119522.jpg" data-o="https://p2.music.126.net/BO7XAJLSQIczIEL97_7Jgg==/109951168944119522.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">末日</span><span class="r-sub"><span class="lnk" data-a="王子明">王子明</span><span class="sep">·</span><span class="lnk" data-al="王子" data-owner="王子明">王子</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="193" data-l="J" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(214 17% 64%),hsl(214 22% 33%))"><span class="ch">计</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951169199558356.jpg" data-o="https://p1.music.126.net/68xIGjoPfafgKwjz7kA5gA==/109951169199558356.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">计划里</span><span class="r-sub"><span class="lnk" data-a="王子明">王子明</span><span class="sep">/</span><span class="lnk" data-a="WYAN王毓千">WYAN王毓千</span><span class="sep">·</span><span class="lnk" data-al="计划里" data-owner="王子明">计划里</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="378" data-l="Z" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(215 17% 64%),hsl(215 22% 33%))"><span class="ch">昼</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951164857530519.jpg" data-o="https://p2.music.126.net/0PvJsoEamiXVVhMdPdCBlA==/109951164857530519.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">昼夜船</span><span class="r-sub"><span class="lnk" data-a="刘思鉴">刘思鉴</span><span class="sep">·</span><span class="lnk" data-al="巨像" data-owner="刘思鉴">巨像</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li></ul>  </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 564px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
+<style>#boot{position:fixed;inset:0;overflow:hidden;z-index:9999;pointer-events:none;background-color:var(--bg,#06080c);background-image:var(--sky);background-repeat:no-repeat;background-size:cover;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif}#boot *{font-family:var(--sans)!important}#boot .sc,#boot .cn,#boot .kicker,#boot .ghost-quote,#boot .now-title,#boot .list-head h3,#boot .stat b{font-family:var(--serif)!important}</style><div id="boot" aria-hidden="true"><div class="wrap"> <div class="topbar"> <span class="top-label">Dada</span> <div class="top-actions"> <button class="pill adm-entry share-btn" id="shareBtn" title="分享这个歌单">分享</button> <button class="pill adm-entry" id="admEntryBtn" title="管理员界面">管理</button> <button class="round-ico" id="themeBtn" aria-label="切换昼夜" title="昼夜切换"> <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg> <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg> </button> </div> </div>  <div class="rail"> <header class="site-head"> <div class="avatar"><img id="avatarImg" data-def="avatar.webp" src="avatar.webp" alt=""></div> <div> <h1 class="site-name"><span class="sc" id="nameSc">Dada</span><span class="cn" id="nameCn">· 歌单</span></h1> <p class="site-sub" id="siteSub">Song List</p> </div> </header> <section class="intro"> <p class="kicker" id="siteKicker">Private Playlist</p> <div class="stats"> <div class="stat"><b id="statTotal">434</b><span>首</span></div> <div class="stat"><b id="statTags">3</b><span>种曲风</span></div> </div> </section> <p class="ghost-quote" id="ghostQuote" aria-hidden="true"><span>Love can touch us one time</span><span>and last for a lifetime.</span><span>And never let go till we’re gone.</span></p>  <div class="rail-slot" id="railSlot"></div> </div> <main>  <div class="pin-blur" aria-hidden="true"></div> <div class="pin-glass" aria-hidden="true"></div> <div class="pin-strip" aria-hidden="true"></div>  <div class="pin-slot" id="pinSlot" aria-hidden="true"><i class="pin-sent" id="pinSentIn"></i><i class="pin-sent" id="pinSentOut"></i></div>  <div class="pin" id="pin"> <div class="pin-cap" aria-hidden="true"></div> <div class="now-wrap"> <div class="cat-pad" aria-hidden="true"></div> <div class="cat" id="cat" role="button" tabindex="0" aria-label="小猫"> <div class="cat-in"> <img class="c-w" src="cat-w.webp?v=56" alt=""> <img class="c-b" src="cat-b.webp?v=56" alt=""> </div> </div> <span class="cat-bub" id="catBub" aria-hidden="true"></span> <section class="now"> <div class="now-cover"><span class="ch">♪</span></div> <div class="now-meta"> <p class="kicker" id="nowKicker">♪ Picked For You</p> <h3 class="now-title" id="nowTitle">心动模式</h3> <p class="now-sub" id="nowSub">​</p> </div> <button class="pick-btn" id="pickBtn" aria-label="切换心动 / 情绪模式"> <svg class="ic-heart" viewBox="0 0 24 24"><g class="beat"><path d="M12 20.2s-7.3-4.7-7.3-9.5A4.25 4.25 0 0 1 12 7.5a4.25 4.25 0 0 1 7.3 3.2c0 4.8-7.3 9.5-7.3 9.5z"></path><g class="star-wrap"><path class="star" d="M12 9.95l.56 1.6 1.6.56-1.6.56L12 14.27l-.56-1.6-1.6-.56 1.6-.56z"></path></g></g></svg> <svg class="ic-mood" viewBox="0 0 24 24"><g class="beat"><path d="M3.6 13.6h3.2l1.9-6.4 2.3 11.2 2.1-8.2 1.8 3.4h3.5"></path></g></svg> <svg class="ic-ok" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"></path></svg> </button> </section> </div> <button class="random-btn" id="randomBtn"> <i class="rb-glow" aria-hidden="true"></i> <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg> <span class="rb-txt">随机曲目</span> </button> <div class="pane-top" id="paneTop"> <section class="filters"> <div class="f-row f-row-tag"> <span class="f-label" id="tagLabel" title="">曲风</span> <div class="f-chips" id="tagChips"><button class="chip " data-tag="流行"><span>流行</span><b>194</b></button><button class="chip " data-tag="说唱"><span>说唱</span><b>183</b></button><button class="chip " data-tag="R&amp;B"><span>R&amp;B</span><b>57</b></button></div> </div> <div class="f-row"> <span class="f-label" id="artLabel">歌手</span> <div class="f-col" style="flex: 0 1 auto; width: 284px;"> <div class="f-chips edge-r" id="artistChips"><button class="chip " data-artist="刘思鉴"><span>刘思鉴</span><b>23</b></button><button class="chip " data-artist="Aioz"><span>Aioz</span><b>18</b></button><button class="chip " data-artist="颜人中"><span>颜人中</span><b>15</b></button><button class="chip " data-artist="罗言"><span>罗言</span><b>14</b></button><button class="chip " data-artist="余佳运"><span>余佳运</span><b>13</b></button><button class="chip " data-artist="郑润泽"><span>郑润泽</span><b>11</b></button><button class="chip " data-artist="YangYang"><span>YangYang</span><b>11</b></button><button class="chip " data-artist="Dobi"><span>Dobi</span><b>9</b></button><button class="chip " data-artist="沧桑Cang333"><span>沧桑Cang333</span><b>7</b></button><button class="chip " data-artist="曲甲"><span>曲甲</span><b>7</b></button><button class="chip " data-artist="mac ova seas"><span>mac ova seas</span><b>7</b></button><button class="chip " data-artist="TizzyT"><span>TizzyT</span><b>7</b></button><button class="chip " data-artist="Yaoanzhu"><span>Yaoanzhu</span><b>7</b></button><button class="chip " data-artist="YKEY"><span>YKEY</span><b>7</b></button></div> <div class="hsrail" id="hsRail" style="visibility: visible; --tx: 0px; --fill-x: 0px; --fill-w: 12px;"><div class="hsrail-thumb" id="hsThumb"></div></div> </div> </div> <div class="f-row f-row-mood" id="moodRow"> <span class="f-label" id="moodLabel">情绪</span> <div class="f-col"> <div class="f-chips" id="moodChips"><button class="chip " data-mood="甜蜜"><span>甜蜜</span><b>84</b></button><button class="chip " data-mood="浪漫"><span>浪漫</span><b>41</b></button><button class="chip " data-mood="怀旧"><span>怀旧</span><b>54</b></button><button class="chip " data-mood="深夜"><span>深夜</span><b>45</b></button><button class="chip " data-mood="悲伤"><span>悲伤</span><b>96</b></button><button class="chip " data-mood="苦情"><span>苦情</span><b>87</b></button><button class="chip " data-mood="律动"><span>律动</span><b>27</b></button><i class="ac-tail"></i></div> <div class="hsrail" id="moodRail" style="visibility: hidden;"><div class="hsrail-thumb" id="moodThumb"></div></div> </div> </div> </section> <div class="list-head"> <div class="lh-main"> <button class="pill back-pill nav-ico" id="backBtn" hidden="" aria-label="后退" disabled=""><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button> <h3 id="listTitle" class="is-off">随机推荐</h3> <span class="lh-brk" aria-hidden="true"></span> <div class="ms is-rand" id="modeSwitch" role="switch" aria-checked="true" tabindex="0" aria-label="随机 / 全部"> <span class="ms-lab ms-lab-all">全部</span> <span class="ms-lab ms-lab-rand">随机</span> <i class="ms-warm" aria-hidden="true"></i> <span class="ms-thumb"> <b class="ms-txt ms-txt-all">全部</b> <b class="ms-txt ms-txt-rand">随机</b> </span> </div> <span class="list-count" id="listCount"><span class="lc-a">20 首</span><span class="lc-dot">·</span><span class="lc-b">共 434 首</span></span> </div> <div class="lh-row2"> <button class="pill on" id="sortBtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span id="sortLabel">按推荐</span></button> <button class="pill" id="alphaBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按字母</span></button> </div> <div class="lh-row2"> <button class="pill" id="shuffleBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"></path><path d="M4 17h4l8-10h4"></path><path d="m17 4 3 3-3 3"></path><path d="m17 14 3 3-3 3"></path></svg><span>换一批</span></button> <button class="pill" id="hotBtn" style="display: none;"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4"></path><path d="M18 8v9M15 14l3 3 3-3"></path></svg><span>按热度</span></button> </div> </div> <i class="cut" aria-hidden="true"></i> </div> </div> <section class="pane" id="pane"> <div class="pane-scroll" id="paneScroll"> <ul class="list" id="list"><li class="grp ghost" aria-hidden="true">#</li><li class="row" data-i="83" data-l="R" style="animation-delay:0ms"><span class="r-no">1</span><span class="cover" style="background:linear-gradient(145deg,hsl(212 17% 64%),hsl(212 22% 33%))"><span class="ch">R</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951163555488144.jpg" data-o="https://p2.music.126.net/mir042BmDvrBeta0sDt0xQ==/109951163555488144.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">R.</span><span class="r-sub"><span class="lnk" data-a="李子豪(HtFR)">李子豪(HtFR)</span><span class="sep">/</span><span class="lnk" data-a="大喜">大喜</span><span class="sep">·</span><span class="lnk" data-al="R." data-owner="李子豪(HtFR)">R.</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="381" data-l="A" style="animation-delay:24ms"><span class="r-no">2</span><span class="cover" style="background:linear-gradient(145deg,hsl(215 17% 64%),hsl(215 22% 33%))"><span class="ch">爱</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951169174862863.jpg" data-o="https://p2.music.126.net/hrICpoQl8MfwZDNozCgvJg==/109951169174862863.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">爱也不爱</span><span class="r-sub"><span class="lnk" data-a="刘思鉴">刘思鉴</span><span class="sep">·</span><span class="lnk" data-al="爱也不爱" data-owner="刘思鉴">爱也不爱</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="119" data-l="Z" style="animation-delay:48ms"><span class="r-no">3</span><span class="cover" style="background:linear-gradient(145deg,hsl(212 17% 64%),hsl(212 22% 33%))"><span class="ch">直</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951166903464913.jpg" data-o="https://p2.music.126.net/ICTBsMBcifxvBFK5S7Rt_g==/109951166903464913.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">直到我</span><span class="r-sub"><span class="lnk" data-a="青井">青井</span><span class="sep">·</span><span class="lnk" data-al="直到我" data-owner="青井">直到我</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="124" data-l="X" style="animation-delay:72ms"><span class="r-no">4</span><span class="cover" style="background:linear-gradient(145deg,hsl(228 17% 64%),hsl(228 22% 33%))"><span class="ch">小</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951168466766890.jpg" data-o="https://p2.music.126.net/vBl3450uQGLLfS5aFEPCqA==/109951168466766890.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">小城</span><span class="r-sub"><span class="lnk" data-a="火鸡">火鸡</span><span class="sep">·</span><span class="lnk" data-al="小城" data-owner="火鸡">小城</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li><li class="row" data-i="224" data-l="Z" style="animation-delay:96ms"><span class="r-no">5</span><span class="cover" style="background:linear-gradient(145deg,hsl(226 17% 64%),hsl(226 22% 33%))"><span class="ch">祝</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/109951164124732670.jpg" data-o="https://p2.music.126.net/HUndbFyGT5_Eiei0pbiK-w==/109951164124732670.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">祝你爱我到天荒地老</span><span class="r-sub"><span class="lnk" data-a="颜人中">颜人中</span><span class="sep">/</span><span class="lnk" data-a="VaVa毛衍七">VaVa毛衍七</span><span class="sep">·</span><span class="lnk" data-al="祝你爱我到天荒地老" data-owner="颜人中">祝你爱我到天荒地老</span></span></span><button class="r-tag" data-tag-of="说唱"><span>说唱</span></button></li><li class="row" data-i="26" data-l="M" style="animation-delay:120ms"><span class="r-no">6</span><span class="cover" style="background:linear-gradient(145deg,hsl(215 17% 64%),hsl(215 22% 33%))"><span class="ch">迷</span><img class="cv" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'80'%20height%3D'80'%3E%3Crect%20width%3D'80'%20height%3D'80'%20rx%3D'10'%20fill%3D'%231c232e'%2F%3E%3C%2Fsvg%3E" data-b="covers/18677404023325159.jpg" data-o="https://p1.music.126.net/b1eSBbx2Yia0k89ocfOnjQ==/18677404023325159.jpg?param=140y140" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.b&amp;&amp;!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.b}else if(this.dataset.o&amp;&amp;!this.dataset.fo){this.dataset.fo=1;this.src=this.dataset.o}else{this.remove()}"></span><span class="r-main"><span class="r-title">迷途羔羊</span><span class="r-sub"><span class="lnk" data-a="张震岳">张震岳</span><span class="sep">·</span><span class="lnk" data-al="天兵" data-owner="张震岳">天兵</span></span></span><button class="r-tag" data-tag-of="流行"><span>流行</span></button></li></ul>  </div> <div class="pane-bar" id="paneBar" aria-hidden="true"><i style="height: 564px; transform: translateY(0px);"></i></div> </section> </main> </div></div>
 <div class="wrap">
 <div class="topbar">
 <span class="top-label">Dada</span>
@@ -202,7 +202,7 @@ if(m) m.setAttribute('content', '#06080c');
 </div>
 <ul class="alb-ul" id="albUl"></ul>
 </section>
-<script src="app.js?v=8335e718"></script>
+<script src="app.js?v=7073f692"></script>
 <script>
 /* 歌手行不滚动时显示多长，跟着曲风框的实际内容走：两行右端对齐，不让它单独撑到底 */
 (function(){
@@ -594,9 +594,13 @@ document.body.classList.add('stars-on');
 <p class="qr-sub" id="qrSub"></p>
 <div class="qr-rule"><i></i><b></b><i></i></div>
 <div class="qr-plate"><img id="qrImg" alt="歌单二维码，微信扫一扫即可打开" /></div>
-<p class="qr-cta">扫码听歌</p>
 <p class="qr-count" id="qrCount"></p>
+<p class="qr-hint" id="qrHint">长按卡片可保存或转发</p>
 </div>
+</div>
+<div class="qr-out" id="qrOut" aria-hidden="true">
+<img id="qrOutImg" alt="二维码卡片" />
+<p>长按这张图保存或转发 · 点空白处关闭</p>
 </div>
 <script>
 /* ===== 顶栏分享 → 二维码（v160）=====
@@ -679,7 +683,203 @@ isOpen = false;
 mask.classList.remove('on');
 mask.setAttribute('aria-hidden', 'true');
 document.documentElement.style.overflow = '';
+if(outLayer){ outLayer.classList.remove('on'); outLayer.setAttribute('aria-hidden', 'true'); }
 window.scrollTo(0, lastY);       /* 关掉后回到原位置，不跳 */
+}
+/* ---- 长按卡片：把整张卡片导成一张图 ----
+用 canvas 按 DOM 的实测坐标重画一遍（底色/描边/圆角、头像、站名、副标题、分隔线、
+白盘二维码、曲库数字），3 倍输出，和屏幕上看到的一致；不带「长按卡片」这行提示。
+先试写进剪贴板（微信里可直接粘贴），写不进去就把图铺上来，走系统「保存图片 / 发送」。 */
+var cardEl = document.querySelector('.qr-card');
+var outLayer = document.getElementById('qrOut');
+var outImg = document.getElementById('qrOutImg');
+var hintEl = document.getElementById('qrHint');
+var hintBase = hintEl ? hintEl.textContent : '';
+var hintTimer = 0;
+function hint(msg){
+if(!hintEl) return;
+hintEl.textContent = msg;
+hintEl.classList.add('on');
+clearTimeout(hintTimer);
+hintTimer = setTimeout(function(){
+hintEl.textContent = hintBase;
+hintEl.classList.remove('on');
+}, 2800);
+}
+function sameOrigin(u){
+if(/^data:/i.test(u)) return true;
+try{ return new URL(u, location.href).origin === location.origin; }catch(e){ return false; }
+}
+function rr(g, x, y, w, h, r){
+g.beginPath();
+g.moveTo(x + r, y);
+g.arcTo(x + w, y, x + w, y + h, r);
+g.arcTo(x + w, y + h, x, y + h, r);
+g.arcTo(x, y + h, x, y, r);
+g.arcTo(x, y, x + w, y, r);
+g.closePath();
+}
+function fontOf(el){
+var cs = getComputedStyle(el);
+return (cs.fontStyle && cs.fontStyle !== 'normal' ? cs.fontStyle + ' ' : '') +
+cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+}
+/* 逐字画、把 letter-spacing 也算进宽度，再按画出来的总宽居中 */
+function drawSpaced(g, text, cx, cy, font, color, ls){
+g.font = font; g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'middle';
+var ws = [], total = 0, i, w;
+for(i = 0; i < text.length; i++){
+w = g.measureText(text.charAt(i)).width;
+ws.push(w);
+total += w + (i < text.length - 1 ? ls : 0);
+}
+var x = cx - total / 2;
+for(i = 0; i < text.length; i++){
+g.fillText(text.charAt(i), x, cy);
+x += ws[i] + ls;
+}
+}
+function rectIn(el, cr){
+var r = el.getBoundingClientRect();
+return {
+x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height,
+cx: r.left - cr.left + r.width / 2, cy: r.top - cr.top + r.height / 2
+};
+}
+function paintText(g, el, cr){
+if(!el || el.hidden) return;
+var t = (el.textContent || '').trim();
+if(!t) return;
+var cs = getComputedStyle(el);
+if(cs.display === 'none') return;
+var r = rectIn(el, cr);
+if(!r.w) return;
+var ls = cs.letterSpacing === 'normal' ? 0 : (parseFloat(cs.letterSpacing) || 0);
+g.globalAlpha = parseFloat(cs.opacity) || 1;
+drawSpaced(g, t, r.cx, r.cy, fontOf(el), cs.color, ls);
+g.globalAlpha = 1;
+}
+function drawCard(){
+var cr = cardEl.getBoundingClientRect();
+var light = document.documentElement.getAttribute('data-theme') === 'light';
+var k = 3;
+var cv = document.createElement('canvas');
+cv.width = Math.round(cr.width * k);
+cv.height = Math.round(cr.height * k);
+var g = cv.getContext('2d');
+g.scale(k, k);
+rr(g, 0, 0, cr.width, cr.height, 28);
+g.fillStyle = light ? '#fffafc' : '#0a0b0f';
+g.fill();
+rr(g, .5, .5, cr.width - 1, cr.height - 1, 27.5);
+g.lineWidth = 1;
+g.strokeStyle = light ? 'rgba(140,86,104,.28)' : 'rgba(255,255,255,.34)';
+g.stroke();
+/* 头像：跨域图不画，否则整张 canvas 被污染，导不出来 */
+var avImg = document.getElementById('qrAvaImg');
+var avSrc = (elAva && !elAva.hidden && avImg) ? (avImg.currentSrc || avImg.src || '') : '';
+if(avSrc && sameOrigin(avSrc) && avImg.complete && avImg.naturalWidth){
+var ar = rectIn(elAva, cr);
+g.save();
+g.beginPath(); g.arc(ar.cx, ar.cy, ar.w / 2, 0, Math.PI * 2); g.closePath(); g.clip();
+var s2 = Math.max(ar.w / avImg.naturalWidth, ar.h / avImg.naturalHeight);
+var dw = avImg.naturalWidth * s2, dh = avImg.naturalHeight * s2;
+g.drawImage(avImg, ar.cx - dw / 2, ar.cy - dh / 2, dw, dh);
+g.restore();
+g.beginPath(); g.arc(ar.cx, ar.cy, ar.w / 2 - .75, 0, Math.PI * 2);
+g.lineWidth = 1.5;
+g.strokeStyle = light ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.72)';
+g.stroke();
+}
+paintText(g, elSc, cr);
+paintText(g, elCn, cr);
+paintText(g, elSub, cr);
+paintText(g, elCount, cr);
+var rule = document.querySelector('.qr-rule');
+if(rule){
+var rc = rectIn(rule, cr), rcs = getComputedStyle(rule);
+g.strokeStyle = rcs.color; g.fillStyle = rcs.color;
+g.globalAlpha = (parseFloat(rcs.opacity) || 1) * .5;
+g.lineWidth = 1;
+g.beginPath();
+g.moveTo(rc.cx - 51.5, rc.cy); g.lineTo(rc.cx - 11.5, rc.cy);
+g.moveTo(rc.cx + 11.5, rc.cy); g.lineTo(rc.cx + 51.5, rc.cy);
+g.stroke();
+g.globalAlpha = parseFloat(rcs.opacity) || 1;
+g.save(); g.translate(rc.cx, rc.cy); g.rotate(Math.PI / 4);
+g.fillRect(-2.5, -2.5, 5, 5);
+g.restore();
+g.globalAlpha = 1;
+}
+var plate = document.querySelector('.qr-plate');
+if(plate){
+var pr = rectIn(plate, cr);
+rr(g, pr.x, pr.y, pr.w, pr.h, 20);
+g.fillStyle = '#fff'; g.fill();
+if(img.complete && img.naturalWidth){
+var qr = rectIn(img, cr);
+g.save();
+rr(g, qr.x, qr.y, qr.w, qr.h, 6); g.clip();
+g.drawImage(img, qr.x, qr.y, qr.w, qr.h);
+g.restore();
+}
+}
+return cv;
+}
+function showOut(cv){
+if(!outLayer || !outImg){ hint('导出失败，截图保存吧'); return; }
+try{ outImg.src = cv.toDataURL('image/png'); }
+catch(e){ hint('导出失败，截图保存吧'); return; }
+outLayer.classList.add('on');
+outLayer.setAttribute('aria-hidden', 'false');
+}
+function exportCard(){
+if(!cardEl) return;
+var cv;
+try{ cv = drawCard(); }catch(e){ hint('导出失败，截图保存吧'); return; }
+var fallback = function(){ showOut(cv); };
+try{
+cv.toBlob(function(blob){
+if(!blob){ fallback(); return; }
+if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+.then(function(){ hint('卡片已复制，去微信粘贴给朋友'); }, fallback);
+}else fallback();
+}, 'image/png');
+}catch(e){ fallback(); }
+}
+/* 长按 550ms 触发；手指滑超过 12px 取消，不干扰上下滑 */
+var pressTimer = 0, pressFrom = null;
+function stopPress(){ clearTimeout(pressTimer); pressTimer = 0; pressFrom = null; }
+function startPress(x, y){
+stopPress();
+pressFrom = { x: x, y: y };
+pressTimer = setTimeout(function(){ pressTimer = 0; pressFrom = null; exportCard(); }, 550);
+}
+if(cardEl){
+cardEl.addEventListener('touchstart', function(e){
+if(e.touches.length !== 1) return;
+startPress(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+cardEl.addEventListener('touchmove', function(e){
+if(!pressTimer || !pressFrom) return;
+var t = e.touches[0];
+if(Math.abs(t.clientX - pressFrom.x) > 12 || Math.abs(t.clientY - pressFrom.y) > 12) stopPress();
+}, { passive: true });
+cardEl.addEventListener('touchend', stopPress);
+cardEl.addEventListener('touchcancel', stopPress);
+cardEl.addEventListener('mousedown', function(e){
+if(e.button === 0) startPress(e.clientX, e.clientY);
+});
+cardEl.addEventListener('mouseup', stopPress);
+cardEl.addEventListener('mouseleave', stopPress);
+cardEl.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+if(outLayer){
+outLayer.addEventListener('click', function(){
+outLayer.classList.remove('on');
+outLayer.setAttribute('aria-hidden', 'true');
+});
 }
 btn.addEventListener('click', open);
 if(closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); close(); });
