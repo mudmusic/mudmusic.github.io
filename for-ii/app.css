@@ -2157,7 +2157,7 @@ html[data-theme-lock] .pin-blur{
 -webkit-backdrop-filter:blur(18px) saturate(112%);
 backdrop-filter:blur(18px) saturate(112%);
 }
-.share-btn:hover{transform:rotate(0) scale(1.06)!important}
+.share-btn{letter-spacing:.5px}
 .share-toast{
 position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));
 transform:translate(-50%,8px);z-index:9600;
