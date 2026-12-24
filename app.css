@@ -235,6 +235,7 @@ background-image:radial-gradient(circle,rgba(96,108,128,.16) 0 6%,rgba(110,122,1
 .starlit b{opacity:.26}
 }
 .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 20px;--wp:20px}
+.rail,.rail-slot{display:contents}
 .topbar{
 display:flex;align-items:center;justify-content:space-between;gap:8px;
 margin:0 0 2px;padding:5px 6px 5px 16px;
@@ -2179,3 +2180,102 @@ background:rgba(255,247,249,.96);border-color:rgba(192,96,127,.36);color:#2b1f24
 box-shadow:0 14px 30px -22px rgba(120,60,80,.55),inset 0 1px 0 rgba(255,255,255,.9);
 }
 @media (prefers-reduced-motion:reduce){.share-toast{transition:opacity .01s}}
+@media (min-width:1100px){
+html.desk .wrap{
+max-width:1460px;padding:0 28px;
+display:grid;grid-template-columns:300px minmax(0,1fr);
+column-gap:44px;align-items:start;
+}
+html.desk .topbar{grid-column:1 / -1;margin-bottom:6px}
+html.desk .rail{
+display:flex;flex-direction:column;
+position:sticky;top:0;z-index:6;
+padding:2px 0 26px;
+}
+html.desk .site-head{padding:14px 0 2px}
+html.desk .site-sub{font-size:10px;letter-spacing:.32em}
+html.desk .intro{padding:24px 0 0}
+html.desk .intro .kicker{margin-bottom:12px}
+html.desk .stats{padding-bottom:18px;gap:26px}
+html.desk .ghost-quote{
+margin:22px 0 0;max-width:none;
+font-size:15px;line-height:1.9;
+}
+html.desk .rail-slot{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+html.desk .rail-slot .now-wrap{
+position:relative !important;top:auto !important;
+margin:0 !important;z-index:auto;
+}
+html.desk .rail-slot .now{padding:12px 13px}
+html.desk .rail-slot .now-title{font-size:16px}
+html.desk .rail-slot .random-btn{
+position:relative !important;top:auto !important;
+margin:0 !important;width:100%;justify-content:center;
+}
+html.desk main{grid-column:2;min-width:0}
+html.desk .pin{position:sticky;top:0;z-index:16}
+html.desk .pin-slot,
+html.desk .pin-cap,
+html.desk .pin-blur,
+html.desk .pin-glass,
+html.desk .pin-strip,
+html.desk .pane-bar,
+html.desk .pinfade{display:none !important}
+html.desk .pin::before{display:block;opacity:1}
+html.desk body.pin-stuck .pin,
+html.desk .pin.stuck{
+position:sticky;left:auto;right:auto;width:auto;margin:0;
+padding-left:0;padding-right:0;top:0;
+}
+html.desk .pane-top{padding:6px 4px 0}
+html.desk .f-row{gap:12px}
+html.desk .search{left:auto;right:0;width:300px}
+html.desk .pane{position:static;height:auto;display:block}
+html.desk .pane-scroll{
+margin-left:0;margin-right:0;padding-left:0;padding-right:0;
+overflow:visible;height:auto;min-height:0;
+}
+html.desk #list{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:6px 10px;
+padding:6px 0 28px;
+}
+html.desk .grp{grid-column:1 / -1;padding:18px 6px 2px}
+html.desk .grp:first-child{padding-top:2px}
+html.desk .empty{grid-column:1 / -1}
+html.desk .row{
+grid-template-columns:44px minmax(0,1fr) auto;
+gap:10px;padding:9px 10px;border-radius:13px;
+}
+html.desk .r-no{display:none}
+html.desk .cover{width:44px;height:44px;border-radius:10px}
+html.desk .r-title{font-size:14px}
+html.desk .r-sub{font-size:11px}
+html.desk .r-tag{font-size:10px;padding:4px 8px;max-width:92px}
+html.desk .foot{margin-top:6px}
+html.desk #avList{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:6px 10px;padding-top:18px;
+}
+html.desk .artist-view{min-height:0}
+html.desk #artistChips{
+flex-wrap:wrap;overflow:visible;overflow-y:visible;
+padding:3px 0 2px;row-gap:8px;
+}
+html.desk #artistChips>.ac-tail{display:none}
+html.desk #artistChips.edge-l,
+html.desk #artistChips.edge-r,
+html.desk #artistChips.edge-l.edge-r{
+-webkit-mask-image:none !important;mask-image:none !important;
+}
+html.desk .f-row-mood .f-chips{flex-wrap:wrap;overflow:visible;row-gap:8px}
+html.desk .f-row-mood{height:auto;min-height:72px}
+}
+@media (min-width:1100px) and (max-width:1359px){
+html.desk .wrap{grid-template-columns:272px minmax(0,1fr);column-gap:32px}
+html.desk #list{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.desk #avList{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+html.desk .row:hover{transform:translateY(-2px)}
+}

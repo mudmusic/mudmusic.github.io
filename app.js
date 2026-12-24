@@ -3,6 +3,42 @@
 一是让下面所有 getElementById / querySelector 只认真 DOM，不和骨架里的同名 id 抢；
 二是摘除与首次渲染在同一次任务里跑完，浏览器只画一帧，看不到中间的空场。 */
 (function(){ var b = document.getElementById('boot'); if (b && b.parentNode) b.parentNode.removeChild(b); })();
+/* ===== v159 电脑端版式：把「心动卡 + 随机曲目」在断点两侧来回搬 =====
+≥1100px：搬进左栏 .rail-slot（左栏常驻，这两块跟着一起常驻）；
+<1100px：搬回 .pin 里、仍然排在 .pane-top 前面 —— 手机端那一整块吸附的几何一点没动。
+搬的是同一批节点，事件监听都挂在节点自己身上，来回搬不会丢；搬完让几何重量一次。 */
+(function(){
+var mq = window.matchMedia('(min-width:1100px)');
+window.__dadaIsDesk = function(){ return mq.matches; };
+var slot = document.getElementById('railSlot');
+var pin = document.getElementById('pin');
+var nw = document.querySelector('.now-wrap');
+var rb = document.getElementById('randomBtn');
+var top = document.getElementById('paneTop');
+if(!slot || !pin || !nw || !rb || !top) return;
+function place(){
+var d = mq.matches;
+document.documentElement.classList.toggle('desk', d);
+if(d){
+if(nw.parentNode !== slot){ slot.appendChild(nw); slot.appendChild(rb); }
+}else if(nw.parentNode !== pin){
+pin.insertBefore(nw, top);
+pin.insertBefore(rb, top);
+}
+}
+place();
+var t = 0;
+function onMq(){
+clearTimeout(t);
+t = setTimeout(function(){
+place();
+if(window.__dadaSyncOffsets) window.__dadaSyncOffsets();
+if(window.__dadaPinUpdate) window.__dadaPinUpdate();
+}, 80);
+}
+if(mq.addEventListener) mq.addEventListener('change', onMq);
+else if(mq.addListener) mq.addListener(onMq);
+})();
 /* ===== 歌单的独立滚动区：列表在这块里面滚，外面的页面只负责把 hero 送走 ===== */
 function scEl(){ return document.getElementById('paneScroll'); }
 function scTop(){ const el = scEl(); return el ? el.scrollTop : (window.scrollY || window.pageYOffset || 0); }
@@ -747,7 +783,7 @@ mode:'heart'
 /* 情绪分类：七类——由暖到冷再到燃：
 甜蜜/浪漫/怀旧/深夜/悲伤/苦情/律动。数量从阵列里现算，不写死；某类 0 首就不出现 */
 const MOOD_ORDER = ['甜蜜','浪漫','怀旧','深夜','悲伤','苦情','律动'];
-const SITE_VER = '158';
+const SITE_VER = '159';
 /* v155：云层画布（#ambience + makeCloudTile/sizeAmb/initClouds/drawClouds）整体删除。
 它用 340px 的光斑图案平铺，非整数缩放下接缝补不干净，屏幕上就是一条笔直的
 竖线/横线，跟着云一起漂 —— 即「背景上有横线竖线在动」。现在背景只剩
@@ -1462,6 +1498,8 @@ return Math.round(_r.top > tbNow + 0.5 ? _r.top + (window.scrollY || 0) : (windo
 function pinApply(st){
 const pe = pinRef || (pinRef = document.getElementById('pin'));
 if(!pe) return;
+/* v159 桌面端：固定栏就停在右栏最上面，不进吸附体系，绝不挂 stuck / pin-stuck */
+if(st && window.__dadaIsDesk && window.__dadaIsDesk()) return;
 const chg = (st !== pinStuck);
 pinStuck = st;
 pe.classList.toggle('stuck', st);
@@ -1479,6 +1517,8 @@ requestAnimationFrame(function(){ requestAnimationFrame(function(){ pe.style.tra
 function pinRecal(){
 const pe = pinRef || (pinRef = document.getElementById('pin'));
 if(!pe) return;
+/* v159 桌面端不量吸附位置、不挂吸附类（.pin 恒为 sticky 贴在右栏顶上） */
+if(window.__dadaIsDesk && window.__dadaIsDesk()) return;
 const tbNow = pinTbNow();
 pinTbPx = tbNow;
 pinMtPx = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pinmt')) || 64);
@@ -1514,6 +1554,7 @@ IO 仍然留着：程序性滚动（锁着 update）时由它兜底。 */
 function pinGeomCheck(){
 const el = pinSentInEl || (pinSentInEl = document.getElementById('pinSentIn'));
 if(!el) return;
+if(window.__dadaIsDesk && window.__dadaIsDesk()) return;
 const bottom = el.getBoundingClientRect().bottom;
 if(!pinStuck){
 if(bottom <= pinTbPx + 1) pinApply(true);
@@ -1583,6 +1624,12 @@ capEl = document.querySelector('.pin-cap');
 capPin = document.getElementById('pin');
 }
 if(window.__dadaLock){ lastY = scTop(); return; }
+/* v159 桌面端：固定栏本来就在右栏最上面，不跑吸附判定，也顺手清掉可能残留的类 */
+if(window.__dadaIsDesk && window.__dadaIsDesk()){
+if(document.body.classList.contains('pin-stuck')) document.body.classList.remove('pin-stuck');
+if(capPin && capPin.classList.contains('stuck')) capPin.classList.remove('stuck');
+return;
+}
 if(document.body.classList.contains('filters-stuck')) document.body.classList.remove('filters-stuck');
 /* 曲风栏已经回到页面里不吸顶，上面那两条也就没有收起的理由，始终保持原样 */
 tuck(false);
@@ -2486,6 +2533,11 @@ return Math.max(0, Math.round(y));
 function scrollToNow(shake){
 const el = document.querySelector('.now-wrap');
 if(!el) return;
+/* v159 桌面端：心动卡在左栏常驻，本来就整块在屏上，不需要把页面滚到它那儿去 */
+if(window.__dadaIsDesk && window.__dadaIsDesk()){
+if(shake && typeof tuckNow === 'function') tuckNow();
+return;
+}
 /* 曲风栏上收时心动栏是折叠的，先展开再量位置 */
 if(window.__dadaUntuck) window.__dadaUntuck();
 const key = window.innerWidth + 'x' + window.innerHeight;
