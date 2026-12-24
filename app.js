@@ -783,7 +783,7 @@ mode:'heart'
 /* 情绪分类：七类——由暖到冷再到燃：
 甜蜜/浪漫/怀旧/深夜/悲伤/苦情/律动。数量从阵列里现算，不写死；某类 0 首就不出现 */
 const MOOD_ORDER = ['甜蜜','浪漫','怀旧','深夜','悲伤','苦情','律动'];
-const SITE_VER = '163';
+const SITE_VER = '164';
 /* v155：云层画布（#ambience + makeCloudTile/sizeAmb/initClouds/drawClouds）整体删除。
 它用 340px 的光斑图案平铺，非整数缩放下接缝补不干净，屏幕上就是一条笔直的
 竖线/横线，跟着云一起漂 —— 即「背景上有横线竖线在动」。现在背景只剩
@@ -3312,12 +3312,10 @@ applyShowAll(isRand(), !isRand());
 });
 })();
 $('#shuffleBtn').addEventListener('click', function(){
+/* v163：「换一批」是动作键不是状态键 —— 点一下就是换一批内容，再点只是再换一批，
+没有“当前停在换一批”这回事，所以点完不留常亮（原来会亮 2.6 秒的玻璃呼吸，去掉），
+只保留 flashPill 那一下的瞬时手感。 */
 flashPill(this);
-/* 点完亮起玻璃呼吸，2.6 秒后自己淡出，手感和「按字母」一致 */
-const self = this;
-self.classList.add('on');
-clearTimeout(self._onT);
-self._onT = setTimeout(function(){ self.classList.remove('on'); }, 2600);
 dropQuery();
 reseed();          /* 换一批 = 换签，所有分类的批次一起换 */
 shuffleBatch();

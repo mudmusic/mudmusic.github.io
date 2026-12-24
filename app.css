@@ -343,7 +343,7 @@ box-shadow:0 0 26px -14px rgba(var(--tint),.3),inset 0 0 0 1px rgba(var(--tint),
 html[data-theme="light"] #shuffleBtn::after,html[data-theme="light"] #sortBtn::after{
 background:radial-gradient(closest-side,rgba(var(--tint),.14),rgba(var(--tint),0));
 }
-#sortBtn.on,#shuffleBtn.on{
+#sortBtn.on{
 background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
 color:rgba(255,255,255,.98);border-color:rgba(255,255,255,.5);font-weight:600;
 animation:glassBreathe 3.4s ease-in-out infinite;
@@ -352,7 +352,7 @@ animation:glassBreathe 3.4s ease-in-out infinite;
 0%,100%{box-shadow:0 0 15px -14px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.22)}
 50%{box-shadow:0 0 34px -9px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
 }
-html[data-theme="light"] #sortBtn.on,html[data-theme="light"] #shuffleBtn.on{
+html[data-theme="light"] #sortBtn.on{
 background:linear-gradient(180deg,rgba(var(--tint),.10),rgba(var(--tint),.04));
 color:var(--ink2);border-color:rgba(var(--tint),.42);
 animation-name:glassBreatheLight;
@@ -2174,12 +2174,16 @@ html[data-theme-lock] .pin-blur{
 backdrop-filter:blur(18px) saturate(112%);
 }
 html[data-theme-lock][data-theme="light"] #alphaBtn.on,
-html[data-theme-lock][data-theme="light"] #hotBtn.on{
+html[data-theme-lock][data-theme="light"] #hotBtn.on,
+html[data-theme-lock][data-theme="light"] #sortBtn.on,
+html[data-theme-lock][data-theme="light"] #avModeHot.on,
+html[data-theme-lock][data-theme="light"] #avModeAlbum.on{
 background:linear-gradient(180deg,#ffe1ec 0,#ffc3d7 100%);
 color:#8f2a48;
 border:1px solid rgba(150,52,80,.95);
 font-weight:700;
 box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 3px 10px -5px rgba(150,52,80,.55);
+animation:none;
 }
 html[data-theme-lock][data-theme="light"] #alphaBtn.on::after,
 html[data-theme-lock][data-theme="light"] #hotBtn.on::after{
@@ -2196,18 +2200,18 @@ backdrop-filter:blur(9px) saturate(110%);
 .qr-mask.on{display:flex}
 .qr-card{
 position:relative;width:min(84vw,322px);
-padding:50px 20px 19px;border-radius:28px;text-align:center;
+padding:22px 20px 18px;border-radius:28px;text-align:center;
 background:rgba(9,10,13,.82);
 border:1px solid rgba(255,255,255,.30);
 box-shadow:0 42px 92px -40px rgba(0,0,0,.98),inset 0 1px 0 rgba(255,255,255,.10);
 -webkit-backdrop-filter:blur(26px) saturate(124%);
 backdrop-filter:blur(26px) saturate(124%);
+-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
 animation:qrIn .3s cubic-bezier(.22,.9,.28,1) both;
 }
 @keyframes qrIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 .qr-ava{
-position:absolute;top:-38px;left:50%;transform:translateX(-50%);
-width:74px;height:74px;border-radius:50%;overflow:hidden;
+width:66px;height:66px;border-radius:50%;overflow:hidden;margin:2px auto 11px;
 background:radial-gradient(circle at 50% 40%,#2a2f3a,#0b0d12 72%);
 border:1.5px solid rgba(255,255,255,.72);
 box-shadow:0 12px 28px -14px rgba(0,0,0,.95),0 0 26px -8px rgba(255,255,255,.20);
@@ -2228,11 +2232,21 @@ display:block;width:100%;height:auto;border-radius:6px;
 image-rendering:pixelated;image-rendering:crisp-edges;
 -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;
 }
-.qr-cta{margin:16px 0 0;font-size:12px;letter-spacing:.44em;text-indent:.44em;opacity:.92}
 .qr-count{margin:8px 0 0;font-size:10.5px;letter-spacing:.16em;opacity:.5}
 .qr-count[hidden]{display:none}
+.qr-hint{margin:11px 0 0;font-size:10.5px;letter-spacing:.12em;opacity:.40;line-height:1.5;transition:opacity .2s ease}
+.qr-hint.on{opacity:.82}
+.qr-out{
+position:fixed;inset:0;z-index:9800;display:none;
+flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;
+background:rgba(3,4,7,.86);
+-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.qr-out.on{display:flex}
+.qr-out img{display:block;width:min(84vw,340px);height:auto;border-radius:28px;box-shadow:0 30px 80px -34px #000}
+.qr-out p{margin:0;font-size:11.5px;letter-spacing:.14em;color:rgba(241,236,226,.72);text-align:center}
 .qr-x{
-position:absolute;top:9px;right:11px;width:26px;height:26px;
+position:absolute;top:12px;right:12px;width:24px;height:24px;
 border:0;border-radius:50%;background:rgba(255,255,255,.12);
 color:rgba(241,236,226,.80);font-size:12px;line-height:1;cursor:pointer;
 -webkit-appearance:none;appearance:none;
